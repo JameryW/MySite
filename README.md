@@ -123,9 +123,7 @@ Self-hosted [Umami](https://umami.is/) at `stats.jameryw.dev`:
 
 Production is the VPS nginx host (`www.jameryw.dev`) — see `AGENTS.md` for the full pipeline. GitHub Pages additionally mirrors `public/` at `https://jameryw.github.io/MySite/` through `.github/workflows/pages.yml`; canonical URLs keep the VPS as the only indexable source.
 
-
-
-Production is a single VPS (`jwip`, `142.93.21.26`): nginx serves `public/` from `/var/www/html`, and TLS certificates are issued/renewed by **acme.sh** (DNS-01 via Aliyun) into `/root/.acme.sh/jameryw.dev_ecc/`. GitHub Pages is **not** used.
+Production is a single VPS (`jwip`, `142.93.21.26`): nginx serves `public/` from `/var/www/html`, and TLS certificates are issued/renewed by **acme.sh** (DNS-01 via Aliyun) into `/root/.acme.sh/jameryw.dev_ecc/`. GitHub Pages is **not** a deploy target: it holds a read-only mirror of `public/` (above), and canonical URLs keep the VPS as the only indexable source.
 
 - `deploy/nginx.conf` is the tracked site config for `/etc/nginx/nginx.conf` — HTTP→HTTPS redirect, apex→www canonical redirect, custom 404, gzip, cache headers, and response hardening. Server-specific extensions are loaded from root-only local snippets outside the repository through wildcard includes, so `deploy:nginx` preserves them without exposing private configuration.
 - `npm run deploy` runs `npm run check`, backs up the current web root on the server (`/root/deploy-backups/`), rsyncs `public/`, then verifies the deployed cache versions.
