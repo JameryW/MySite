@@ -26,6 +26,7 @@ scp -q deploy/nginx.conf "${REMOTE}:${REMOTE_TMP}"
 
 echo "==> validate, back up, install, reload"
 ssh "$REMOTE" "set -e
+  trap 'rm -f ${REMOTE_TMP}' EXIT
   nginx -t -c ${REMOTE_TMP}
   mkdir -p /root/deploy-backups
   cp ${NGINX_CONF} /root/deploy-backups/nginx.conf.${STAMP}

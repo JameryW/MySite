@@ -72,7 +72,9 @@ if (finePointer) document.addEventListener("pointermove", (e) => {
   pointerY = e.clientY;
 
   /* Card glow tracking */
-  const card = e.target.closest(".repo-card, .note-card, .work-card");
+  const card = e.target && e.target.closest
+    ? e.target.closest(".repo-card, .note-card, .work-card, .showcase-card, .track-card")
+    : null;
   glowTarget = card;
   glowEvent = card ? e : null;
 
@@ -96,8 +98,10 @@ if (finePointer) document.addEventListener("pointermove", (e) => {
       }
       if (glowTarget && glowEvent) {
         const rect = glowTarget.getBoundingClientRect();
-        glowTarget.style.setProperty("--glow-x", ((glowEvent.clientX - rect.left) / rect.width * 100) + "%");
-        glowTarget.style.setProperty("--glow-y", ((glowEvent.clientY - rect.top) / rect.height * 100) + "%");
+        if (rect.width && rect.height) {
+          glowTarget.style.setProperty("--glow-x", ((glowEvent.clientX - rect.left) / rect.width * 100) + "%");
+          glowTarget.style.setProperty("--glow-y", ((glowEvent.clientY - rect.top) / rect.height * 100) + "%");
+        }
       }
     });
   }
@@ -115,14 +119,19 @@ function setTheme(theme, animate) {
     }, 220);
   }
   document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("theme", theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (themeSaveErr) {}
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute("content", theme === "light" ? "#f0f2f8" : "#050816");
 }
 if (themeToggle) {
   /* Head boot script already applied a saved light theme before paint.
      Re-apply without the color transition so restore does not fade the page. */
-  const saved = localStorage.getItem("theme");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch (themeReadErr) {}
   if (saved === "light" || saved === "dark") setTheme(saved, false);
 
   themeToggle.addEventListener("click", () => {
@@ -139,18 +148,18 @@ document.querySelectorAll(".palette-hint kbd").forEach((kbd) => {
   kbd.textContent = paletteShortcut;
 });
 
-/* ── Button Ripple Effect ── */
-document.querySelectorAll(".button").forEach((button) => {
-  button.addEventListener("click", (e) => {
-    if (reduceMotion || !finePointer) return;
-    const rect = button.getBoundingClientRect();
-    const ripple = document.createElement("span");
-    ripple.className = "ripple";
-    ripple.style.left = `${e.clientX - rect.left}px`;
-    ripple.style.top = `${e.clientY - rect.top}px`;
-    button.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-  });
+/* ── Button Ripple Effect (delegated for static + JS-rendered buttons) ── */
+document.addEventListener("click", (e) => {
+  if (reduceMotion || !finePointer) return;
+  const button = e.target && e.target.closest ? e.target.closest(".button") : null;
+  if (!button) return;
+  const rect = button.getBoundingClientRect();
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.left = `${e.clientX - rect.left}px`;
+  ripple.style.top = `${e.clientY - rect.top}px`;
+  button.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
 });
 
 /* ── Mobile Menu Toggle ── */
@@ -191,33 +200,34 @@ if (menuToggle && topbarMeta) {
   });
 }
 
-/* ── Same-page Anchor Scrolling ── */
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
+/* ── Same-page Anchor Scrolling (delegated for static + JS-rendered anchors) ── */
+document.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!link) return;
   const href = link.getAttribute("href");
   if (!href || href === "#") return;
+  const target = document.getElementById(href.slice(1));
+  if (!target) return;
 
-  link.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
-
-    e.preventDefault();
-    target.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start"
-    });
-    history.pushState(null, "", href);
-    // Fragment navigation normally moves keyboard focus to the target; since
-    // this handler prevents that default, focus the target ourselves when it is
-    // focusable (skip links, anchor targets with tabindex="-1").
-    if (target.hasAttribute("tabindex") || target.tabIndex >= 0) {
-      target.focus({ preventScroll: true });
-    }
+  e.preventDefault();
+  target.scrollIntoView({
+    behavior: reduceMotion ? "auto" : "smooth",
+    block: "start"
   });
+  try {
+    history.pushState(null, "", href);
+  } catch (histErr) {}
+  // Fragment navigation normally moves keyboard focus to the target; since
+  // this handler prevents that default, focus the target ourselves when it is
+  // focusable (skip links, anchor targets with tabindex="-1").
+  if (target.hasAttribute("tabindex") || target.tabIndex >= 0) {
+    target.focus({ preventScroll: true });
+  }
 });
 
 const createTagList = (items, limit = 3) =>
-  (Array.isArray(items) ? items : []).slice(0, limit).map((item) => `<span>${item}</span>`).join("");
+  (Array.isArray(items) ? items : []).slice(0, limit).map((item) => `<span>${escapeHtml(item)}</span>`).join("");
 
 /* Status dots: only exact shipping statuses get the lime "live" pulse.
    "Active research" / Lab / Archive used to match includes("active") and
@@ -330,8 +340,18 @@ const SITE_LANG_KEY = "site-lang";
 const LEGACY_NOTES_LANG_KEY = "notes-lang";
 let siteLang = "zh";
 try {
-  const savedLang = localStorage.getItem(SITE_LANG_KEY) || localStorage.getItem(LEGACY_NOTES_LANG_KEY);
-  if (savedLang === "en" || savedLang === "zh") siteLang = savedLang;
+  const queryLang = new URLSearchParams(window.location.search).get("lang");
+  if (queryLang === "en" || queryLang === "zh") {
+    siteLang = queryLang;
+  } else {
+    let savedLang = null;
+    try {
+      savedLang = localStorage.getItem(SITE_LANG_KEY) || localStorage.getItem(LEGACY_NOTES_LANG_KEY);
+    } catch (storageErr) {}
+    const docLang = document.documentElement.getAttribute("data-lang");
+    if (savedLang === "en" || savedLang === "zh") siteLang = savedLang;
+    else if (docLang === "en" || docLang === "zh") siteLang = docLang;
+  }
 } catch (langLoadErr) {}
 
 const I18N = {
@@ -483,6 +503,7 @@ const I18N = {
     "meta.min": "分钟",
     "meta.updated": "更新",
     "detail.signal": "项目信号",
+    "detail.noteSignal": "笔记信号",
     "about.eyebrow": "About / AI-Native Profile",
     "about.nowKicker": "Now Building",
     "about.signalProjects": "项目",
@@ -651,6 +672,7 @@ const I18N = {
     "meta.min": "min",
     "meta.updated": "Updated",
     "detail.signal": "Project Signal",
+    "detail.noteSignal": "Note Signal",
     "about.eyebrow": "About / AI-Native Profile",
     "about.nowKicker": "Now Building",
     "about.signalProjects": "Projects",
@@ -735,6 +757,17 @@ const applyChromeI18n = () => {
   });
   const profileTitle = siteData.profile && (siteLang === "en" ? siteData.profile.titleEn : siteData.profile.title);
   document.querySelectorAll("[data-profile-title]").forEach((el) => {
+    if (el.querySelector("[data-lang-zh]") && siteData.profile) {
+      const zhSpan = el.querySelector("[data-lang-zh]");
+      const enSpan = el.querySelector("[data-lang-en]");
+      if (zhSpan && siteData.profile.title && zhSpan.textContent !== siteData.profile.title) {
+        zhSpan.textContent = siteData.profile.title;
+      }
+      if (enSpan && siteData.profile.titleEn && enSpan.textContent !== siteData.profile.titleEn) {
+        enSpan.textContent = siteData.profile.titleEn;
+      }
+      return;
+    }
     if (profileTitle) el.textContent = profileTitle;
   });
   document.querySelectorAll("[data-i18n-en-hint]").forEach((el) => {
@@ -1064,17 +1097,6 @@ const renderHomeDemos = () => {
     .join("");
 };
 
-if (homeProjectsNode) {
-  const featuredProjects = siteData.projects.filter((project) => project.featured);
-  homeProjectsNode.innerHTML = featuredProjects.map((project) => projectCardMarkup(project, "home")).join("");
-}
-renderHomeSignals();
-renderHomeDemos();
-
-if (projectLibraryNode) {
-  projectLibraryNode.innerHTML = siteData.projects.map((project) => projectCardMarkup(project, "library")).join("");
-}
-
 renderNoteLibraries();
 
 if (projectCountNodes.length > 0) {
@@ -1156,7 +1178,7 @@ function setupFilter(container, items, onFilter) {
   container.parentNode.insertBefore(filterStatus, container);
 
   filterBar.addEventListener("click", (e) => {
-    const pill = e.target.closest(".filter-pill");
+    const pill = e.target && e.target.closest ? e.target.closest(".filter-pill") : null;
     if (!pill) return;
 
     filterBar.querySelectorAll(".filter-pill").forEach((p) => {
@@ -1215,6 +1237,7 @@ const renderProjectDetail = (instant = false) => {
 
   if (!project) {
     markNoindex();
+    document.title = `Jamery Wang | ${t("detail.notFoundProjectTitle")}`;
     projectDetailNode.innerHTML = `
       <section class="page-hero notfound-hero">
         <p class="eyebrow">${t("detail.notFoundProjectEyebrow")}</p>
@@ -1253,6 +1276,7 @@ const renderProjectDetail = (instant = false) => {
           name: project.title,
           headline: project.detailTitle,
           description: overview,
+          image: `${SITE_ORIGIN}/og/project-${project.slug}.jpg`,
           url: canonical,
           author: personRef,
           keywords: (project.stack || []).join(", "),
@@ -1291,11 +1315,11 @@ const renderProjectDetail = (instant = false) => {
             project.demoUrl
               ? `<a class="button primary" href="${project.demoUrl}" target="_blank" rel="noreferrer">${t("cta.tryDemo")}</a>
           <a class="button secondary" href="${sourceHref}" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             ${sourceLabel}
           </a>`
               : `<a class="button primary" href="${sourceHref}" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             ${sourceLabel}
           </a>`
           }
@@ -1364,6 +1388,7 @@ const renderNoteDetail = (instant = false) => {
 
   if (!note) {
     markNoindex();
+    document.title = `Jamery Wang | ${t("detail.notFoundNoteTitle")}`;
     noteDetailNode.innerHTML = `
       <section class="page-hero notfound-hero">
         <p class="eyebrow">${t("detail.notFoundNoteEyebrow")}</p>
@@ -1393,6 +1418,7 @@ const renderNoteDetail = (instant = false) => {
           "@id": `${canonical}#article`,
           headline: noteTitle(note),
           description: noteText(note, "summary"),
+          image: `${SITE_ORIGIN}/og/note-${note.slug}.jpg`,
           url: canonical,
           author: personRef,
           keywords: [note.label, note.lens].filter(Boolean).join(", "),
@@ -1418,7 +1444,7 @@ const renderNoteDetail = (instant = false) => {
           <span>${noteDetailTitle(note)}</span>
         </h1>
         <p class="page-lead">${escapeHtml(String(noteText(note, "summary") || ""))}</p>
-        <p class="listing-hero-meta detail-hero-meta note-detail-meta reveal">
+        <p class="listing-hero-meta detail-hero-meta note-detail-meta reveal" aria-label="${t("detail.noteSignal")}">
           ${[
             `${noteReadMinutes(note)} ${t("meta.min")}`,
             note.updated || note.date
@@ -1668,7 +1694,10 @@ const setSiteLang = (lang, instant = false) => {
   renderNoteDetail(instant);
   renderProjectSurfaces(instant);
   renderProjectDetail(instant);
-  // Refresh filter "全部" label if present
+  // Refresh filter bar aria-label and "全部" label if present
+  document.querySelectorAll(".filter-bar").forEach((bar) => {
+    bar.setAttribute("aria-label", t("filter.aria"));
+  });
   document.querySelectorAll(".filter-bar .filter-pill").forEach((pill) => {
     if (!pill.dataset.filterLabel) {
       const countMatch = pill.textContent.match(/\((\d+)\)/);
@@ -1683,7 +1712,7 @@ const setSiteLang = (lang, instant = false) => {
 };
 
 document.addEventListener("click", (event) => {
-  const toggle = event.target.closest("[data-lang-toggle]");
+  const toggle = event.target && event.target.closest ? event.target.closest("[data-lang-toggle]") : null;
   if (!toggle) return;
   const lang = toggle.getAttribute("data-lang-toggle");
   setSiteLang(lang, true);
@@ -1824,19 +1853,6 @@ if (backToTopButton) {
     });
   });
 }
-
-/* ── Keyboard Navigation ── */
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menuToggle && topbarMeta) {
-    const wasOpen = menuToggle.classList.contains("open");
-    menuToggle.classList.remove("open");
-    topbarMeta.classList.remove("open");
-    if (wasOpen) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.focus();
-    }
-  }
-});
 
 /* ── Command Palette ── */
 const palette = document.querySelector("[data-palette]");
@@ -1982,7 +1998,7 @@ if (palette && paletteInput) {
         el.setAttribute("role", "option");
         el.setAttribute("aria-selected", "false");
         el.setAttribute("tabindex", "-1");
-        el.innerHTML = `<span class="palette-item-title">${item.title}</span><span class="palette-item-label">${item.label}</span>`;
+        el.innerHTML = `<span class="palette-item-title">${escapeHtml(item.title)}</span><span class="palette-item-label">${escapeHtml(item.label)}</span>`;
         el.addEventListener("click", () => {
           window.location.href = item.href;
         });
@@ -2010,7 +2026,7 @@ if (palette && paletteInput) {
 
   /* Open with Cmd+K or Ctrl+K */
   document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+    if ((e.metaKey || e.ctrlKey) && e.key && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (palette.classList.contains("open")) {
         closePalette();
@@ -2028,7 +2044,7 @@ if (palette && paletteInput) {
     });
   });
 
-  /* Focus trap: Tab / Shift+Tab cycles within palette */
+  /* Focus trap, Escape close, Arrow navigation, Enter */
   palette.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
       e.preventDefault();
@@ -2042,27 +2058,28 @@ if (palette && paletteInput) {
         next = idx >= focusable.length - 1 ? 0 : idx + 1;
       }
       focusable[next].focus();
-    }
-  });
-
-  /* Close with Escape, Arrow navigation, Enter */
-  palette.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    } else if (e.key === "Escape") {
       closePalette();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       const items = paletteResults.querySelectorAll(".palette-item");
+      if (items.length === 0) return;
       activeIndex = Math.min(activeIndex + 1, items.length - 1);
       updateActiveItem();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
+      const items = paletteResults.querySelectorAll(".palette-item");
+      if (items.length === 0) return;
       activeIndex = Math.max(activeIndex - 1, 0);
       updateActiveItem();
     } else if (e.key === "Enter") {
       e.preventDefault();
       const items = paletteResults.querySelectorAll(".palette-item");
-      if (items[activeIndex]) {
-        items[activeIndex].click();
+      const target = document.activeElement && document.activeElement.classList.contains("palette-item")
+        ? document.activeElement
+        : items[activeIndex];
+      if (target) {
+        target.click();
       }
     }
   });
@@ -2140,7 +2157,7 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
     particleCanvas.height = window.innerHeight * dpr;
     particleCanvas.style.width = window.innerWidth + "px";
     particleCanvas.style.height = window.innerHeight + "px";
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function createParticles() {
@@ -2325,6 +2342,7 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
   /* Update theme color for particles */
   const themeObserver = new MutationObserver(() => {
     isLight = document.documentElement.getAttribute("data-theme") === "light";
+    wakeParticles();
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 }

@@ -18,7 +18,7 @@ jobs:
 
       - name: JS syntax
         run: |
-          for file in public/app.js public/sw.js public/notfound.js public/data.js scripts/verify-site.mjs; do
+          for file in public/app.js public/sw.js public/notfound.js public/boot-guard.js public/umami-config.js public/data.js public/data-list.js scripts/gen-seo.mjs scripts/verify-site.mjs; do
             node --check "$file"
           done
 
