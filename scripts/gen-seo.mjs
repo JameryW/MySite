@@ -55,7 +55,7 @@ const socials = [
 ];
 
 const siteSummary =
-  "Jamery Wang is AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, working notes, and live demos in Chinese with an English toggle.";
+  "Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, working notes, and live demos in Chinese with an English toggle.";
 
 /* ── llms.txt ── */
 const llms = [
@@ -204,7 +204,7 @@ const llmsFull = [
   )
 ].join("\n");
 
-/* ── feed.xml (notes, newest first as authored in data.js) ── */
+/* ── feed.xml (notes, newest first by updated/date) ── */
 const rfc822 = (isoDate) => new Date(`${isoDate}T00:00:00Z`).toUTCString();
 const maxUpdated = [...projects, ...notes]
   .map((entry) => entry.updated || entry.date)
@@ -212,7 +212,11 @@ const maxUpdated = [...projects, ...notes]
   .sort()
   .pop();
 
-const feedItems = notes.map((note) => {
+const sortedFeedNotes = [...notes].sort((a, b) =>
+  String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || ""))
+);
+
+const feedItems = sortedFeedNotes.map((note) => {
   const link = noteUrl(note);
   return [
     "    <item>",
@@ -557,7 +561,7 @@ const noteHero = (note) => {
     `  <p class="eyebrow">${note.code ? `${esc(note.code)} / ` : ""}${esc(note.label)}</p>`,
     `  <h1 class="page-title">${pair(note.title, note.titleEn || note.title)}<span>${pair(note.detailTitle, note.detailTitleEn || note.detailTitle)}</span></h1>`,
     `  <p class="page-lead">${pair(summary, oneLine(note.summaryEn) || summary)}</p>`,
-    `  <p class="listing-hero-meta detail-hero-meta note-detail-meta" aria-label="${esc(I18N.zh["detail.signal"])}">`,
+    `  <p class="listing-hero-meta detail-hero-meta note-detail-meta" aria-label="${esc(I18N.zh["detail.noteSignal"])}">`,
     `    ${metaBits.join("\n    ")}`,
     '  </p>',
     '  <div class="page-actions">',
@@ -584,6 +588,7 @@ const projectHeadMeta = (project) => {
           name: project.title,
           headline: project.detailTitle,
           description,
+          image: `${SITE}/og/project-${project.slug}.jpg`,
           url: canonical,
           author: personRef,
           keywords: (project.stack || []).join(", "),

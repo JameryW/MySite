@@ -9,8 +9,8 @@
    had its chance, then re-checks for a few seconds in case app.js arrives late. */
 (function () {
   var CONTAINERS =
-    '[data-home-projects],[data-project-library],[data-note-library],[data-project-detail],[data-note-detail],[data-showcase]';
-  var CARDS = '.work-card,.note-card,.repo-card,.note-entry-card,.showcase-card,.track-card';
+    '[data-home-projects],[data-project-library],[data-note-library],[data-project-detail],[data-note-detail],[data-showcase],[data-now-building]';
+  var CARDS = '.work-card,.note-card,.repo-card,.note-entry-card,.showcase-card,.track-card,.note-point,.notfound-hero,.about-now-row';
   var tries = 0;
 
   function rendered() {

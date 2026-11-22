@@ -50,9 +50,9 @@ public/
 ├── project.html        # project detail shell (JS-rendered from ?slug=)
 ├── note.html           # note detail shell (JS-rendered from ?slug=)
 ├── 404.html            # custom 404 page
-├── data.js             # all content data (window.siteData = {profile, projects[6], notes[11]})
+├── data.js             # all content data (window.siteData = {profile, projects[6], notes[12]})
 ├── app.js              # rendering, interactions, nav, animations
-├── styles.css          # single shared stylesheet
+├── styles.css          # shared stylesheet (home/about load styles-home.css / styles-about.css)
 ├── sw.js               # service worker (network-first navigations)
 ├── manifest.json       # PWA manifest
 ├── umami-config.js     # Umami analytics configuration
@@ -68,9 +68,9 @@ scripts/deploy-nginx.sh # upload/validate/reload deploy/nginx.conf
 
 ## Architecture
 
-**Zero-build static site + PWA.** All files live in `public/`. Content is data-driven via `data.js`, which sets `window.siteData = { profile, projects[6], notes[11] }`. `app.js` reads `data-*` DOM attributes to render per-page content. Detail pages (`project.html`, `note.html`) are empty shells filled by JS from the `?slug=` query param. Cross-referencing between entries uses `relatedNotes[]` / `relatedProjects[]` slug arrays.
+**Zero-build static site + PWA.** All files live in `public/`. Content is data-driven via `data.js`, which sets `window.siteData = { profile, projects[6], notes[12] }` (listing pages load the pruned `data-list.js` emitted by `npm run gen:seo`). `app.js` reads `data-*` DOM attributes to render per-page content. Detail pages (`project.html`, `note.html`) are shells filled by JS from the `?slug=` query param (with prerendered heroes under `public/p/`). Cross-referencing between entries uses `relatedNotes[]` / `relatedProjects[]` slug arrays.
 
-**7 HTML pages** plus 404: `index`, `projects`, `showcase`, `notes`, `about`, `project` (detail shell), `note` (detail shell).
+**7 HTML pages** plus 404 and static archive: `index`, `projects`, `showcase`, `notes`, `about`, `project` (detail shell), `note` (detail shell).
 
 **Shared chrome:** topbar nav (Home / Projects / Showcase / Notes / About), decorative overlays (noise, particle-bg canvas, parallax orbs, cursor-glow, scroll-progress), ⌘K command palette, dark/light theme, glass-morphism.
 
@@ -94,7 +94,6 @@ Edit `data.js` — add an entry to `projects[]` or `notes[]` with required field
   title: "My Project",
   summary: "One-line description",
   href: "https://github.com/...",
-  cta: "view source",
   status: "Active",
   stack: ["Tech1", "Tech2"],
   // ... see data.js for full schema
@@ -121,9 +120,7 @@ Self-hosted [Umami](https://umami.is/) at `stats.jameryw.dev`:
 
 ## Deployment
 
-Production is the VPS nginx host (`www.jameryw.dev`) — see `AGENTS.md` for the full pipeline. GitHub Pages additionally mirrors `public/` at `https://jameryw.github.io/MySite/` through `.github/workflows/pages.yml`; canonical URLs keep the VPS as the only indexable source.
-
-Production is a single VPS (`jwip`, `142.93.21.26`): nginx serves `public/` from `/var/www/html`, and TLS certificates are issued/renewed by **acme.sh** (DNS-01 via Aliyun) into `/root/.acme.sh/jameryw.dev_ecc/`. GitHub Pages is **not** a deploy target: it holds a read-only mirror of `public/` (above), and canonical URLs keep the VPS as the only indexable source.
+Production is a single VPS (`jwip`, `142.93.21.26`): nginx serves `public/` from `/var/www/html`, and TLS certificates are issued/renewed by **acme.sh** (DNS-01 via Aliyun) into `/root/.acme.sh/jameryw.dev_ecc/` — see `AGENTS.md` for the full pipeline. GitHub Pages is **not** a deploy target: it holds a read-only mirror of `public/` at `https://jameryw.github.io/MySite/` through `.github/workflows/pages.yml`, and canonical URLs keep the VPS as the only indexable source.
 
 - `deploy/nginx.conf` is the source of truth for `/etc/nginx/nginx.conf` — HTTP→HTTPS redirect, apex→www canonical redirect, custom 404, gzip, cache headers, and the box's `/xray` gRPC reverse proxy (the old `/ws` route was removed server-side).
 - `npm run deploy` runs `npm run check`, backs up the current web root on the server (`/root/deploy-backups/`), rsyncs `public/`, then verifies the deployed cache versions.
@@ -143,7 +140,7 @@ ssh jwip 'tar xzf /root/deploy-backups/mysite-html-<timestamp>.tgz -C /var/www'
 |-------|-----------|
 | Markup | Vanilla HTML5 |
 | Styling | CSS custom properties, glass-morphism, no preprocessors |
-| Scripting | Vanilla JS (ES2020+), no framework |
+| Scripting | Vanilla JS (ES2018), no framework |
 | Fonts | Space Grotesk + Syne (self-hosted latin) + system CJK stack |
 | PWA | Service Worker + Web App Manifest |
 | Analytics | Self-hosted Umami (pageviews + session replays) |

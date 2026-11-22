@@ -57,29 +57,37 @@ for (const { name, html } of pages) {
 }
 if (failures === 0) pass(`${pages.length} pages: CSP hash matches the inline boot script`);
 
-/* 2. Cache versions consistent across pages */
-const versions = { styles: null, app: null, data: null };
-const patterns = {
-  styles: /styles\.css\?v=(\d+)/,
-  app: /app\.js\?v=(\d+)/,
-  data: /data\.js\?v=(\d+)/,
-};
+/* 2. Cache versions consistent across pages (checks every reference, including preloads) */
+const versionedAssets = [
+  { key: "styles", file: "styles.css", required: true },
+  { key: "stylesHome", file: "styles-home.css", required: false },
+  { key: "stylesAbout", file: "styles-about.css", required: false },
+  { key: "app", file: "app.js", required: false },
+  { key: "data", file: "data.js", required: false },
+  { key: "dataList", file: "data-list.js", required: false },
+  { key: "bootGuard", file: "boot-guard.js", required: false },
+];
+const versions = Object.fromEntries(versionedAssets.map((a) => [a.key, null]));
 for (const { name, html } of pages) {
-  for (const key of Object.keys(patterns)) {
-    const match = html.match(patterns[key]);
-    if (!match) {
-      // 404.html intentionally ships no app.js/data.js
-      if (key === "styles") fail(`${name}: missing styles.css?v= reference`);
+  for (const { key, file, required } of versionedAssets) {
+    const escaped = file.replace(/\./g, "\\.");
+    const matches = [...html.matchAll(new RegExp(`${escaped}\\?v=(\\d+)`, "g"))];
+    if (matches.length === 0) {
+      if (required) fail(`${name}: missing ${file}?v= reference`);
       continue;
     }
-    if (versions[key] === null) versions[key] = match[1];
-    else if (versions[key] !== match[1]) {
-      fail(`${name}: ${key} version v=${match[1]} != v=${versions[key]}`);
+    for (const match of matches) {
+      if (versions[key] === null) versions[key] = match[1];
+      else if (versions[key] !== match[1]) {
+        fail(`${name}: ${file} version v=${match[1]} != v=${versions[key]}`);
+      }
     }
   }
 }
 if (versions.styles && versions.app) {
-  pass(`cache versions: styles v${versions.styles}, app v${versions.app}, data v${versions.data}`);
+  pass(
+    `cache versions: styles v${versions.styles}, home v${versions.stylesHome}, about v${versions.stylesAbout}, app v${versions.app}, data v${versions.data}, data-list v${versions.dataList}, boot-guard v${versions.bootGuard}`
+  );
 }
 
 /* 3. Service worker cache name + precache list */
@@ -91,24 +99,21 @@ if (!shellBlock) {
   fail("sw.js: SHELL list not found");
 } else {
   const shellPaths = [...shellBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const seenBase = new Map();
   for (const entry of shellPaths) {
     if (entry === "./") continue;
-    if (versions.styles && entry === `./styles.css?v=${versions.styles}`) continue;
-    if (versions.app && entry === `./app.js?v=${versions.app}`) continue;
-    if (versions.data && entry === `./data.js?v=${versions.data}`) continue;
-    if (!/^\.\/[^?]+\?v=\d+$/.test(entry)) {
-      const local = join(PUBLIC, entry.replace(/^\.\//, ""));
-      if (!existsSync(local)) fail(`sw.js: precache target missing: ${entry}`);
+    const base = entry.split("?")[0];
+    if (seenBase.has(base)) {
+      fail(`sw.js: duplicate SHELL entry for ${base}: ${seenBase.get(base)} and ${entry}`);
     }
+    seenBase.set(base, entry);
+    const local = join(PUBLIC, base.replace(/^\.\//, ""));
+    if (!existsSync(local)) fail(`sw.js: precache target missing: ${entry}`);
   }
-  if (versions.styles && !shellPaths.includes(`./styles.css?v=${versions.styles}`)) {
-    fail(`sw.js: styles.css?v=${versions.styles} missing from SHELL`);
-  }
-  if (versions.app && !shellPaths.includes(`./app.js?v=${versions.app}`)) {
-    fail(`sw.js: app.js?v=${versions.app} missing from SHELL`);
-  }
-  if (versions.data && !shellPaths.includes(`./data.js?v=${versions.data}`)) {
-    fail(`sw.js: data.js?v=${versions.data} missing from SHELL`);
+  for (const { key, file } of versionedAssets) {
+    if (versions[key] && !shellPaths.includes(`./${file}?v=${versions[key]}`)) {
+      fail(`sw.js: ${file}?v=${versions[key]} missing from SHELL`);
+    }
   }
   pass(`sw.js: ${cacheName[1]}, ${shellPaths.length} precache entries`);
 }
@@ -422,18 +427,86 @@ for (const file of jsFiles) {
   if (orphans.length) fail(`${file}: unreferenced declaration(s): ${orphans.slice(0, 5).join(", ")}`);
 }
 
-/* 11. CSS: no duplicated property inside a single rule. */
+/* 11. CSS: balanced comments/braces, no stray selector commas, and no duplicated property inside a rule. */
+const cssFiles = ["styles.css", "styles-home.css", "styles-about.css"].filter((file) =>
+  existsSync(join(PUBLIC, file))
+);
 const cssSrc = readFileSync(join(PUBLIC, "styles.css"), "utf8");
-const repeatedProps = [];
-for (const rule of cssSrc.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-  const selector = rule[1].trim().replace(/\s+/g, " ");
-  if (selector.startsWith("@")) continue;
-  const props = [...rule[2].matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
-  const dupes = props.filter((prop, index) => props.indexOf(prop) !== index);
-  if (dupes.length) repeatedProps.push(`${selector.slice(0, 40)} → ${[...new Set(dupes)].join(", ")}`);
+for (const file of cssFiles) {
+  const src = file === "styles.css" ? cssSrc : readFileSync(join(PUBLIC, file), "utf8");
+  let clean = "";
+  let inComment = false;
+  let quote = null;
+  let depth = 0;
+  const syntaxProblems = [];
+  for (let i = 0; i < src.length; i += 1) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (inComment) {
+      if (ch === "*" && next === "/") {
+        inComment = false;
+        clean += "  ";
+        i += 1;
+      } else {
+        clean += ch === "\n" ? "\n" : " ";
+      }
+      continue;
+    }
+    if (quote) {
+      clean += ch;
+      if (ch === "\\" && next) {
+        clean += next;
+        i += 1;
+      } else if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      clean += ch;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      inComment = true;
+      clean += "  ";
+      i += 1;
+      continue;
+    }
+    if (ch === "*" && next === "/") {
+      syntaxProblems.push("stray comment closer */");
+      clean += "  ";
+      i += 1;
+      continue;
+    }
+    if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth < 0) syntaxProblems.push("unmatched closing brace }");
+    }
+    clean += ch;
+  }
+  if (inComment) syntaxProblems.push("unclosed comment /*");
+  if (depth !== 0) syntaxProblems.push(`unbalanced braces (depth ${depth})`);
+
+  const repeatedProps = [];
+  const badSelectors = [];
+  for (const rule of clean.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+    const selector = rule[1].trim().replace(/\s+/g, " ");
+    if (!selector || selector.startsWith("@")) continue;
+    if (selector.startsWith(",") || selector.endsWith(",") || /,\s*,/.test(selector)) {
+      badSelectors.push(selector.slice(0, 50));
+    }
+    const bodyNoStrings = rule[2].replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+    const props = [...bodyNoStrings.matchAll(/(?:^|;)\s*([a-z-]+)\s*:/g)].map((m) => m[1]);
+    const dupes = props.filter((prop, index) => props.indexOf(prop) !== index);
+    if (dupes.length) repeatedProps.push(`${selector.slice(0, 40)} → ${[...new Set(dupes)].join(", ")}`);
+  }
+  if (syntaxProblems.length) fail(`${file}: CSS syntax error: ${[...new Set(syntaxProblems)].join("; ")}`);
+  if (badSelectors.length) fail(`${file}: stray comma in selector: ${badSelectors.slice(0, 3).join(" | ")}`);
+  if (repeatedProps.length) fail(`${file}: duplicated property in rule: ${repeatedProps.slice(0, 3).join(" | ")}`);
 }
-if (repeatedProps.length) fail(`styles.css: duplicated property in rule: ${repeatedProps.slice(0, 3).join(" | ")}`);
-pass(`dead code: ${jsFiles.length} scripts and styles.css free of unreferenced declarations / repeated properties`);
+pass(`dead code & CSS lint: ${jsFiles.length} scripts and ${cssFiles.length} stylesheets clean`);
 
 /* 12. CSS split invariant: a rule whose selectors are all page-scoped must
        live in that page's stylesheet, so pages that don't load it stay slim. */
@@ -471,7 +544,9 @@ pass("CSS split: page-scoped rules live in their own stylesheet (home / about)")
        never added to the sitemap (they are served under the ?slug= URL). */
 const prerenderDir = join(PUBLIC, "p");
 const prerenderSlugs = [...projectSlugs, ...noteSlugs];
-if (existsSync(prerenderDir)) {
+if (!existsSync(prerenderDir)) {
+  fail("prerender: missing public/p directory — run npm run gen:seo");
+} else {
   for (const slug of prerenderSlugs) {
     const file = join(prerenderDir, `${slug}.html`);
     if (!existsSync(file)) {
@@ -507,6 +582,7 @@ if (existsSync(prerenderDir)) {
     .filter((file) => file.endsWith(".html") && !prerenderSlugs.includes(file.replace(/\.html$/, "")));
   if (orphanFiles.length) fail(`prerender: orphaned file(s) for removed slugs: ${orphanFiles.slice(0, 5).join(", ")}`);
   pass(`prerender: ${prerenderSlugs.length} detail pages carry a bilingual hero and entry-specific head (not in the sitemap, no orphans)`);
+}
 
 /* 14. Data split: listing pages must not ship the detail-only copy. */
 const dataListPath = join(PUBLIC, "data-list.js");
@@ -523,7 +599,6 @@ if (!existsSync(dataListPath)) {
   }
   pass(`data split: listing pages use data-list.js (${Math.round(listFileSize / 1024)} KB) instead of data.js (${Math.round(fullSize / 1024)} KB)`);
 }
-}
 
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
@@ -535,7 +610,10 @@ if (!existsSync(dataListPath)) {
        phone. Keep the shipped scripts at ES2018. */
 const ES2020_TOKENS = ["?.", "??", "||=", "&&=", "??=", ".at(", "flatMap(", "fromEntries(", "replaceAll(", "structuredClone("];
 const syntaxHits = [];
-for (const file of ["app.js", "sw.js"]) {
+const shippedScripts = ["app.js", "sw.js", "boot-guard.js", "notfound.js", "umami-config.js"].filter((file) =>
+  existsSync(join(PUBLIC, file))
+);
+for (const file of shippedScripts) {
   const src = readFileSync(join(PUBLIC, file), "utf8");
   for (const token of ES2020_TOKENS) {
     if (src.includes(token)) syntaxHits.push(`${file}: ${token}`);
@@ -544,7 +622,7 @@ for (const file of ["app.js", "sw.js"]) {
 if (syntaxHits.length > 0) {
   fail(`ES2020+ syntax breaks older mobile WebViews: ${syntaxHits.join(", ")}`);
 } else {
-  pass("shipped scripts stay within ES2018 (older Android WebView / WeChat X5 can parse them)");
+  pass(`${shippedScripts.length} shipped scripts stay within ES2018 (older Android WebView / WeChat X5 can parse them)`);
 }
 
 /* 16. Demo previews: a screenshot is only rendered when `preview` exists, so a
@@ -585,7 +663,9 @@ const jpegSize = (buf) => {
 };
 const allHtml = [
   ...pages.map(({ name, html }) => ({ name, html })),
-  ...readdirSync(join(PUBLIC, "p")).filter((n) => n.endsWith(".html")).sort().map((n) => ({ name: "p/" + n, html: readFileSync(join(PUBLIC, "p", n), "utf8") }))
+  ...(existsSync(prerenderDir)
+    ? readdirSync(prerenderDir).filter((n) => n.endsWith(".html")).sort().map((n) => ({ name: "p/" + n, html: readFileSync(join(prerenderDir, n), "utf8") }))
+    : [])
 ];
 const ogProblems = [];
 const ogRefs = new Set();
@@ -612,7 +692,7 @@ if (new Set(detailOg).size !== detailOg.length) ogProblems.push("detail og:image
 const ogFiles = readdirSync(join(PUBLIC, "og")).filter((n) => n.endsWith(".jpg"));
 for (const file of ogFiles) if (!ogRefs.has("og/" + file)) ogProblems.push("orphan og image: og/" + file);
 if (ogProblems.length > 0) fail("social previews: " + ogProblems.join("; "));
-else pass(`social previews: ${ogRefs.size} pages point at existing 1200x630 JPEG cards (18 detail cards unique per slug)`);
+else pass(`social previews: ${allHtml.length} pages point at existing 1200x630 JPEG cards (${detailOg.length} detail cards unique per slug)`);
 
 /* Summary */
 console.log(results.join("\n"));

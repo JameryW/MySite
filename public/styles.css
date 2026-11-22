@@ -204,6 +204,7 @@ html[data-lang="en"] [data-lang-zh] {
 /* Light theme: accent micro-text gets darker ink so it clears AA. */
 [data-theme="light"] .eyebrow,
 [data-theme="light"] .section-kicker,
+[data-theme="light"] .footer-kicker,
 [data-theme="light"] .stack-label,
 [data-theme="light"] .card-topline,
 [data-theme="light"] .note-meta,
@@ -219,7 +220,12 @@ html[data-lang="en"] [data-lang-zh] {
 [data-theme="light"] .card-inline-link,
 [data-theme="light"] .note-entry-card .note-code,
 [data-theme="light"] .note-lens-label,
-[data-theme="light"] .filter-pill.active {
+[data-theme="light"] .filter-pill.active,
+[data-theme="light"] body[data-page="about"] .about-hero-meta strong,
+[data-theme="light"] .listing-hero-meta strong,
+[data-theme="light"] [data-project-count],
+[data-theme="light"] [data-note-count],
+[data-theme="light"] .link-prefix {
   color: var(--cyan-text);
 }
 /* Dual-caption subtitle: --muted at full opacity clears AA; the dark theme
@@ -345,7 +351,7 @@ html[data-lang="en"] [data-lang-zh] {
   color: var(--text);
 }
 [data-theme="light"] .filter-pill.active {
-  color: var(--cyan);
+  color: var(--cyan-text);
 }
 [data-theme="light"] .card-tags span {
   border-color: rgba(80, 90, 140, 0.14);
@@ -354,7 +360,7 @@ html[data-lang="en"] [data-lang-zh] {
 }
 [data-theme="light"] .card-tags span:hover {
   border-color: rgba(8, 145, 178, 0.3);
-  color: var(--cyan);
+  color: var(--cyan-text);
 }
 /* ── Theme Toggle Button ── */
 .palette-hint {
@@ -432,7 +438,7 @@ html[data-lang="en"] [data-lang-zh] {
 [data-theme="light"] .theme-toggle:hover {
   border-color: rgba(8, 145, 178, 0.4);
   background: rgba(8, 145, 178, 0.1);
-  color: var(--cyan);
+  color: var(--cyan-text);
 }
 [data-theme="light"] .topbar-link:hover {
   border-color: rgba(8, 145, 178, 0.4);
@@ -1124,7 +1130,7 @@ h3 {
   padding-bottom: 0;
   border-bottom: 0;
 }
-.focus-list span {
+.focus-list > div > span:first-child {
   display: block;
   margin-bottom: 8px;
   color: var(--cyan);
@@ -1233,22 +1239,6 @@ h3 {
     0 0 18px rgba(8, 145, 178, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
-@keyframes cmd-reveal {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-@keyframes out-reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
 .prompt {
   margin-right: 8px;
   color: var(--lime);
@@ -1332,11 +1322,12 @@ h3 {
   color: var(--lime);
   text-shadow: 0 0 14px rgba(216, 255, 98, 0.35);
 }
-.section-view-all span {
+.section-view-all > span[aria-hidden="true"] {
   display: inline-block;
+  margin-left: 4px;
   transition: transform 180ms ease;
 }
-.section-view-all:hover span {
+.section-view-all:hover > span[aria-hidden="true"] {
   transform: translateX(5px);
 }
 .statement,
@@ -2459,7 +2450,7 @@ body[data-page="showcase"] .page-title > span:not(.page-title-main) {
 .archive-head .page-lead {
   max-width: 46rem;
 }
-   System fonts only: this page exists for crawlers and no-JS visitors, and the
+/* System fonts only: this page exists for crawlers and no-JS visitors, and the
    webfont swap cost it 0.161 CLS (the lead wrapped to three lines in the
    fallback face and two in Space Grotesk, and the nav buttons changed width).
    Dropping the webfonts removes the 57 KB download and every swap on a page
@@ -2848,38 +2839,12 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   border-color: rgba(108, 242, 255, 0.32);
   transform: translateY(-2px);
 }
-@keyframes scan {
-  0% {
-    transform: translateY(-120px);
-    opacity: 0;
-  }
-
-  10%,
-  90% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(120px);
-    opacity: 0;
-  }
-}
 @keyframes hero-text-in {
   from {
     transform: translateY(10px);
   }
   to {
     transform: none;
-  }
-}
-@keyframes tag-stagger {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 /* Hero copy is in the HTML. Animate it from the stylesheet so the title
@@ -2977,13 +2942,6 @@ and .loaded wins after that. */
 [data-theme="light"] .cursor-glow {
   --cursor-glow-core: rgba(8, 145, 178, 0.07);
   --cursor-glow-halo: rgba(192, 38, 160, 0.04);
-}
-/* ── Terminal Typing ── */
-
-@keyframes typing-cursor {
-  50% {
-    border-right-color: transparent;
-  }
 }
 /* ── Card Glow on Hover ── */
 .repo-card::after,
@@ -3092,7 +3050,7 @@ html[data-theme="light"] .filter-pill.active {
   color: var(--text);
 }
 html[data-theme="light"] .filter-pill.active {
-  color: var(--cyan);
+  color: var(--cyan-text);
 }
 /* ── Status Badge ── */
 
@@ -3924,7 +3882,7 @@ body[data-page="about"] .about-hero-meta > span:not(.about-hero-meta-sep) + span
 /* CJK glyphs are taller than latin caps: the desktop optical
      tightening (negative margin on the outline span) collides on
      small screens, so neutralize it here. */
-  .page-title span {
+  .page-title > span {
     margin-block: 0;
     padding-block: 0;
   }
@@ -4247,7 +4205,11 @@ html.page-hidden *::after {
     color: var(--cyan);
     text-shadow: none;
   }
-.section-view-all:hover span {
+[data-theme="light"] .section-view-all:hover {
+    color: var(--cyan-text);
+    text-shadow: none;
+  }
+.section-view-all:hover > span[aria-hidden="true"] {
     transform: none;
   }
 .filter-pill:hover:not(.active) {
@@ -4276,8 +4238,7 @@ html[data-theme="light"] .filter-pill:hover:not(.active) {
 .track-card:hover {
     border-top-color: rgba(108, 242, 255, 0.12);
   }
-,
-  [data-theme="light"] .track-card:hover {
+[data-theme="light"] .track-card:hover {
     border-color: var(--line);
   }
 [data-theme="light"] .build-track-grid > .track-card:hover,
@@ -4425,7 +4386,7 @@ h1 {
     -webkit-text-stroke: 0 !important;
     color: #000 !important;
   }
-h1 span {
+h1 > span {
     -webkit-text-stroke: 0 !important;
     color: #333 !important;
   }
@@ -4460,8 +4421,7 @@ a[href^="#"]::after,
     color: #000 !important;
     background: transparent !important;
   }
-,
-  .track-card,
+.track-card,
   .work-card,
   .repo-card,
   .note-card,

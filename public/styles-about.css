@@ -40,7 +40,7 @@ body[data-page="about"] .about-hero .page-title {
   white-space: normal;
   text-wrap: balance;
 }
-body[data-page="about"] .about-hero .page-title span {
+body[data-page="about"] .about-hero .page-title > span {
   max-width: none;
 }
 body[data-page="about"] .about-hero .page-lead {
@@ -482,7 +482,7 @@ body[data-page="about"] .about-contact-links .platform-icon {
 [data-theme="light"] body[data-page="about"] .about-contact-links a:hover {
   border-color: rgba(8, 145, 178, 0.42);
   background: rgba(8, 145, 178, 0.07);
-  color: var(--cyan);
+  color: var(--cyan-text);
 }
 @media (max-width: 980px){
 body[data-page="about"] .page-hero,
@@ -639,6 +639,20 @@ body[data-page="about"] .about-contact-links {
     grid-template-columns: 1fr;
   }
 }
+/* Light theme: the "now" index and inline links are text accents, so they
+   take the darker ink tokens (--cyan / --lime are surface colours and landed
+   at ~3.1:1 on the light page). Page-scoped selectors beat the shared
+   [data-theme] list on specificity, hence the repeated prefix here. */
+[data-theme="light"] body[data-page="about"] .about-now-index {
+  color: var(--cyan-text);
+}
+[data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link {
+  color: var(--cyan-text);
+}
+[data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link:hover,
+[data-theme="light"] body[data-page="about"] .about-now-row h3 a:hover {
+  color: var(--lime-text);
+}
 /* ── Touch Device Hover Fix ── */
 @media (hover: none){
 body[data-page="about"] .about-contact-links a:hover {
@@ -664,18 +678,11 @@ body[data-page="about"] .about-now-row:hover::before {
 body[data-page="about"] .about-now-row .card-inline-link:hover {
     color: var(--cyan);
   }
-}
-/* Light theme: the "now" index and inline links are text accents, so they
-   take the darker ink tokens (--cyan / --lime are surface colours and landed
-   at ~3.1:1 on the light page). Page-scoped selectors beat the shared
-   [data-theme] list on specificity, hence the repeated prefix here. */
-[data-theme="light"] body[data-page="about"] .about-now-index {
-  color: var(--cyan-text);
-}
-[data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link {
-  color: var(--cyan-text);
-}
-[data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link:hover,
+[data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link:hover {
+    color: var(--cyan-text);
+  }
+body[data-page="about"] .about-now-row h3 a:hover,
 [data-theme="light"] body[data-page="about"] .about-now-row h3 a:hover {
-  color: var(--lime-text);
+    color: inherit;
+  }
 }

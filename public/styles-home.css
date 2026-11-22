@@ -577,6 +577,9 @@ body[data-page="home"] .note-card h3 {
 body[data-page="home"] .note-card:hover h3 {
   color: var(--cyan);
 }
+[data-theme="light"] body[data-page="home"] .note-card:hover h3 {
+  color: var(--cyan-text);
+}
 body[data-page="home"] .note-card .note-overview,
 body[data-page="home"] .note-card .note-summary {
   margin: 0;
@@ -646,7 +649,7 @@ body[data-page="home"] .home-principles-compact > div:hover {
   background: transparent;
   border-color: var(--line);
 }
-body[data-page="home"] .home-principles-compact > div span:first-child {
+body[data-page="home"] .home-principles-compact > div > span:first-child {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.72rem;
   font-weight: 700;
@@ -658,7 +661,7 @@ body[data-page="home"] .home-principles-compact > div strong {
   font-weight: 650;
   letter-spacing: -0.01em;
 }
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div span:first-child {
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div > span:first-child {
   color: var(--cyan-text);
 }
 
@@ -925,7 +928,8 @@ body[data-page="home"] .home-principles-compact > div strong {
   body[data-page="home"] .work-card:hover .work-index {
     -webkit-text-stroke-width: 1.5px;
   }
-  body[data-page="home"] .note-card:hover h3 {
+  body[data-page="home"] .note-card:hover h3,
+  [data-theme="light"] body[data-page="home"] .note-card:hover h3 {
     color: inherit;
   }
   body[data-page="home"] .home-signal-row:hover .home-signal-title {
@@ -1097,6 +1101,11 @@ body[data-page="home"] .demo-open {
 @media (hover: none) {
   body[data-page="home"] .demo-card:hover {
     transform: none;
+    border-color: rgba(162, 176, 255, 0.14);
+    box-shadow: var(--shadow);
+  }
+  [data-theme="light"] body[data-page="home"] .demo-card:hover {
+    border-color: rgba(80, 90, 140, 0.16);
     box-shadow: var(--shadow);
   }
 }
@@ -1134,9 +1143,9 @@ body[data-page="home"] .demo-open {
   [data-home-demos] { min-height: 1016px; }
 }
 @media (scripting: enabled) and (min-width: 1600px) {
-  html[data-lang="zh"] .hero-console { min-height: 208px; }
-  html[data-lang="zh"] [data-home-projects] { min-height: 480px; }
-  html[data-lang="zh"] [data-home-demos] { min-height: 388px; }
+  html:not([data-lang="en"]) .hero-console { min-height: 208px; }
+  html:not([data-lang="en"]) [data-home-projects] { min-height: 480px; }
+  html:not([data-lang="en"]) [data-home-demos] { min-height: 388px; }
   html[data-lang="en"] .hero-console { min-height: 254px; }
   html[data-lang="en"] [data-home-projects] { min-height: 512px; }
   html[data-lang="en"] [data-home-demos] { min-height: 385px; }
