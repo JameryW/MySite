@@ -461,14 +461,13 @@ html {
   max-width: 100%;
   scroll-behavior: smooth;
   scrollbar-color: rgba(108, 242, 255, 0.35) var(--bg);
+  scrollbar-gutter: stable;
   background: var(--bg);
   /* Type scale: the site reads small on a 16px default, especially with CJK
      body copy. 112.5% = 18px, and every size in the stylesheets is rem-based
      (zero px font sizes), so the whole type system scales proportionally while
      the percentage still honours a visitor's own browser font preference. */
   font-size: 112.5%;
-}
-html {
   /* Mobile Safari/Chrome inflate text on wide blocks (landscape especially),
      which breaks every fixed-size layout below. 100% keeps user zoom intact
      but stops the automatic inflation. */
@@ -1043,7 +1042,6 @@ h3 {
 }
 .lead,
 .page-lead,
-.statement p,
 .detail p,
 .work-copy p,
 .repo-card p,
@@ -1330,7 +1328,6 @@ h3 {
 .section-view-all:hover > span[aria-hidden="true"] {
   transform: translateX(5px);
 }
-.statement,
 .detail {
   padding: 24px;
 }
@@ -1919,10 +1916,6 @@ timeframe right-aligned */
 .note-card-head .stack-label .note-label-rest {
   display: inline;
 }
-.note-card-head .note-timeframe {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
 .note-entry-card h3 {
   margin-bottom: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
@@ -1958,13 +1951,6 @@ timeframe right-aligned */
 }
 .note-meta-inline .repo-meta {
   margin-top: 0;
-}
-.note-timeframe {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .note-entry-card .card-actions {
   flex-wrap: nowrap;
@@ -2542,14 +2528,6 @@ body[data-page="archive"] {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.archive-en {
-  margin-top: 6px !important;
-  font-size: 0.86rem !important;
-}
-[data-theme="light"] .archive-en {
-  opacity: 1;
-  color: var(--muted);
-}
 [data-theme="light"] .archive-kicker {
   color: #0a647e;
 }
@@ -2571,16 +2549,9 @@ body[data-page="archive"] {
 /* Prose links cannot rely on colour alone (WCAG 1.4.1); action buttons keep
    their pill shape and stay underline-free. */
 .archive-head p a,
-.archive-item p a,
-.archive-en a {
+.archive-item p a {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.archive-en-inline {
-  color: var(--muted);
-  font-size: 0.6em;
-  font-weight: 400;
-  letter-spacing: 0.02em;
 }
 .archive-footer {
   display: flex;
@@ -3396,6 +3367,7 @@ html {
   .orb-b,
   .orb-c,
   .cursor-glow,
+  .cursor-glow::after,
   .button.primary,
   h1 span,
   .eyebrow,
@@ -3914,9 +3886,6 @@ body[data-page="showcase"] .page-actions .button {
     flex-wrap: wrap;
     gap: 4px 10px;
   }
-.note-card-head .note-timeframe {
-    font-size: 0.68rem;
-  }
 .note-card h3 {
     font-size: clamp(1.1rem, 4vw, 1.4rem);
     margin-bottom: 6px;
@@ -3949,7 +3918,6 @@ body[data-page="showcase"] .page-actions .button {
     overflow-wrap: anywhere;
   }
 .hero-copy,
-  .statement,
   .detail,
   .work-card{
     padding: 18px;
@@ -4487,7 +4455,6 @@ h1,
   }
 .section,
   .note-point,
-  .highlight-card,
   .track-card {
     break-inside: avoid;
     page-break-inside: avoid;
@@ -4531,7 +4498,6 @@ a,
 button,
 [role="button"],
 .menu-toggle,
-.lang-option,
 .filter-pill,
 .section-view-all,
 .work-link,
@@ -4547,12 +4513,26 @@ button,
     touch-action: manipulation;
   }
 
+  /* Prevent sticky infinite shimmer / conic-border animations after a tap. */
+  .repo-card:hover::before,
+  .note-card:hover::before,
+  .work-card:hover::before,
+  .showcase-card:hover::before,
+  .hero-copy:hover::after {
+    animation: none;
+    opacity: 0;
+  }
+
   /* The mobile rule above sets `flex: 0 0 40px`, and flex-basis outranks
      `width` — so the basis has to be raised as well as the box. */
   .menu-toggle {
     flex: 0 0 44px;
     width: 44px;
     height: 44px;
+  }
+
+  .lang-toggle-compact button {
+    min-height: 32px;
   }
 
   .work-link,
@@ -4583,7 +4563,7 @@ button,
   .note-card:active,
   .button:active,
   .filter-pill:active,
-  .lang-option:active,
+  .lang-toggle button:active,
   .menu-toggle:active,
   .section-view-all:active {
     opacity: 0.82;
@@ -4754,8 +4734,7 @@ body[data-page="projects"] .project-entry-card h3 {
 .note-overview-label,
 .repo-meta,
 .eyebrow,
-.section-kicker,
-.note-timeframe {
+.section-kicker {
   font-size: var(--type-label);
 }
 @media (max-width: 760px) {
