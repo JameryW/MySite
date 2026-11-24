@@ -716,8 +716,8 @@ for (const note of notes) {
    listing pages never touch. Ship a pruned copy for them and keep the full
    file for the two detail shells, which are the only pages that render it. */
 const DETAIL_ONLY = {
-  projects: ["detailTitle", "role", "overview", "overviewEn", "highlights", "highlightsEn", "outputs", "relatedNotes"],
-  notes: ["detailTitle", "detailTitleEn", "overview", "overviewEn", "lens", "lensZh", "bullets", "bulletsEn", "outputs", "relatedProjects"]
+  projects: ["detailTitle", "role", "overview", "overviewEn", "highlights", "highlightsEn", "outputs", "relatedNotes", "href", "sourcePrivate", "timeframe", "date", "updated"],
+  notes: ["detailTitle", "detailTitleEn", "overview", "overviewEn", "lens", "lensZh", "bullets", "bulletsEn", "outputs", "meta", "status", "timeframe"]
 };
 const pruneEntry = (entry, dropList) => {
   const copy = {};

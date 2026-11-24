@@ -165,9 +165,11 @@ document.addEventListener("click", (e) => {
 /* ── Mobile Menu Toggle ── */
 const menuToggle = document.querySelector(".menu-toggle");
 const topbarMeta = document.querySelector(".topbar-meta");
+let closeMobileMenu = () => {};
 if (menuToggle && topbarMeta) {
   const topbar = menuToggle.closest(".topbar");
-  const closeMenu = () => {
+  closeMobileMenu = () => {
+    if (!topbarMeta.classList.contains("open") && !menuToggle.classList.contains("open")) return;
     menuToggle.classList.remove("open");
     topbarMeta.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
@@ -185,19 +187,29 @@ if (menuToggle && topbarMeta) {
 
   document.addEventListener("click", (event) => {
     if (!topbarMeta.classList.contains("open")) return;
-    if (topbar && !topbar.contains(event.target)) closeMenu();
+    if (topbar && !topbar.contains(event.target)) closeMobileMenu();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && topbarMeta.classList.contains("open")) {
-      closeMenu();
+      closeMobileMenu();
       menuToggle.focus();
     }
   });
 
   topbarMeta.querySelectorAll(".nav a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", closeMobileMenu);
   });
+
+  const desktopNavMq = window.matchMedia("(min-width: 981px)");
+  const onDesktopNav = (e) => {
+    if (e.matches) closeMobileMenu();
+  };
+  if (typeof desktopNavMq.addEventListener === "function") {
+    desktopNavMq.addEventListener("change", onDesktopNav);
+  } else if (typeof desktopNavMq.addListener === "function") {
+    desktopNavMq.addListener(onDesktopNav);
+  }
 }
 
 /* ── Same-page Anchor Scrolling (delegated for static + JS-rendered anchors) ── */
@@ -712,8 +724,6 @@ const projectText = (project, base) => {
 };
 const projectHighlights = (project) =>
   siteLang === "en" && Array.isArray(project.highlightsEn) ? project.highlightsEn : project.highlights;
-/* note.meta is authored as "Focus: xxx" — the facts strip already labels the
-   cell, so drop the inline prefix to avoid printing the word twice. */
 const updateLangToggleUI = () => {
   document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
     const active = btn.getAttribute("data-lang-toggle") === siteLang;
@@ -906,9 +916,9 @@ const setDetailMeta = ({ title, description, canonical }) => {
 
 const relatedProjectMarkup = (project) => `
   <a class="track-card reveal related-card" href="${projectDetailHref(project)}">
-    <p class="stack-label">${project.label}</p>
-    <h3>${project.title}</h3>
-    <p>${projectText(project, "summary")}</p>
+    <p class="stack-label">${escapeHtml(project.label)}</p>
+    <h3>${escapeHtml(project.title)}</h3>
+    <p>${escapeHtml(projectText(project, "summary"))}</p>
     <div class="card-actions">
       <span class="card-inline-link">${t("detail.openProject")} <span aria-hidden="true">→</span></span>
     </div>
@@ -917,9 +927,9 @@ const relatedProjectMarkup = (project) => `
 
 const relatedNoteMarkup = (note) => `
   <a class="track-card reveal related-card related-note-card" href="${noteDetailHref(note)}">
-    <p class="stack-label">${note.code ? `${note.code} / ` : ""}${note.label}</p>
-    <h3>${noteTitle(note)}</h3>
-    <p>${noteText(note, "summary")}</p>
+    <p class="stack-label">${note.code ? `${escapeHtml(note.code)} / ` : ""}${escapeHtml(note.label)}</p>
+    <h3>${escapeHtml(noteTitle(note))}</h3>
+    <p>${escapeHtml(noteText(note, "summary"))}</p>
     <div class="card-actions">
       <span class="card-inline-link">${t("cta.readNote")} <span aria-hidden="true">→</span></span>
     </div>
@@ -945,7 +955,7 @@ const detailPagerMarkup = (options) => {
             ? `
               <a class="track-card reveal related-card pager-card" href="${previousHref(previous)}">
                 <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span>${t("detail.prev")}</p>
-                <h3>${entryDisplayTitle(previous)}</h3>
+                <h3>${escapeHtml(entryDisplayTitle(previous))}</h3>
               </a>
             `
             : ""
@@ -955,7 +965,7 @@ const detailPagerMarkup = (options) => {
             ? `
               <a class="track-card reveal related-card pager-card" href="${nextHref(next)}">
                 <p class="stack-label">${t("detail.next")}<span class="pager-arrow" aria-hidden="true">→</span></p>
-                <h3>${entryDisplayTitle(next)}</h3>
+                <h3>${escapeHtml(entryDisplayTitle(next))}</h3>
               </a>
             `
             : ""
@@ -966,18 +976,18 @@ const detailPagerMarkup = (options) => {
 };
 
 const projectCardMarkup = (project, variant) => {
-  const summary = projectText(project, "summary");
+  const summary = escapeHtml(projectText(project, "summary"));
   const openDetail = t("card.openDetail");
   if (variant === "home") {
     return `
       <a class="work-card reveal" href="${projectDetailHref(project)}">
-        <div class="work-index">${project.code}</div>
+        <div class="work-index">${escapeHtml(project.code)}</div>
         <div class="work-copy">
           <p class="card-topline">
-            ${project.label}
+            ${escapeHtml(project.label)}
             <span class="card-status-dot ${statusDotClass(project.status)}" aria-hidden="true"></span>
           </p>
-          <h3>${project.title}</h3>
+          <h3>${escapeHtml(project.title)}</h3>
           <p class="work-summary">${summary}</p>
           <div class="card-tags work-tags">${createTagList(project.stack, 4)}</div>
           <div class="card-actions">
@@ -992,13 +1002,13 @@ const projectCardMarkup = (project, variant) => {
   return `
     <a class="repo-card reveal project-entry-card" href="${projectDetailHref(project)}">
       <div class="project-entry-head">
-        <p class="stack-label">${project.label}</p>
+        <p class="stack-label">${escapeHtml(project.label)}</p>
         ${project.demoUrl ? `<span class="showcase-demo-badge">${t("showcase.badge")}</span>` : ""}
       </div>
-      <h3>${project.title}</h3>
+      <h3>${escapeHtml(project.title)}</h3>
       <p>${summary}</p>
       <div class="project-entry-meta">
-        <span class="project-entry-status"><span class="card-status-dot ${statusDotClass(project.status)}" aria-hidden="true"></span>${project.status}</span>
+        <span class="project-entry-status"><span class="card-status-dot ${statusDotClass(project.status)}" aria-hidden="true"></span>${escapeHtml(project.status)}</span>
         <div class="card-tags">${createTagList(project.stack)}</div>
       </div>
       <div class="card-actions">
@@ -1010,9 +1020,9 @@ const projectCardMarkup = (project, variant) => {
 
 const noteCardMarkup = (note) => {
   const buildCount = Array.isArray(note.relatedProjects) ? note.relatedProjects.length : 0;
-  const teaser = noteText(note, "summary") || noteText(note, "overview") || "";
-  const title = noteTitle(note);
-  const titleSub = noteTitleSub(note);
+  const teaser = escapeHtml(noteText(note, "summary") || noteText(note, "overview") || "");
+  const title = escapeHtml(noteTitle(note));
+  const titleSub = escapeHtml(noteTitleSub(note));
   const buildWord = siteLang === "en" ? (buildCount === 1 ? "build" : t("card.relatedBuilds")) : t("card.relatedBuilds");
   const readWord = t("cta.readNote");
   /* Skip universal bullet counts — every note ships 4 points, so the
@@ -1021,7 +1031,7 @@ const noteCardMarkup = (note) => {
   return `
   <a class="note-card reveal note-entry-card" href="${noteDetailHref(note)}">
     <div class="note-card-head">
-      <p class="stack-label"><span class="note-code">${note.code || "Note"}</span><span class="note-label-rest"> / ${note.label || ""}</span></p>
+      <p class="stack-label"><span class="note-code">${escapeHtml(note.code || "Note")}</span><span class="note-label-rest"> / ${escapeHtml(note.label || "")}</span></p>
     </div>
     <h3>${title}${titleSub ? `<span class="title-en">${titleSub}</span>` : ""}</h3>
     <p class="note-summary">${teaser}</p>
@@ -1145,7 +1155,10 @@ function setupFilter(container, items, onFilter) {
       if (shown) visible++;
     });
     if (typeof onFilter === "function") onFilter(activeLabel, visible, cards.length);
-    if (filterStatus) filterStatus.textContent = `${visible} ${t("filter.results")}`;
+    if (filterStatus) {
+      const resultWord = siteLang === "en" && visible === 1 ? "result" : t("filter.results");
+      filterStatus.textContent = `${visible} ${resultWord}`;
+    }
     return visible;
   };
 
@@ -1551,13 +1564,13 @@ const renderProjectSurfaces = (instant = false) => {
       <article class="showcase-card reveal">
         <div class="showcase-card-header">
           <p class="card-topline">
-            ${project.label}
+            ${escapeHtml(project.label)}
             <span class="card-status-dot ${statusDotClass(project.status)}" aria-hidden="true"></span>
           </p>
           <div class="showcase-demo-badge">${t("showcase.badge")}</div>
         </div>
-        <h3><a href="${project.demoUrl}" target="_blank" rel="noreferrer">${project.title}</a></h3>
-        <p>${projectText(project, "summary")}</p>
+        <h3><a href="${project.demoUrl}" target="_blank" rel="noreferrer">${escapeHtml(project.title)}</a></h3>
+        <p>${escapeHtml(projectText(project, "summary"))}</p>
         <div class="card-tags">${createTagList(project.stack)}</div>
         <div class="card-actions">
           <a class="work-link" href="${project.demoUrl}" target="_blank" rel="noreferrer">${t("cta.tryDemo")} <span aria-hidden="true">→</span></a>
@@ -1581,17 +1594,17 @@ const renderProjectSurfaces = (instant = false) => {
         <article class="about-now-row reveal">
           <div class="about-now-row-meta">
             <span class="about-now-index">${order}</span>
-            ${item.when ? `<span class="about-now-when">${item.when}</span>` : ""}
+            ${item.when ? `<span class="about-now-when">${escapeHtml(item.when)}</span>` : ""}
           </div>
           <div class="about-now-row-body">
             <div class="about-now-row-head">
               <p class="about-now-label">
-                ${label}
+                ${escapeHtml(label)}
                 <span class="card-status-dot ${statusDotClass(project && project.status)}" aria-hidden="true"></span>
               </p>
-              <h3><a href="${href}">${item.title}</a></h3>
+              <h3><a href="${href}">${escapeHtml(item.title)}</a></h3>
             </div>
-            <p>${beat}</p>
+            <p>${escapeHtml(beat)}</p>
             <div class="about-now-row-actions">
               <a class="card-inline-link" href="${href}">${t("cta.openDetail")} <span aria-hidden="true">→</span></a>
               ${
@@ -1610,7 +1623,7 @@ const renderProjectSurfaces = (instant = false) => {
   if (profileFocusNodes.length > 0) {
     const focusItems = Array.isArray(siteData.profile && siteData.profile.focus) ? siteData.profile.focus : [];
     profileFocusNodes.forEach((node) => {
-      node.innerHTML = focusItems.map((item) => `<span>${item}</span>`).join("");
+      node.innerHTML = focusItems.map((item) => `<span>${escapeHtml(item)}</span>`).join("");
     });
   }
   if (instant) {
@@ -1726,7 +1739,7 @@ renderProjectSurfaces();
 const revealNodes = document.querySelectorAll(".reveal");
 const emphasisNodes = document.querySelectorAll(".work-card");
 
-if (reduceMotion) {
+if (reduceMotion || typeof IntersectionObserver !== "function") {
   revealNodes.forEach((node) => node.classList.add("visible"));
 } else {
   /* Safety net: a `.reveal` node must never stay stranded at opacity 0.
@@ -1740,24 +1753,31 @@ if (reduceMotion) {
       revealNodes.forEach((node) => node.classList.add("visible"));
       return;
     }
+    const vh = window.innerHeight;
+    const toRescue = [];
     revealNodes.forEach((node) => {
       if (node.classList.contains("visible")) return;
       const rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) node.classList.add("visible");
+      if (rect.top < vh && rect.bottom > 0) toRescue.push(node);
     });
+    toRescue.forEach((node) => node.classList.add("visible"));
   }, 4000);
 
   /* Above-the-fold reveal nodes paint immediately: holding them at opacity 0
      while the observer spins up delayed the largest text blocks (e.g. the
-     note-detail overview) and pushed LCP past 1s on first visit. */
+     note-detail overview) and pushed LCP past 1s on first visit.
+     Batch all rect reads before any style/class writes to avoid layout thrashing. */
+  const vh = window.innerHeight;
+  const aboveFold = [];
   revealNodes.forEach((node) => {
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      /* No fade for the first viewport: transition + stagger is what held
-         above-the-fold LCP back, not the class itself. */
-      node.style.transition = "none";
-      node.classList.add("visible");
-    }
+    if (rect.top < vh && rect.bottom > 0) aboveFold.push(node);
+  });
+  aboveFold.forEach((node) => {
+    /* No fade for the first viewport: transition + stagger is what held
+       above-the-fold LCP back, not the class itself. */
+    node.style.transition = "none";
+    node.classList.add("visible");
   });
 
   const observer = new IntersectionObserver(
@@ -1775,12 +1795,16 @@ if (reduceMotion) {
     }
   );
 
-  revealNodes.forEach((node, index) => {
-    node.style.transitionDelay = `${Math.min(index * 40, 240)}ms`;
+  let belowFoldIndex = 0;
+  revealNodes.forEach((node) => {
+    if (node.classList.contains("visible")) return;
+    node.style.transitionDelay = `${Math.min(belowFoldIndex * 40, 240)}ms`;
+    belowFoldIndex += 1;
     observer.observe(node);
   });
 
   emphasisNodes.forEach((node, index) => {
+    if (node.classList.contains("visible")) return;
     node.style.transitionDelay = `${80 + Math.min(index * 40, 240)}ms`;
   });
 }
@@ -1865,17 +1889,27 @@ if (palette && paletteInput) {
   let currentResults = [];
   let paletteTriggerEl = null;
 
+  const paletteStatus = document.createElement("p");
+  paletteStatus.className = "visually-hidden";
+  paletteStatus.setAttribute("role", "status");
+  paletteStatus.setAttribute("aria-live", "polite");
+  palette.appendChild(paletteStatus);
+
+  const pageSearchTerms = (key, extra = "") =>
+    [I18N.zh[key], I18N.en[key], extra].filter(Boolean).join(" ").toLowerCase();
+
   const pages = () => [
-    { title: t("nav.home"), label: t("palette.page"), href: "./index.html" },
-    { title: t("nav.projects"), label: t("palette.page"), href: "./projects.html" },
-    { title: t("nav.showcase"), label: t("palette.page"), href: "./showcase.html" },
-    { title: t("nav.notes"), label: t("palette.page"), href: "./notes.html" },
-    { title: t("nav.about"), label: t("palette.page"), href: "./about.html" },
-    { title: t("footer.archive"), label: t("palette.page"), href: "./archive.html" },
-    { title: t("palette.github"), label: t("palette.external"), href: "https://github.com/jameryw" }
+    { title: t("nav.home"), label: t("palette.page"), href: "./index.html", hay: pageSearchTerms("nav.home", "index portal") },
+    { title: t("nav.projects"), label: t("palette.page"), href: "./projects.html", hay: pageSearchTerms("nav.projects", "builds work") },
+    { title: t("nav.showcase"), label: t("palette.page"), href: "./showcase.html", hay: pageSearchTerms("nav.showcase", "live demos replay") },
+    { title: t("nav.notes"), label: t("palette.page"), href: "./notes.html", hay: pageSearchTerms("nav.notes", "writing thoughts") },
+    { title: t("nav.about"), label: t("palette.page"), href: "./about.html", hay: pageSearchTerms("nav.about", "profile bio contact") },
+    { title: t("footer.archive"), label: t("palette.page"), href: "./archive.html", hay: pageSearchTerms("footer.archive", "index sitemap") },
+    { title: t("palette.github"), label: t("palette.external"), href: "https://github.com/jameryw", hay: pageSearchTerms("palette.github", "source code repos") }
   ];
 
   function openPalette() {
+    closeMobileMenu();
     paletteTriggerEl = document.activeElement;
     palette.classList.add("open");
     paletteOverlay.classList.add("open");
@@ -1916,48 +1950,86 @@ if (palette && paletteInput) {
     paletteInput.setAttribute("aria-expanded", "false");
     paletteInput.removeAttribute("aria-activedescendant");
     paletteInput.value = "";
+    paletteStatus.textContent = "";
     paletteTriggerEl = null;
+  }
+
+  function matchScore(titleHay, fullHay, tokens, fullQuery) {
+    if (tokens.length === 0) return 1;
+    if (!tokens.every((tok) => fullHay.includes(tok))) return 0;
+    if (titleHay.startsWith(fullQuery)) return 4;
+    if (titleHay.includes(fullQuery)) return 3;
+    if (tokens.every((tok) => titleHay.includes(tok))) return 2;
+    return 1;
   }
 
   function buildItems(query) {
     const q = query.toLowerCase().trim();
-    const items = [];
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    const rankGroup = (list) => (tokens.length ? list.sort((a, b) => b.score - a.score) : list);
 
-    /* Pages */
+    /* Pages — search both locales + keywords so EN queries match in ZH mode too */
+    const pageMatches = [];
     pages().forEach((p) => {
-      if (!q || p.title.toLowerCase().includes(q)) {
-        items.push({ title: p.title, label: p.label, href: p.href });
-      }
+      const titleHay = p.title.toLowerCase();
+      const score = matchScore(titleHay, `${titleHay} ${p.hay}`, tokens, q);
+      if (score > 0) pageMatches.push({ title: p.title, label: p.label, href: p.href, score });
     });
 
-    /* Projects — search both locales so EN queries hit summaryEn too */
+    /* Projects — tokenized search across both locales, slug, stack, and live demo tag */
+    const projectMatches = [];
     siteData.projects.forEach((p) => {
-      const hay = [p.title, p.summary, p.summaryEn, p.label, ...(p.stack || [])]
+      const titleHay = `${p.title || ""} ${p.slug || ""}`.toLowerCase();
+      const hay = [
+        p.title,
+        p.slug,
+        p.detailTitle,
+        p.summary,
+        p.summaryEn,
+        p.label,
+        p.demoUrl ? "demo live showcase replay" : "",
+        ...(p.stack || [])
+      ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
-      if (!q || hay.includes(q)) {
-        items.push({ title: p.title, label: t("palette.project"), href: projectDetailHref(p) });
+      const score = matchScore(titleHay, hay, tokens, q);
+      if (score > 0) {
+        projectMatches.push({ title: p.title, label: t("palette.project"), href: projectDetailHref(p), score });
       }
     });
 
-    /* Notes — prefer the active-locale title in results */
+    /* Notes — prefer the active-locale title in results; search both locales + lens + linked builds */
+    const noteMatches = [];
     siteData.notes.forEach((n) => {
-      const hay = [n.title, n.titleEn, n.summary, n.summaryEn, n.label]
+      const titleHay = `${n.title || ""} ${n.titleEn || ""} ${n.slug || ""}`.toLowerCase();
+      const hay = [
+        n.title,
+        n.titleEn,
+        n.slug,
+        n.summary,
+        n.summaryEn,
+        n.label,
+        n.lens,
+        n.lensZh,
+        ...(n.relatedProjects || [])
+      ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
-      if (!q || hay.includes(q)) {
-        items.push({ title: noteTitle(n), label: t("palette.note"), href: noteDetailHref(n) });
+      const score = matchScore(titleHay, hay, tokens, q);
+      if (score > 0) {
+        noteMatches.push({ title: noteTitle(n), label: t("palette.note"), href: noteDetailHref(n), score });
       }
     });
 
-    return items;
+    return [...rankGroup(pageMatches), ...rankGroup(projectMatches), ...rankGroup(noteMatches)];
   }
 
   function renderResults(query) {
     currentResults = buildItems(query);
     activeIndex = 0;
+    paletteResults.scrollTop = 0;
 
     if (currentResults.length === 0) {
       paletteResults.textContent = "";
@@ -1973,6 +2045,7 @@ if (palette && paletteInput) {
       empty.textContent = t("palette.empty");
       paletteResults.appendChild(empty);
       paletteInput.setAttribute("aria-activedescendant", "palette-empty-option");
+      paletteStatus.textContent = t("palette.empty");
       return;
     }
 
@@ -1984,6 +2057,7 @@ if (palette && paletteInput) {
       grouped[item.label].push(item);
     });
 
+    let optionIndex = 0;
     Object.entries(grouped).forEach(([label, items]) => {
       const groupLabel = document.createElement("div");
       groupLabel.className = "palette-group-label";
@@ -1994,7 +2068,8 @@ if (palette && paletteInput) {
       items.forEach((item) => {
         const el = document.createElement("div");
         el.className = "palette-item";
-        el.id = `palette-option-${currentResults.indexOf(item)}`;
+        el.id = `palette-option-${optionIndex}`;
+        optionIndex += 1;
         el.setAttribute("role", "option");
         el.setAttribute("aria-selected", "false");
         el.setAttribute("tabindex", "-1");
@@ -2006,6 +2081,8 @@ if (palette && paletteInput) {
       });
     });
 
+    const resultWord = siteLang === "en" && currentResults.length === 1 ? "result" : t("filter.results");
+    paletteStatus.textContent = `${currentResults.length} ${resultWord}`;
     updateActiveItem();
   }
 

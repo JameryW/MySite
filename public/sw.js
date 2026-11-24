@@ -1,11 +1,12 @@
-const CACHE = 'mysite-v247';
+const CACHE = 'mysite-v248';
 /* Precache keys must exactly match the URLs pages request, otherwise
    caches.match() never hits (query params are part of the cache key).
    Bump styles.css?v= / app.js?v= / data.js?v= in every HTML head together
    with the versioned keys below.
    Only add URLs that return HTTP 200 for anonymous requests: /404.html is
    internal in nginx (returns 404), and including it here used to fail the
-   whole install. Offline unknown URLs fall back to the cached shell/index. */
+   whole install. Demo screenshots and PWA icons cache lazily on demand so
+   first-visit install stays light. */
 const SHELL = [
   './',
   './index.html',
@@ -16,24 +17,18 @@ const SHELL = [
   './archive.html',
   './project.html',
   './note.html',
-  './styles.css?v=182',
+  './styles.css?v=183',
   './styles-home.css?v=24',
   './styles-about.css?v=10',
   './fonts/syne-latin-var-v1.woff2',
   './fonts/space-grotesk-latin-var-v1.woff2',
   './xiaohongshu-logo.png',
-  './app.js?v=123',
+  './app.js?v=124',
   './boot-guard.js?v=3',
   './data.js?v=57',
-  './data-list.js?v=14',
+  './data-list.js?v=15',
   './notfound.js',
   './favicon.svg',
-  './apple-touch-icon.png',
-  './shots/xhs-growth-agent-dark.webp',
-  './shots/quant-agent.webp',
-  './shots/ultimate-coders.webp',
-  './icon-192.png',
-  './icon-512.png',
   './manifest.json'
 ];
 
@@ -62,14 +57,12 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
   /* Navigations are network-first: a deploy lands on the next online
      visit instead of waiting for a second load. Offline falls back to
-     the precached shell, then index as a last resort. */
+     the exact cached URL, then strips query params (?lang=en, ?slug=)
+     so every precached page and detail shell works offline in both locales. */
   if (e.request.mode === 'navigate') {
     e.respondWith(
       (async () => {
@@ -82,11 +75,11 @@ self.addEventListener('fetch', (e) => {
           }
           return response;
         } catch (error) {
-          const cached = await caches.match(e.request);
+          const cached =
+            (await caches.match(e.request)) ||
+            (await caches.match(e.request, { ignoreSearch: true }));
           if (cached) return cached;
-          // Detail pages are query views of their shell: serve the cached
-          // shell so the client-side router can still render the entry offline.
-          const path = new URL(e.request.url).pathname;
+          const path = url.pathname;
           const shell = path.endsWith('/project.html')
             ? './project.html'
             : path.endsWith('/note.html')
@@ -104,13 +97,15 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(e.request).then((cached) => {
       if (cached) return cached;
-      return fetch(e.request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, clone));
-        }
-        return response;
-      });
+      return fetch(e.request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, clone));
+          }
+          return response;
+        })
+        .catch(() => Response.error());
     })
   );
 });

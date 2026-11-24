@@ -38,15 +38,12 @@ window.siteData = {
   "projects": [
     {
       "slug": "xhs-growth-agent",
-      "date": "2026-05-31",
-      "updated": "2026-10-21",
       "code": "A1",
       "label": "Growth Agent",
       "title": "XhsGrowthAgent",
       "featured": true,
       "summary": "小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。",
       "summaryEn": "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
-      "href": "https://github.com/JameryW/XhsGrowthAgent",
       "demoUrl": "https://xhs.jameryw.dev",
       "preview": "./shots/xhs-growth-agent-dark.webp",
       "status": "Active",
@@ -56,21 +53,16 @@ window.siteData = {
         "Python",
         "Vue 3",
         "hy-memory"
-      ],
-      "timeframe": "2026–now"
+      ]
     },
     {
       "slug": "quant-agent",
-      "date": "2026-05-31",
-      "updated": "2026-09-22",
       "code": "B2",
       "label": "Quant Agent",
       "title": "QuantAgent",
       "featured": true,
       "summary": "代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。",
       "summaryEn": "A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.",
-      "href": "https://github.com/JameryW/QuantAgent",
-      "sourcePrivate": true,
       "demoUrl": "https://quant.jameryw.dev",
       "preview": "./shots/quant-agent.webp",
       "status": "Active research",
@@ -80,20 +72,15 @@ window.siteData = {
         "Code-as-Policy",
         "SQLite",
         "Bandit"
-      ],
-      "timeframe": "2026–now"
+      ]
     },
     {
       "slug": "real-quant-engine",
-      "date": "2026-05-31",
-      "updated": "2026-10-21",
       "code": "C3",
       "label": "Quant Engine",
       "title": "RealQuantEngine",
       "summary": "模块化量化策略库 — 多策略编排、券商适配和风控管理的交易引擎，支持 Futu 实盘与 dry-run。",
       "summaryEn": "A modular quant strategy library — multi-strategy orchestration, broker adapters, and risk controls, with Futu live trading and dry-run.",
-      "href": "https://github.com/JameryW/RealQuantEngine",
-      "sourcePrivate": true,
       "status": "Active",
       "stack": [
         "Python",
@@ -101,20 +88,15 @@ window.siteData = {
         "Futu",
         "Risk Management",
         "Modular Strategy"
-      ],
-      "timeframe": "2026–now"
+      ]
     },
     {
       "slug": "quant-strategy-prototypes",
-      "date": "2026-05-31",
-      "updated": "2026-06-26",
       "code": "D4",
       "label": "Strategy Lab",
       "title": "QuantStrategyPrototypes",
       "summary": "受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。",
       "summaryEn": "Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.",
-      "href": "https://github.com/JameryW/QuantStrategyPrototypes",
-      "sourcePrivate": true,
       "status": "Archive",
       "stack": [
         "Python",
@@ -122,20 +104,16 @@ window.siteData = {
         "arXiv Research",
         "CI/CD",
         "Strategy Prototyping"
-      ],
-      "timeframe": "2026"
+      ]
     },
     {
       "slug": "ultimate-coders",
-      "date": "2026-06-11",
-      "updated": "2026-11-14",
       "code": "E5",
       "label": "Distributed AI",
       "title": "UltimateCoders",
       "featured": true,
       "summary": "分布式 AI 编程平台：DAG 编排、可观测 Dashboard、多适配 Worker，共享分层记忆与混合检索。",
       "summaryEn": "Distributed AI coding platform: DAG orchestration, observable Dashboard, multi-adapter Workers, shared layered memory and hybrid retrieval.",
-      "href": "https://github.com/JameryW/UltimateCoders",
       "demoUrl": "https://uc.jameryw.dev",
       "preview": "./shots/ultimate-coders.webp",
       "status": "Active",
@@ -147,21 +125,16 @@ window.siteData = {
         "gRPC",
         "Grok Build",
         "Qdrant"
-      ],
-      "timeframe": "2026–now"
+      ]
     },
     {
       "slug": "awesome-workflows",
-      "date": "2026-09-03",
-      "updated": "2026-09-03",
       "code": "H8",
       "label": "Agent Workflows",
       "title": "AwesomeWorkflows",
       "featured": false,
       "summary": "可在 Codex / Claude Code / Grok Build / DeepSeek Harness 复用的 Issue 驱动交付工作流 — 整合 Matt Pocock 工程技能与 Trellis 任务生命周期。",
       "summaryEn": "Issue-driven delivery workflows reusable across Codex / Claude Code / Grok Build / DeepSeek Harness — Matt Pocock engineering skills plus the Trellis task lifecycle.",
-      "href": "https://github.com/JameryW/AwesomeWorkflows",
-      "sourcePrivate": true,
       "status": "Lab",
       "stack": [
         "Agent Skills",
@@ -169,8 +142,7 @@ window.siteData = {
         "Codex",
         "Claude Code",
         "GitHub Issues"
-      ],
-      "timeframe": "2026-09"
+      ]
     }
   ],
   "notes": [
@@ -185,9 +157,12 @@ window.siteData = {
       "featured": true,
       "summary": "我更关心连续执行、记忆和工具协作，而不是单轮问答的漂亮程度。",
       "summaryEn": "I care more about continuous execution, memory, and tool collaboration than about polished single-turn answers.",
-      "meta": "Focus: execution loop",
-      "status": "Research note",
-      "timeframe": "Current lens"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "prototype-first",
@@ -199,9 +174,12 @@ window.siteData = {
       "titleEn": "Prototype First",
       "summary": "先跑起来，再暴露真正的问题。很多判断只有在界面和脚本一起工作时才成立。",
       "summaryEn": "Get it running first, then let the real problems surface. Many judgments only hold once the interface and the scripts work together.",
-      "meta": "Focus: fast validation",
-      "status": "Build note",
-      "timeframe": "Working rule"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "interface-as-signal",
@@ -213,9 +191,9 @@ window.siteData = {
       "titleEn": "Interface as Signal",
       "summary": "界面选择会暴露技术理解和产品判断，所以站点本身也应该是作品的一部分。",
       "summaryEn": "Interface choices reveal technical understanding and product judgment, so the site itself should be part of the work.",
-      "meta": "Focus: visible taste",
-      "status": "Interface note",
-      "timeframe": "Ongoing principle"
+      "relatedProjects": [
+        "xhs-growth-agent"
+      ]
     },
     {
       "slug": "prompt-engineering-evolution",
@@ -227,9 +205,12 @@ window.siteData = {
       "titleEn": "Prompt Engineering Is Evolving",
       "summary": "提示工程正在从手工技巧转向结构化接口，从写 prompt 变成设计工具和编排流程。",
       "summaryEn": "Prompt engineering is shifting from handcrafted tricks to structured interfaces — from writing prompts to designing tools and orchestrating flows.",
-      "meta": "Focus: structural shift",
-      "status": "Observation note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "build-in-public",
@@ -242,9 +223,12 @@ window.siteData = {
       "featured": true,
       "summary": "公开构建不是表演，是让迭代过程本身成为信号，让能力、判断和执行力可直接验证。",
       "summaryEn": "Building in public isn't performance — it turns the iteration process itself into signal, making ability, judgment, and execution directly verifiable.",
-      "meta": "Focus: visible process",
-      "status": "Philosophy note",
-      "timeframe": "Ongoing practice"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "productivity-and-relations",
@@ -257,9 +241,10 @@ window.siteData = {
       "featured": false,
       "summary": "生产力决定生产关系，用旧的组织形态匹配新生产力，终将被效率更极致的新形态替代。",
       "summaryEn": "Productive forces determine production relations: organizations that match new productive forces with old forms will ultimately be replaced by a more radically efficient form.",
-      "meta": "Focus: organizational evolution",
-      "status": "Observation note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent"
+      ]
     },
     {
       "slug": "evolve-in-loop",
@@ -272,9 +257,12 @@ window.siteData = {
       "featured": true,
       "summary": "进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。",
       "summaryEn": "Evolution isn't a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.",
-      "meta": "Focus: feedback-driven growth",
-      "status": "Philosophy note",
-      "timeframe": "Ongoing practice"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "quantity-to-quality",
@@ -287,9 +275,11 @@ window.siteData = {
       "featured": false,
       "summary": "持续高质量的数据产生高质量的策略，高质量策略催生新的 alpha。这是一个自增强的飞轮，不是线性积累。",
       "summaryEn": "Sustained high-quality data produces high-quality strategies, and high-quality strategies spawn new alpha. It's a self-reinforcing flywheel, not linear accumulation.",
-      "meta": "Focus: data-strategy flywheel",
-      "status": "Research note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "quant-agent",
+        "real-quant-engine",
+        "quant-strategy-prototypes"
+      ]
     },
     {
       "slug": "knowledge-depreciates-experience-appreciates",
@@ -302,9 +292,10 @@ window.siteData = {
       "featured": false,
       "summary": "AI 让可检索的知识快速贬值，却让从踩坑里长出来的工程经验升值。设计能扛亿级并发的分布式架构，靠的不是教科书上的基本知识。",
       "summaryEn": "AI rapidly depreciates retrievable knowledge while appreciating engineering experience earned from real failures. Designing distributed architectures that survive hundred-million-scale concurrency takes more than textbook basics.",
-      "meta": "Focus: AI-era value shift",
-      "status": "Judgment note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "real-quant-engine",
+        "quant-agent"
+      ]
     },
     {
       "slug": "skills-devoured-tools-fortified",
@@ -317,9 +308,10 @@ window.siteData = {
       "featured": false,
       "summary": "模型能力越强，纯软件技能越像免费 API 一样被吞噬。真正难复刻的是连接物理世界的 tools——传感器、执行器、私有协议、真实环境的反馈闭环。",
       "summaryEn": "The stronger models get, the more pure-software skills get devoured like free APIs. Truly hard to replicate are tools that touch the physical world — sensors, actuators, private protocols, real-environment feedback loops.",
-      "meta": "Focus: AI-era moat shift",
-      "status": "Moat note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "real-quant-engine",
+        "quant-agent"
+      ]
     },
     {
       "slug": "pure-software-devalued-physical-premium",
@@ -332,9 +324,10 @@ window.siteData = {
       "featured": false,
       "summary": "大模型把纯软件能力不断内化为免费基础设施，与物理世界相连的软硬一体技术反而因真实数据闭环而升值。",
       "summaryEn": "Large models keep internalizing pure-software capability into free infrastructure, while software-hardware integration tied to the physical world appreciates on the back of real-world data loops.",
-      "meta": "Focus: physical-connected premium",
-      "status": "Value note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "real-quant-engine",
+        "quant-agent"
+      ]
     },
     {
       "slug": "ai-k-shaped-divergence",
@@ -347,9 +340,11 @@ window.siteData = {
       "featured": true,
       "summary": "AI 把世界撕成两极：应用侧越来越文科化，审美与品格决定胜负；技术侧越来越硬核，绑定物理世界的硬件、真实环境的感知—行动—反馈，以及自我进化。",
       "summaryEn": "AI splits the world into a K: apps go liberal-arts — taste and character decide who wins; tech goes hardcore — hardware bound to the physical world, perception–action–feedback in real environments, and self-evolution.",
-      "meta": "Focus: AI-era dual track",
-      "status": "Divergence note",
-      "timeframe": "2026 observation"
+      "relatedProjects": [
+        "xhs-growth-agent",
+        "real-quant-engine",
+        "ultimate-coders"
+      ]
     }
   ]
 };
