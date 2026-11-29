@@ -27,7 +27,7 @@ Machine-readable: https://www.jameryw.dev/llms-full.txt (full text) · https://w
 
 - [Home](https://www.jameryw.dev/) — featured projects and notes
 - [Projects](https://www.jameryw.dev/projects.html) — all 6 projects
-- [Notes](https://www.jameryw.dev/notes.html) — 12 working notes
+- [Notes](https://www.jameryw.dev/notes.html) — 13 working notes
 - [Showcase](https://www.jameryw.dev/showcase.html) — runnable demos
 - [About](https://www.jameryw.dev/about.html) — profile, latest progress, entry points
 - [Archive](https://www.jameryw.dev/archive.html) — static text index of everything
@@ -55,3 +55,4 @@ Machine-readable: https://www.jameryw.dev/llms-full.txt (full text) · https://w
 - [Skills Devoured, Tools Fortified](https://www.jameryw.dev/note.html?slug=skills-devoured-tools-fortified) — Moat · 2026 observation · 2026-07-13. The stronger models get, the more pure-software skills get devoured like free APIs. Truly hard to replicate are tools that touch the physical world — sensors, actuators, private protocols, real-environment feedback loops.
 - [Pure Software Devalued, Physical Integration Premium](https://www.jameryw.dev/note.html?slug=pure-software-devalued-physical-premium) — Value · 2026 observation · 2026-09-22. Large models keep internalizing pure-software capability into free infrastructure, while software-hardware integration tied to the physical world appreciates on the back of real-world data loops.
 - [K-Shaped Divergence In The AI Era](https://www.jameryw.dev/note.html?slug=ai-k-shaped-divergence) — Divergence · 2026 observation · 2026-10-21. AI splits the world into a K: apps go liberal-arts — taste and character decide who wins; tech goes hardcore — hardware bound to the physical world, perception–action–feedback in real environments, and self-evolution.
+- [Context Is All You Need](https://www.jameryw.dev/note.html?slug=context-is-all-you-need) — Context · 2026 observation · 2026-11-29. Treat the model as a fixed function and context as the variable. The same model with a different context can land a product generation apart.

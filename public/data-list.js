@@ -350,6 +350,21 @@ window.siteData = {
       "meta": "Focus: AI-era dual track",
       "status": "Divergence note",
       "timeframe": "2026 observation"
+    },
+    {
+      "slug": "context-is-all-you-need",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "code": "N13",
+      "label": "Context",
+      "title": "上下文就是一切",
+      "titleEn": "Context Is All You Need",
+      "featured": false,
+      "summary": "把模型当作固定函数，上下文才是变量。同一个模型换一套上下文，表现可以差出一个产品代差。",
+      "summaryEn": "Treat the model as a fixed function and context as the variable. The same model with a different context can land a product generation apart.",
+      "meta": "Focus: context engineering",
+      "status": "Judgment note",
+      "timeframe": "2026 observation"
     }
   ]
 };

@@ -703,6 +703,45 @@ window.siteData = {
         "Pick a side — avoid the soft middle"
       ],
       relatedProjects: ["xhs-growth-agent", "real-quant-engine", "ultimate-coders"]
+    },
+    {
+      slug: "context-is-all-you-need",
+      date: "2026-11-29",
+      updated: "2026-11-29",
+      code: "N13",
+      label: "Context",
+      title: "上下文就是一切",
+      titleEn: "Context Is All You Need",
+      featured: false,
+      summary: "把模型当作固定函数，上下文才是变量。同一个模型换一套上下文，表现可以差出一个产品代差。",
+      summaryEn: "Treat the model as a fixed function and context as the variable. The same model with a different context can land a product generation apart.",
+      meta: "Focus: context engineering",
+      status: "Judgment note",
+      timeframe: "2026 observation",
+      detailTitle: "模型趋同，上下文分胜负",
+      detailTitleEn: "When Models Converge, Context Decides",
+      overview:
+        "「Attention is all you need」讲的是模型内部的机制；到了产品层，真正决定表现的是上下文——哪些信息进入窗口、以什么顺序进入、什么时候压缩、什么时候丢弃。模型权重你改不了，上下文是你唯一能直接控制的变量。同一个模型吃进不同的上下文，输出的质量、稳定性和边界感完全是两回事。",
+      overviewEn:
+        "“Attention is all you need” describes the mechanism inside the model; at the product level, what decides behavior is context — which information enters the window, in what order, when it compacts, when it's dropped. You can't change the weights; context is the one variable you directly control. The same model fed different context is a different product in quality, stability, and edge awareness.",
+      lens: "The model is a fixed function; context is the variable. Selection, ordering, compaction, and state are where products diverge.",
+      lensZh: "模型是固定函数，上下文才是变量；选择、排序、压缩与状态，才是产品拉开差距的地方。",
+      bullets: [
+        "模型能力在趋同，上下文成了新的变量。同一个模型，喂不同的上下文，响应质量能差出一个产品代差。",
+        "上下文窗口大不等于上下文质量高。塞满窗口只会让信号被噪声稀释，检索、裁剪和排序比堆积更重要。",
+        "上下文工程是产品工程：什么进、什么出、以什么顺序、何时压缩、何时失效，都要像设计 API 一样设计。",
+        "上下文是活的。任务状态、记忆、工具返回、用户历史一起构成它，需要持续维护，而不是一次性拼接。",
+        "结论：别把赌注只押在更长的 prompt 或更强的模型上，押在上下文流水线上——它才是可积累、可复利的部分。"
+      ],
+      bulletsEn: [
+        "Model capability is converging; context is the new variable. The same model fed different context can land a product generation apart.",
+        "A bigger context window isn't better context. Filling it just dilutes signal with noise — retrieval, pruning, and ordering matter more than piling it on.",
+        "Context engineering is product engineering: what goes in, what stays out, in what order, when it compacts, when it expires — all designed like an API.",
+        "Context is alive. Task state, memory, tool returns, and user history make it up, and it takes continuous maintenance, not one-shot assembly.",
+        "Conclusion: don't bet only on longer prompts or stronger models. Bet on the context pipeline — the part that compounds."
+      ],
+      outputs: ["Context-over-model thesis", "Context engineering lens", "Signal-over-volume insight", "Context pipeline as moat"],
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "ultimate-coders"]
     }
   ]
 };
