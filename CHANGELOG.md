@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- New note: **上下文就是一切 / Context Is All You Need** (N13, 2026-11-29) — the model is a fixed function and context is the variable; selection, ordering, compaction and state are where products diverge. Full bilingual entry in `data.js`, its own 1200×630 card at `og/note-context-is-all-you-need.jpg`, and regenerated `data-list.js` / `llms*` / feed / archive / sitemap / `p/context-is-all-you-need.html`. Shipped with data.js v58, data-list.js v15 and SW cache `mysite-v248`
+- New note: **上下文就是一切 / Context Is All You Need** (N13, 2026-11-29) — the model is a fixed function and context is the variable; selection, ordering, compaction and state are where products diverge. Full bilingual entry in `data.js`, featured on the home notes band, its own 1200×630 card at `og/note-context-is-all-you-need.jpg`, and regenerated `data-list.js` / `llms*` / feed / archive / sitemap / `p/context-is-all-you-need.html`. Shipped with data.js v59, data-list.js v16 and SW cache `mysite-v249`
 - Touch layouts have a search entry now: a 40 px palette button in the topbar (≤980 px, where the desktop hint sits inside the collapsed `.topbar-meta`). It opens the same dialog, and Escape returns focus to it; its aria-label drops the `⌘K` suffix that only makes sense with a keyboard. `app.js` binds every `[data-palette-trigger]` and the close handler prefers whichever trigger is actually on-screen
 
 ### Changed
