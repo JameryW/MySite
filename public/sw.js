@@ -1,4 +1,4 @@
-const CACHE = 'mysite-v248';
+const CACHE = 'mysite-v249';
 /* Precache keys must exactly match the URLs pages request, otherwise
    caches.match() never hits (query params are part of the cache key).
    Bump styles.css?v= / app.js?v= / data.js?v= in every HTML head together
@@ -25,8 +25,8 @@ const SHELL = [
   './xiaohongshu-logo.png',
   './app.js?v=124',
   './boot-guard.js?v=3',
-  './data.js?v=58',
-  './data-list.js?v=15',
+  './data.js?v=59',
+  './data-list.js?v=16',
   './notfound.js',
   './favicon.svg',
   './manifest.json'
