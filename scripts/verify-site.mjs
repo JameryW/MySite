@@ -589,9 +589,18 @@ const dataListPath = join(PUBLIC, "data-list.js");
 if (!existsSync(dataListPath)) {
   fail("missing public/data-list.js — run npm run gen:seo");
 } else {
-  const listFileSize = readFileSync(dataListPath, "utf8").length;
+  const listSrc = readFileSync(dataListPath, "utf8");
+  const listFileSize = listSrc.length;
   const fullSize = readFileSync(join(PUBLIC, "data.js"), "utf8").length;
   if (listFileSize >= fullSize) fail("data-list.js is not smaller than data.js");
+  const listSandbox = { window: {} };
+  runInNewContext(listSrc, listSandbox, { filename: "data-list.js" });
+  const listNotes = (listSandbox.window.siteData && listSandbox.window.siteData.notes) || [];
+  const fullWithBuilds = (siteData.notes || []).filter((n) => Array.isArray(n.relatedProjects) && n.relatedProjects.length > 0).length;
+  const listWithBuilds = listNotes.filter((n) => Array.isArray(n.relatedProjects) && n.relatedProjects.length > 0).length;
+  if (fullWithBuilds > 0 && listWithBuilds !== fullWithBuilds) {
+    fail(`data-list.js: stripped relatedProjects from notes (${listWithBuilds}/${fullWithBuilds} preserved)`);
+  }
   for (const { name, html } of pages) {
     const detailShell = name === "project.html" || name === "note.html";
     if (detailShell && !html.includes("data.js?")) fail(`${name}: detail shell must load the full data.js`);
