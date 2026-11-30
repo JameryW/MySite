@@ -1,6 +1,6 @@
 # Jamery Wang — Personal Site
 
-> Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, working notes, and live demos in Chinese with an English toggle.
+> Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, thinking notes, and live demos in Chinese with an English toggle.
 
 Canonical: https://www.jameryw.dev
 Languages: Chinese (primary), English (site-wide toggle via localStorage `site-lang`)
@@ -27,7 +27,7 @@ Machine-readable: https://www.jameryw.dev/llms-full.txt (full text) · https://w
 
 - [Home](https://www.jameryw.dev/) — featured projects and notes
 - [Projects](https://www.jameryw.dev/projects.html) — all 6 projects
-- [Notes](https://www.jameryw.dev/notes.html) — 13 working notes
+- [Notes](https://www.jameryw.dev/notes.html) — 13 thinking notes
 - [Showcase](https://www.jameryw.dev/showcase.html) — runnable demos
 - [About](https://www.jameryw.dev/about.html) — profile, latest progress, entry points
 - [Archive](https://www.jameryw.dev/archive.html) — static text index of everything

@@ -3,7 +3,7 @@
   <channel>
     <title>Jamery Wang — Notes</title>
     <link>https://www.jameryw.dev/notes.html</link>
-    <description>Working notes on Agent engineering, kernels, memory, and build-in-public.</description>
+    <description>Thinking notes on Agent engineering, kernels, memory, and build-in-public.</description>
     <language>zh-cn</language>
     <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.jameryw.dev/feed.xml" rel="self" type="application/rss+xml" />
