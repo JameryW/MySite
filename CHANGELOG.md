@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - New note: **上下文就是一切 / Context Is All You Need** (N13, 2026-11-29) — the model is a fixed function and context is the variable; selection, ordering, compaction and state are where products diverge. Full bilingual entry in `data.js`, featured on the home notes band, its own 1200×630 card at `og/note-context-is-all-you-need.jpg`, and regenerated `data-list.js` / `llms*` / feed / archive / sitemap / `p/context-is-all-you-need.html`. Shipped with data.js v59, data-list.js v16 and SW cache `mysite-v249`
 - Touch layouts have a search entry now: a 40 px palette button in the topbar (≤980 px, where the desktop hint sits inside the collapsed `.topbar-meta`). It opens the same dialog, and Escape returns focus to it; its aria-label drops the `⌘K` suffix that only makes sense with a keyboard. `app.js` binds every `[data-palette-trigger]` and the close handler prefers whichever trigger is actually on-screen
 
+### Fixed
+
+- `boot-guard.js` used to stop watching for rendered cards after ~12.5 s: if `app.js` landed later than that on a slow connection, the "内容未能加载 / Content failed to load" notice stayed on screen even after the page had rendered. The guard now watches the DOM until the first card appears (`MutationObserver`, with a back-off poll for engines that lack it) and removes the notice the moment content lands. Bumped boot-guard.js v4 and SW cache `mysite-v251`
+
 ### Changed
 
 - Home and notes rename: **工作笔记 → 思考随笔** (EN `Working Notes` → `Thinking Notes`). The `section.notes` / `notes.topbarStatus` pairs, the home meta description, the notes.html OG/Twitter descriptions and the generated llms/feed copy change together; `data-i18n` pairs and the `I18N` dictionary stay in lockstep. Bumped app.js v125 and SW cache `mysite-v250`

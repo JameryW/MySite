@@ -6,28 +6,71 @@
 
    Keep this file ES5 and dependency-free: it must run on the same engines that
    failed to run app.js. It is loaded with `defer`, so it runs after app.js has
-   had its chance, then re-checks for a few seconds in case app.js arrives late. */
+   had its chance. If the notice does appear, it keeps watching the DOM until
+   content arrives and removes itself the moment app.js lands — however late —
+   so a slow connection can never leave a stale "content failed" banner on a
+   page that has since rendered. */
 (function () {
   var CONTAINERS =
     '[data-home-projects],[data-project-library],[data-note-library],[data-project-detail],[data-note-detail],[data-showcase],[data-now-building]';
   var CARDS = '.work-card,.note-card,.repo-card,.note-entry-card,.showcase-card,.track-card,.note-point,.notfound-hero,.about-now-row';
-  var tries = 0;
+  var observer = null;
+  var pollTimer = 0;
+  var pollTries = 0;
 
   function rendered() {
     return document.querySelectorAll(CARDS).length > 0;
   }
 
+  function stopWatching() {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = 0;
+    }
+  }
+
   function remove() {
     var box = document.getElementById('boot-guard');
     if (box && box.parentNode) box.parentNode.removeChild(box);
+    stopWatching();
+  }
+
+  function check() {
+    if (!rendered()) return false;
+    remove();
+    return true;
+  }
+
+  function watch() {
+    if (observer || pollTimer) return;
+    if (typeof MutationObserver === 'function') {
+      /* The cards are inserted by innerHTML after app.js runs, so a childList
+         observer catches a late landing immediately and costs nothing while
+         the page is idle. */
+      observer = new MutationObserver(check);
+      observer.observe(document.documentElement || document.body, {
+        childList: true,
+        subtree: true
+      });
+    } else {
+      /* Old engines without MutationObserver: poll, backing off after the
+         first 30 seconds. A page that can never render keeps the notice, but
+         the timer stays cheap (one querySelectorAll every 5s). */
+      pollTimer = setTimeout(function poll() {
+        pollTries += 1;
+        if (check()) return;
+        pollTimer = setTimeout(poll, pollTries < 30 ? 1000 : 5000);
+      }, 1000);
+    }
   }
 
   function show() {
     if (!document.querySelector(CONTAINERS)) return;
-    if (rendered()) {
-      remove();
-      return;
-    }
+    if (check()) return;
     if (!document.getElementById('boot-guard')) {
       var box = document.createElement('div');
       box.id = 'boot-guard';
@@ -48,11 +91,7 @@
       var host = document.querySelector('main') || document.querySelector('.site-frame') || document.body;
       host.insertBefore(box, host.firstChild);
     }
-    // app.js may still be in flight on a slow link: stop watching once it lands.
-    if (tries < 20) {
-      tries += 1;
-      setTimeout(show, 500);
-    }
+    watch();
   }
 
   function start() {
