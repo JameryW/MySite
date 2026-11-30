@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Home and notes rename: **工作笔记 → 思考随笔** (EN `Working Notes` → `Thinking Notes`). The `section.notes` / `notes.topbarStatus` pairs, the home meta description, the notes.html OG/Twitter descriptions and the generated llms/feed copy change together; `data-i18n` pairs and the `I18N` dictionary stay in lockstep. Bumped app.js v125 and SW cache `mysite-v250`
 - Social previews are per page now: 26 committed 1200×630 cards under `public/og/` (home / projects / notes / showcase / about / archive / project shell / note shell + one per project and note slug), and every page's `og:image` / `twitter:image` points at its own card instead of the single site image. `verify-site` fails on a missing or non-1200×630 card, a `twitter:image` that differs, duplicate detail cards, or an orphaned file
 - Home layout shift removed: the home sections are filled from `data-list.js` after first paint, so the work list / demo grid / hero console grew and pushed #demos and #notes down. `styles-home.css` now reserves the measured rendered height of `[data-home-projects]`, `[data-home-demos]` and `.hero-console` per breakpoint behind `@media (scripting: enabled)` (no-JS pages keep flowing naturally). Measured CLS: 1440 0.063→0.000, 1024 0.232→0.001, 1920 0.103→0.000, 390/768 0.000→0.000
 

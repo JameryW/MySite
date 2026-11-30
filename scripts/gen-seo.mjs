@@ -55,7 +55,7 @@ const socials = [
 ];
 
 const siteSummary =
-  "Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, working notes, and live demos in Chinese with an English toggle.";
+  "Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, thinking notes, and live demos in Chinese with an English toggle.";
 
 /* ── llms.txt ── */
 const llms = [
@@ -84,7 +84,7 @@ const llms = [
   "",
   `- [Home](${SITE}/) — featured projects and notes`,
   `- [Projects](${SITE}/projects.html) — all ${projects.length} projects`,
-  `- [Notes](${SITE}/notes.html) — ${notes.length} working notes`,
+  `- [Notes](${SITE}/notes.html) — ${notes.length} thinking notes`,
   `- [Showcase](${SITE}/showcase.html) — runnable demos`,
   `- [About](${SITE}/about.html) — profile, latest progress, entry points`,
   `- [Archive](${SITE}/archive.html) — static text index of everything`,
@@ -236,7 +236,7 @@ const feed = [
   "  <channel>",
   "    <title>Jamery Wang — Notes</title>",
   `    <link>${SITE}/notes.html</link>`,
-  "    <description>Working notes on Agent engineering, kernels, memory, and build-in-public.</description>",
+  "    <description>Thinking notes on Agent engineering, kernels, memory, and build-in-public.</description>",
   "    <language>zh-cn</language>",
   maxUpdated ? `    <lastBuildDate>${rfc822(maxUpdated)}</lastBuildDate>` : "",
   `    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />`,
