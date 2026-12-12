@@ -12,6 +12,7 @@ Static personal website for Jamery Wang — a geek-themed, AI-focused personal s
 - `npm run check` — zero-dependency release checks (CSP hashes, cache versions, SW precache keys, refs, sitemap)
 - `npm run gen:seo` — regenerate llms.txt / llms-full.txt / feed.xml / archive.html / sitemap.xml from `data.js`
 - `npm run deploy` — rsync `public/` to the production VPS with backup + verification
+- `npm run qa:live` — post-deploy QA against the live origin (precache 200s, overflow matrix, CLS/LCP, offline SW) using a local Chrome
 - No test suite, linter, or build step is configured
 
 ## Architecture

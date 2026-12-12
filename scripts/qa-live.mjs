@@ -1,0 +1,300 @@
+#!/usr/bin/env node
+/**
+ * Live-site QA for the essays pages (zero dependencies).
+ *
+ * The release checks in scripts/verify-site.mjs are static: they cannot see
+ * the deployed bytes, the real network, or the service worker. This script
+ * runs the checks that only make sense against a deployed origin:
+ *
+ *   1. every sw.js precache URL answers 200 anonymously (the /404.html lesson)
+ *   2. the essays pages have no horizontal overflow at phone → desktop widths,
+ *      in both languages
+ *   3. cold-load CLS/LCP for the index and an essay detail (needs a local
+ *      Chrome; the origin is cross-border, so these are network-bound)
+ *   4. the service worker installs one cache, and offline navigations to the
+ *      listing and to a ?slug= detail URL still render (shell fallback)
+ *
+ * Usage:
+ *   node scripts/qa-live.mjs [--base https://www.jameryw.dev] [--quick]
+ *                            [--json] [--keep-open]
+ *
+ * CHROME may point at a Chrome/Chromium binary; otherwise the usual macOS /
+ * Linux locations are tried. Without a browser the script still runs the HTTP
+ * checks and reports the browser checks as "skipped" (exit 0).
+ */
+import { spawn } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { runInNewContext } from "node:vm";
+
+const args = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const hit = args.find((arg) => arg.startsWith(`--${name}=`));
+  return hit ? hit.split("=").slice(1).join("=") : fallback;
+};
+const has = (name) => args.includes(`--${name}`);
+const BASE = flag("base", "https://www.jameryw.dev").replace(/\/$/, "");
+const QUICK = has("quick");
+const AS_JSON = has("json");
+
+const CHROME_CANDIDATES = [
+  process.env.CHROME,
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser"
+].filter(Boolean);
+const CHROME = CHROME_CANDIDATES.find((candidate) => existsSync(candidate)) || null;
+
+const results = [];
+const record = (name, ok, detail) => {
+  results.push({ name, ok, detail });
+  if (!AS_JSON) console.log(`${ok ? "  ok  " : "FAIL  "}${name}${detail ? ` — ${detail}` : ""}`);
+};
+const skip = (name, why) => {
+  results.push({ name, ok: true, skipped: true, detail: why });
+  if (!AS_JSON) console.log(`  --  ${name} — skipped (${why})`);
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/* ── 1. precache audit (HTTP only) ─────────────────────────────────────── */
+const checkPrecache = async () => {
+  const sw = await (await fetch(`${BASE}/sw.js`)).text();
+  const block = sw.match(/const SHELL = \[([\s\S]*?)\];/);
+  if (!block) return record("sw.js precache list", false, "SHELL not found");
+  const entries = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const broken = [];
+  for (const entry of entries) {
+    if (!entry.startsWith("./")) continue;
+    const url = `${BASE}/${entry.slice(2)}`;
+    try {
+      const res = await fetch(url, { redirect: "follow" });
+      if (res.status !== 200) broken.push(`${entry} → ${res.status}`);
+    } catch (error) {
+      broken.push(`${entry} → ${error.message}`);
+    }
+  }
+  record(
+    "sw.js precache URLs answer 200 anonymously",
+    broken.length === 0,
+    broken.length ? broken.slice(0, 4).join(", ") : `${entries.length} entries`
+  );
+};
+
+/* ── 2. a real browser is needed for the rest ──────────────────────────── */
+const connect = async () => {
+  const profile = mkdtempSync(join(tmpdir(), "qa-live-"));
+  const port = 9200 + Math.floor(Math.random() * 300);
+  const chrome = spawn(CHROME, [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+    `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`,
+    "--window-size=1440,900", "about:blank"
+  ], { stdio: "ignore" });
+  for (let attempt = 0; attempt < 160; attempt += 1) {
+    try {
+      if ((await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break;
+    } catch (error) {
+      if (attempt === 159) throw new Error("chrome devtools port never opened");
+    }
+    await sleep(150);
+  }
+  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+  let id = 0;
+  const pending = new Map();
+  ws.onmessage = (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      pending.get(message.id)(message);
+      pending.delete(message.id);
+    }
+  };
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    id += 1;
+    pending.set(id, (message) => (message.error ? reject(new Error(JSON.stringify(message.error))) : resolve(message.result)));
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async (expression) => {
+    const out = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    return out.result && out.result.value;
+  };
+  const close = async () => {
+    ws.close();
+    chrome.kill("SIGKILL");
+    await sleep(200);
+    rmSync(profile, { recursive: true, force: true });
+  };
+  await send("Runtime.enable");
+  await send("Page.enable");
+  await send("Network.enable");
+  await send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `
+window.__cls = [];
+window.__lcp = [];
+try {
+  new PerformanceObserver(function (list) {
+    list.getEntries().forEach(function (e) {
+      if (!e.hadRecentInput) window.__cls.push(e.value);
+    });
+  }).observe({ type: "layout-shift", buffered: true });
+  new PerformanceObserver(function (list) {
+    list.getEntries().forEach(function (e) {
+      window.__lcp.push({ t: Math.round(e.startTime), node: e.element ? e.element.nodeName : null });
+    });
+  }).observe({ type: "largest-contentful-paint", buffered: true });
+} catch (e) {}
+`
+  });
+  const goto = async (url, wait = 4000) => {
+    await send("Page.navigate", { url });
+    await sleep(wait);
+  };
+  return { send, evaluate, goto, close };
+};
+
+const detailUrl = async () => {
+  /* Read the live pruned data file rather than regexing it: the first "slug"
+     in the file belongs to a project, not an essay. */
+  const source = await (await fetch(`${BASE}/data-list.js`)).text();
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const notes = (sandbox.window.siteData && sandbox.window.siteData.notes) || [];
+  const slug = (notes[0] && notes[0].slug) || "context-is-all-you-need";
+  return `${BASE}/note.html?slug=${slug}`;
+};
+
+const checkOverflow = async (browser, detail) => {
+  const pages = [`${BASE}/notes.html`, detail];
+  const widths = [320, 390, 768, 1024, 1440];
+  const problems = [];
+  let runs = 0;
+  for (const page of pages) {
+    for (const width of widths) {
+      for (const lang of ["zh", "en"]) {
+        await browser.send("Emulation.setDeviceMetricsOverride", {
+          width, height: 900, deviceScaleFactor: 1, mobile: width <= 760
+        });
+        await browser.goto(`${page}${page.includes("?") ? "&" : "?"}lang=${lang}`, 2600);
+        const out = await browser.evaluate(`({
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          rows: document.querySelectorAll("[data-note-library] > a").length,
+          hydrated: !!document.querySelector(".essay-page, .essay-lead")
+        })`);
+        runs += 1;
+        if (!out || out.overflow > 0) problems.push(`${page.split("/").pop()}@${width}/${lang} overflow=${out && out.overflow}`);
+        if (!out || !out.hydrated) problems.push(`${page.split("/").pop()}@${width}/${lang} not hydrated`);
+      }
+    }
+  }
+  record("no horizontal overflow across the width/language matrix", problems.length === 0,
+    problems.length ? problems.slice(0, 4).join(" | ") : `${runs} page loads`);
+};
+
+const checkVitals = async (browser, detail) => {
+  const cases = [
+    { name: "index @390", url: `${BASE}/notes.html`, width: 390 },
+    { name: "index @1440", url: `${BASE}/notes.html`, width: 1440 },
+    { name: "essay @390", url: detail, width: 390 }
+  ];
+  const problems = [];
+  const measured = [];
+  for (const test of cases) {
+    await browser.send("Emulation.setDeviceMetricsOverride", {
+      width: test.width, height: 900, deviceScaleFactor: 1, mobile: test.width <= 760
+    });
+    await browser.goto(test.url, 6500);
+    const out = await browser.evaluate(`({
+      cls: Math.round(window.__cls.reduce(function (a, b) { return a + b; }, 0) * 1000) / 1000,
+      lcp: (window.__lcp[window.__lcp.length - 1] || {}).t || null,
+      fcp: (performance.getEntriesByName("first-contentful-paint")[0] || {}).startTime || null
+    })`);
+    measured.push(`${test.name} CLS ${out.cls} / LCP ${Math.round((out.lcp || 0) / 100) / 10}s`);
+    if (!out || out.cls > 0.1) problems.push(`${test.name} CLS ${out && out.cls}`);
+    if (!out || !out.lcp) problems.push(`${test.name} no LCP`);
+  }
+  record("cold-load CLS stays 'good' (< 0.1) with an LCP entry (unthrottled)", problems.length === 0,
+    problems.length ? problems.join(" | ") : measured.join(" · "));
+};
+
+const checkOffline = async (browser, detail) => {
+  await browser.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await browser.goto(`${BASE}/notes.html`, 11000);
+  const online = await browser.evaluate(`(async () => {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const keys = await caches.keys();
+    const name = keys.find((key) => key.startsWith("mysite-"));
+    const cached = name ? await (await caches.open(name)).keys() : [];
+    return {
+      controlled: !!navigator.serviceWorker.controller,
+      state: reg && reg.active && reg.active.state,
+      caches: keys,
+      cached: cached.length
+    };
+  })()`);
+  if (!online || !online.controlled || online.caches.length !== 1) {
+    return record("service worker installs one cache and takes control", false, JSON.stringify(online));
+  }
+  record("service worker installs one cache and takes control", true,
+    `${online.caches[0]}, ${online.cached} precached URLs`);
+
+  await browser.send("Network.emulateNetworkConditions", {
+    offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0
+  });
+  await sleep(300);
+  await browser.goto(`${BASE}/notes.html`, 4500);
+  const offlineList = await browser.evaluate(`({
+    rows: document.querySelectorAll("[data-note-library] > a").length,
+    title: document.title
+  })`);
+  await browser.goto(detail, 5500);
+  const offlineDetail = await browser.evaluate(`({
+    page: !!document.querySelector(".essay-page"),
+    h1: (document.querySelector(".essay-title") || {}).textContent ? "present" : "missing",
+    points: document.querySelectorAll(".essay-point").length
+  })`);
+  await browser.send("Network.emulateNetworkConditions", {
+    offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1
+  });
+  const ok = offlineList && offlineList.rows > 0 && offlineDetail && offlineDetail.page && offlineDetail.points > 0;
+  record("offline listing + ?slug= detail still render", ok,
+    ok ? `listing ${offlineList.rows} rows, detail ${offlineDetail.points} points` : JSON.stringify({ offlineList, offlineDetail }));
+};
+
+const main = async () => {
+  await checkPrecache();
+  if (!CHROME) {
+    skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
+  } else {
+    const browser = await connect();
+    try {
+      const detail = await detailUrl();
+      await checkOverflow(browser, detail);
+      if (QUICK) {
+        skip("cold-load vitals", "--quick");
+        skip("offline service worker", "--quick");
+      } else {
+        await checkVitals(browser, detail);
+        await checkOffline(browser, detail);
+      }
+    } finally {
+      if (!has("keep-open")) await browser.close();
+    }
+  }
+
+  const failures = results.filter((row) => !row.ok);
+  if (AS_JSON) console.log(JSON.stringify({ base: BASE, results }, null, 2));
+  if (failures.length) {
+    console.error(`\n${failures.length} live check(s) failed`);
+    process.exitCode = 1;
+  } else if (!AS_JSON) {
+    console.log("\nAll live checks passed");
+  }
+};
+
+main().catch((error) => {
+  console.error(`qa-live failed: ${error.message}`);
+  process.exitCode = 1;
+});
