@@ -459,6 +459,10 @@ const checkParity = async (browser, detail) => {
     builds: document.querySelectorAll(".essay-build").length,
     rail: !!document.querySelector(".essay-rail")
   })`;
+  const projectDetailMeasure = `({
+    sections: [...document.querySelectorAll("main .section")].map((node) => Math.round(node.getBoundingClientRect().height)).join(","),
+    cards: document.querySelectorAll("main .track-card").length
+  })`;
   await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
   await browser.goto(detail, 2600);
   const detailPre = await browser.evaluate(detailMeasure);
@@ -476,6 +480,29 @@ const checkParity = async (browser, detail) => {
     record("prerendered essay detail body hydrates without moving", detailOk,
       detailOk ? `layout ${detailPre.layout}/${detailPost.layout}px, ${detailPost.points} points, ${detailPost.builds} builds`
         : JSON.stringify({ detailPre, detailPost }));
+  }
+
+  const projectSource = await (await fetch(`${BASE}/data-list.js`)).text();
+  const projectSandbox = { window: {} };
+  runInNewContext(projectSource, projectSandbox, { filename: "data-list.js" });
+  const firstProject = ((projectSandbox.window.siteData && projectSandbox.window.siteData.projects) || [])[0];
+  const projectDetail = `${BASE}/project.html?slug=${(firstProject && firstProject.slug) || "xhs-growth-agent"}`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(projectDetail, 2600);
+  const projectDetailPre = await browser.evaluate(projectDetailMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(projectDetail, 4200);
+  const projectDetailPost = await browser.evaluate(projectDetailMeasure);
+  if (!projectDetailPre || projectDetailPre.cards === 0) {
+    record("prerendered project detail body hydrates without moving", true,
+      "skipped: this origin serves the JS detail shell (use the deployed origin to exercise the prerendered file)");
+  } else {
+    const projectDetailOk = projectDetailPost && projectDetailPre.cards > 0
+      && projectDetailPost.cards === projectDetailPre.cards
+      && projectDetailPost.sections === projectDetailPre.sections;
+    record("prerendered project detail body hydrates without moving", projectDetailOk,
+      projectDetailOk ? `${projectDetailPost.cards} cards, sections ${projectDetailPre.sections} = ${projectDetailPost.sections}`
+        : JSON.stringify({ projectDetailPre, projectDetailPost }));
   }
 };
 
