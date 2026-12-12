@@ -110,6 +110,28 @@ const checkIndexPrerender = async () => {
     problems.length ? problems.join(", ") : `1 lead + ${rows} rows, count ${count}`);
 };
 
+const checkShowcasePrerender = async () => {
+  const [html, source] = await Promise.all([
+    (await fetch(`${BASE}/showcase.html`)).text(),
+    (await fetch(`${BASE}/data-list.js`)).text()
+  ]);
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const demos = ((sandbox.window.siteData && sandbox.window.siteData.projects) || []).filter((project) => project.demoUrl);
+  const start = html.indexOf("<!-- gen:showcase-index start -->");
+  const end = html.indexOf("<!-- gen:showcase-index end -->");
+  const block = start >= 0 && end > start ? html.slice(start, end) : "";
+  const cards = (block.match(/class="showcase-card"/g) || []).length;
+  const problems = [];
+  if (!block) problems.push("showcase-index markers missing");
+  if (cards !== demos.length) problems.push(`cards: ${cards} (expected ${demos.length})`);
+  const missing = demos.filter((project) => !block.includes(project.demoUrl));
+  if (missing.length) problems.push(`missing demos: ${missing.slice(0, 3).map((project) => project.slug).join(", ")}`);
+  if (/class="[^"]*\breveal\b/.test(block)) problems.push("prerendered block carries .reveal");
+  record("showcase cards ship in the HTML (no-JS)", problems.length === 0,
+    problems.length ? problems.join(", ") : `${cards} cards`);
+};
+
 const checkProjectsPrerender = async () => {
   const [html, source] = await Promise.all([
     (await fetch(`${BASE}/projects.html`)).text(),
@@ -306,6 +328,23 @@ const checkParity = async (browser, detail) => {
   record("prerendered projects listing hydrates without moving", projectOk,
     projectOk ? `grid ${projectPre.grid}/${projectPost.grid}px, ${projectPost.cards} cards`
       : JSON.stringify({ projectPre, projectPost }));
+
+  const showcaseMeasure = `({
+    grid: Math.round(document.querySelector(".showcase-grid").getBoundingClientRect().height),
+    cards: document.querySelectorAll(".showcase-card").length
+  })`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(`${BASE}/showcase.html`, 2600);
+  const showcasePre = await browser.evaluate(showcaseMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(`${BASE}/showcase.html`, 4200);
+  const showcasePost = await browser.evaluate(showcaseMeasure);
+  const showcaseOk = showcasePre && showcasePost && showcasePre.cards > 0
+    && showcasePost.cards === showcasePre.cards
+    && Math.abs(showcasePre.grid - showcasePost.grid) <= 2;
+  record("prerendered showcase cards hydrate without moving", showcaseOk,
+    showcaseOk ? `grid ${showcasePre.grid}/${showcasePost.grid}px, ${showcasePost.cards} cards`
+      : JSON.stringify({ showcasePre, showcasePost }));
 };
 
 const checkOffline = async (browser, detail) => {
@@ -356,6 +395,7 @@ const main = async () => {
   await checkPrecache();
   await checkIndexPrerender();
   await checkProjectsPrerender();
+  await checkShowcasePrerender();
   if (!CHROME) {
     skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
   } else {

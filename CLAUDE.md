@@ -32,7 +32,7 @@ Content is driven entirely by `data.js`, which sets `window.siteData` with `proj
 
 **Cross-referencing:** Projects and notes link to each other via `relatedNotes[]` and `relatedProjects[]` slug arrays.
 
-**Prerendered listings:** `notes.html` ships a generated copy of the essays index (lead + rows) between `<!-- gen:essay-index start/end -->`, and `projects.html` ships its six cards between `<!-- gen:project-index start/end -->` — both with bilingual pairs and the static count, written by `npm run gen:seo`; `npm run check` fails when either drifts from `data.js`. Never edit inside the markers by hand.
+**Prerendered listings:** `notes.html` ships a generated copy of the essays index (lead + rows) between `<!-- gen:essay-index start/end -->`, `projects.html` ships its six cards between `<!-- gen:project-index start/end -->`, and `showcase.html` ships its three demo cards between `<!-- gen:showcase-index start/end -->` — all with bilingual pairs (and static counts on the first two), written by `npm run gen:seo`; `npm run check` fails when any of them drifts from `data.js`. Never edit inside the markers by hand.
 
 ### File responsibilities
 

@@ -685,6 +685,37 @@ if (projectStart === -1 || projectEnd === -1 || projectEnd < projectStart) {
   pass(`projects index prerender: ${cards} cards in projects.html, bilingual, no .reveal`);
 }
 
+const showcasePageHtml = (pages.find(({ name }) => name === "showcase.html") || {}).html || "";
+const showcaseStartTag = "<!-- gen:showcase-index start -->";
+const showcaseEndTag = "<!-- gen:showcase-index end -->";
+const showcaseStart = showcasePageHtml.indexOf(showcaseStartTag);
+const showcaseEnd = showcasePageHtml.indexOf(showcaseEndTag);
+const demoProjects = (siteData.projects || []).filter((project) => project.demoUrl);
+if (showcaseStart === -1 || showcaseEnd === -1 || showcaseEnd < showcaseStart) {
+  fail("showcase.html: generated showcase-index markers are missing");
+} else {
+  const block = showcasePageHtml.slice(showcaseStart + showcaseStartTag.length, showcaseEnd);
+  const cards = (block.match(/class="showcase-card"/g) || []).length;
+  if (cards !== demoProjects.length) {
+    fail(`showcase.html: showcase ships ${cards} cards for ${demoProjects.length} demo projects`);
+  }
+  const missingDemo = demoProjects.filter((project) => !block.includes(project.demoUrl));
+  if (missingDemo.length) {
+    fail(`showcase.html: showcase is missing demo URL(s): ${missingDemo.map((project) => project.slug).slice(0, 3).join(", ")}`);
+  }
+  const missingDetail = demoProjects.filter((project) => !block.includes(`project.html?slug=${project.slug}`));
+  if (missingDetail.length) {
+    fail(`showcase.html: showcase is missing detail link(s): ${missingDetail.map((project) => project.slug).slice(0, 3).join(", ")}`);
+  }
+  if (!block.includes("data-lang-zh") || !block.includes("data-lang-en")) {
+    fail("showcase.html: prerendered showcase cards are not bilingual");
+  }
+  if (/class="[^"]*\breveal\b/.test(block)) {
+    fail("showcase.html: prerendered showcase cards must not carry .reveal (no-JS visitors would see nothing)");
+  }
+  pass(`showcase prerender: ${cards} bilingual cards in showcase.html, no .reveal`);
+}
+
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
        cannot parse ES2020 syntax, and the failure mode is a *parse-time*
