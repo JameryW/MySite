@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The essays index is **prerendered into `notes.html`**: `gen-seo` now writes the newest-first lead panel + 12 dated rows (bilingual pairs, static note count, and deliberately no `.reveal`) between `<!-- gen:essay-index start/end -->` markers. The listing's LCP element (the lead summary) now paints with the HTML instead of after `data-list.js` + `app.js`, and JS-off visitors can read the whole index. `npm run check` fails when the block drifts from `data.js`, loses a slug, ships one language, carries `.reveal` or shows a stale count; `npm run qa:live` asserts both the static block and that hydration does not move it (1440 zh: index 2264/2264 px, lead 399/399 px)
+- The projects listing gets the same treatment: `gen-seo` writes its six cards into `projects.html` between `<!-- gen:project-index start/end -->` markers (bilingual pairs, static project count, no `.reveal`), so the page is readable without JS and its cards no longer wait on `app.js`. `verify-site` and `npm run qa:live` assert the block and that hydration does not move it (1440 zh grid 1398/1398 px, 390 zh grid 2527/2527 px); the page's noscript copy now says the index is static while search / language / theme need JavaScript
 - JS-disabled visitors now see `.reveal` blocks (the footer among them): all seven app pages carry a `<noscript>` style that forces `.reveal` visible, and the essays page tells no-JS readers that the index is static while search / language / theme need JavaScript
 
 ### Fixed

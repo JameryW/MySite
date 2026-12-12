@@ -110,6 +110,30 @@ const checkIndexPrerender = async () => {
     problems.length ? problems.join(", ") : `1 lead + ${rows} rows, count ${count}`);
 };
 
+const checkProjectsPrerender = async () => {
+  const [html, source] = await Promise.all([
+    (await fetch(`${BASE}/projects.html`)).text(),
+    (await fetch(`${BASE}/data-list.js`)).text()
+  ]);
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const projects = (sandbox.window.siteData && sandbox.window.siteData.projects) || [];
+  const start = html.indexOf("<!-- gen:project-index start -->");
+  const end = html.indexOf("<!-- gen:project-index end -->");
+  const block = start >= 0 && end > start ? html.slice(start, end) : "";
+  const cards = (block.match(/class="repo-card project-entry-card"/g) || []).length;
+  const count = (html.match(/<strong data-project-count>(\d+)<\/strong>/) || [])[1];
+  const missing = projects.filter((project) => !block.includes(`project.html?slug=${project.slug}`));
+  const problems = [];
+  if (!block) problems.push("project-index markers missing");
+  if (cards !== projects.length) problems.push(`cards: ${cards} (expected ${projects.length})`);
+  if (missing.length) problems.push(`missing slugs: ${missing.slice(0, 3).join(", ")}`);
+  if (Number(count) !== projects.length) problems.push(`count: ${count} (expected ${projects.length})`);
+  if (/class="[^"]*\breveal\b/.test(block)) problems.push("prerendered block carries .reveal");
+  record("projects index ships in the HTML (no-JS)", problems.length === 0,
+    problems.length ? problems.join(", ") : `${cards} cards, count ${count}`);
+};
+
 
 const connect = async () => {
   const profile = mkdtempSync(join(tmpdir(), "qa-live-"));
@@ -261,9 +285,27 @@ const checkParity = async (browser, detail) => {
   await browser.goto(`${BASE}/notes.html`, 4200);
   const post = await browser.evaluate(measure);
   const ok = pre && post && pre.rows > 0 && post.rows === pre.rows && Math.abs(pre.index - post.index) <= 2 && Math.abs(pre.lead - post.lead) <= 2;
-  record("prerendered index hydrates without moving", ok,
+  record("prerendered essays index hydrates without moving", ok,
     ok ? `index ${pre.index}/${post.index}px, lead ${pre.lead}/${post.lead}px, ${post.rows} rows`
       : JSON.stringify({ pre, post }));
+
+  const projectMeasure = `({
+    grid: Math.round(document.querySelector(".project-page-grid").getBoundingClientRect().height),
+    cards: document.querySelectorAll(".project-entry-card").length,
+    count: (document.querySelector("[data-project-count]") || {}).textContent
+  })`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(`${BASE}/projects.html`, 2600);
+  const projectPre = await browser.evaluate(projectMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(`${BASE}/projects.html`, 4200);
+  const projectPost = await browser.evaluate(projectMeasure);
+  const projectOk = projectPre && projectPost && projectPre.cards > 0
+    && projectPost.cards === projectPre.cards
+    && Math.abs(projectPre.grid - projectPost.grid) <= 2;
+  record("prerendered projects listing hydrates without moving", projectOk,
+    projectOk ? `grid ${projectPre.grid}/${projectPost.grid}px, ${projectPost.cards} cards`
+      : JSON.stringify({ projectPre, projectPost }));
 };
 
 const checkOffline = async (browser, detail) => {
@@ -313,6 +355,7 @@ const checkOffline = async (browser, detail) => {
 const main = async () => {
   await checkPrecache();
   await checkIndexPrerender();
+  await checkProjectsPrerender();
   if (!CHROME) {
     skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
   } else {
