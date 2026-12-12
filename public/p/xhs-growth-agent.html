@@ -171,7 +171,7 @@
       </header>
 
       <main id="main-content" data-project-detail tabindex="-1">
-      <div class="prerender-hero"><section class="page-hero">
+      <section class="prerender-hero page-hero">
         <nav class="detail-breadcrumb" aria-label="面包屑导航">
           <a href="./index.html"><span data-lang-zh>首页</span><span data-lang-en>Home</span></a><span aria-hidden="true">/</span>
           <a href="./projects.html"><span data-lang-zh>项目</span><span data-lang-en>Projects</span></a><span aria-hidden="true">/</span>
@@ -189,7 +189,74 @@
           <a class="button secondary" href="https://github.com/JameryW/XhsGrowthAgent" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span data-lang-zh>查看源码</span><span data-lang-en>View source</span></a>
           <a class="button secondary" href="./projects.html"><span data-lang-zh>返回项目</span><span data-lang-en>Back to projects</span></a>
         </div>
-      </section></div>
+      </section>
+<section class="section">
+  <div class="section-head"><h2><span data-lang-zh>关键设计</span><span data-lang-en>Key design</span></h2></div>
+  <div class="build-track-grid">
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
+      <h3><span data-lang-zh>内核分层</span><span data-lang-en>Kernel layers</span></h3>
+      <p><span data-lang-zh>RuntimeState /<wbr> Artifact /<wbr> Event、Context Compiler、Tool Runtime、Durable Scheduler、Decision/<wbr>Action Gate。</span><span data-lang-en>RuntimeState /<wbr> Artifact /<wbr> Event, Context Compiler, Tool Runtime, Durable Scheduler, Decision/<wbr>Action Gate.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
+      <h3><span data-lang-zh>公开产品面</span><span data-lang-en>Public surface</span></h3>
+      <p><span data-lang-zh>Showcase 浏览已授权案例；Workflow Replay 逐步回放从趋势发现到内容审核的证据链。</span><span data-lang-en>Showcase browses approved cases; Workflow Replay steps through the evidence chain from trend discovery to review.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
+      <h3><span data-lang-zh>登录工作区</span><span data-lang-en>Signed-in workspace</span></h3>
+      <p><span data-lang-zh>趋势发现 /<wbr> 商单 Brief /<wbr> 自由创作三条路径，配套 analytics、草稿闭环与按账号隔离。</span><span data-lang-en>Trend discovery /<wbr> brief /<wbr> free-create paths, with analytics, draft loops, and account isolation.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
+      <h3><span data-lang-zh>可选记忆</span><span data-lang-en>Optional memory</span></h3>
+      <p><span data-lang-zh>hy-memory 默认关闭，把跨会话偏好与运营经验沉淀为可检索资产。</span><span data-lang-en>hy-memory stays off by default and can retain cross-session preferences as searchable assets.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 05</p>
+      <h3><span data-lang-zh>多端复用</span><span data-lang-en>Multi-surface reuse</span></h3>
+      <p><span data-lang-zh>同一套工作流可从 Web UI、CLI、API 或终端扩展复用，支持断点续跑与安全 takeover。</span><span data-lang-en>The same workflow runs from Web UI, CLI, API, or terminal extensions, with resume and safe takeover.</span></p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><h2><span data-lang-zh>相关随笔</span><span data-lang-en>Related essays</span></h2></div>
+  <div class="build-track-grid related-track-grid">
+    <a class="track-card related-card related-note-card" href="./note.html?slug=why-agents-matter">
+      <p class="stack-label">N1 / Agents</p>
+      <h3><span data-lang-zh>为什么 Agent 重要</span><span data-lang-en>Why Agents Matter</span></h3>
+      <p><span data-lang-zh>我更关心连续执行、记忆和工具协作，而不是单轮问答的漂亮程度。</span><span data-lang-en>I care more about continuous execution, memory, and tool collaboration than about polished single-turn answers.</span></p>
+      <div class="card-actions">
+        <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="track-card related-card related-note-card" href="./note.html?slug=prompt-engineering-evolution">
+      <p class="stack-label">N4 / Prompt</p>
+      <h3><span data-lang-zh>提示工程正在演进</span><span data-lang-en>Prompt Engineering Is Evolving</span></h3>
+      <p><span data-lang-zh>提示工程正在从手工技巧转向结构化接口，从写 prompt 变成设计工具和编排流程。</span><span data-lang-en>Prompt engineering is shifting from handcrafted tricks to structured interfaces — from writing prompts to designing tools and orchestrating flows.</span></p>
+      <div class="card-actions">
+        <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="track-card related-card related-note-card" href="./note.html?slug=evolve-in-loop">
+      <p class="stack-label">N7 / Loop</p>
+      <h3><span data-lang-zh>在loop中进化</span><span data-lang-en>Evolve In Loop</span></h3>
+      <p><span data-lang-zh>进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。</span><span data-lang-en>Evolution isn&#39;t a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.</span></p>
+      <div class="card-actions">
+        <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="section">
+  <div class="detail-pager is-single-next">
+<a class="track-card related-card pager-card" href="./project.html?slug=quant-agent">
+  <p class="stack-label"><span data-lang-zh>下一条</span><span data-lang-en>Next</span><span class="pager-arrow" aria-hidden="true">→</span></p>
+  <h3><span data-lang-zh>QuantAgent</span><span data-lang-en>QuantAgent</span></h3>
+</a>
+  </div>
+</section>
     </main>
 
       <footer class="footer reveal">

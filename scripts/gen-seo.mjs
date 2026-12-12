@@ -1009,6 +1009,122 @@ const staticNotePager = (note) => {
     .join("\n");
 };
 
+/* ── Project detail body (prerendered into p/<slug>.html) ── */
+const capitalizeSentenceStartLocal = (text) => {
+  if (!text) return text;
+  if (/^(hy-|oh-|xai |\$|`|\.|\/)/i.test(text)) return text;
+  return text.replace(/^([a-z])/, (ch) => ch.toUpperCase());
+};
+
+const detailItemPartsLocal = (item, fallbackTitle) => {
+  const text = item.trim();
+  const labeled = text.match(/^(.{2,42}?)(?:\s+[—-]\s+|[:：]\s*)(.+)$/);
+  if (labeled) {
+    return { title: labeled[1].trim(), body: capitalizeSentenceStartLocal(labeled[2].trim()) };
+  }
+  const sentence = text.match(/^(.{6,64}?)[，。,.]\s*(.+)$/);
+  if (sentence) {
+    return { title: sentence[1].trim(), body: capitalizeSentenceStartLocal(sentence[2].trim()) };
+  }
+  return {
+    title: fallbackTitle || (text.length > 24 ? `${text.slice(0, 24)}...` : text),
+    body: text
+  };
+};
+
+const flowText = (text) => esc(text).replace(/→/g, "<wbr>→").replace(/\//g, "/<wbr>");
+
+const staticProjectHighlight = (item, index, itemEn) => {
+  const zh = detailItemPartsLocal(item, `Point ${index + 1}`);
+  const en = detailItemPartsLocal(itemEn || item, zh.title);
+  return [
+    `<article class="track-card">`,
+    `  <p class="stack-label">${pairKey("detail.highlightLabel")} 0${index + 1}</p>`,
+    `  <h3>${pair(zh.title, en.title)}</h3>`,
+    `  <p><span data-lang-zh>${flowText(zh.body)}</span><span data-lang-en>${flowText(en.body)}</span></p>`,
+    `</article>`
+  ].join("\n");
+};
+
+const staticRelatedNote = (note) => [
+  `<a class="track-card related-card related-note-card" href="${noteIndexHref(note)}">`,
+  `  <p class="stack-label">${note.code ? `${esc(note.code)} / ` : ""}${esc(note.label)}</p>`,
+  `  <h3>${pair(note.title, note.titleEn || note.title)}</h3>`,
+  `  <p>${pair(oneLine(note.summary), oneLine(note.summaryEn) || oneLine(note.summary))}</p>`,
+  `  <div class="card-actions">`,
+  `    <span class="card-inline-link">${pairKey("cta.readNote")} <span aria-hidden="true">→</span></span>`,
+  `  </div>`,
+  `</a>`
+].join("\n");
+
+const staticProjectPager = (project) => {
+  const index = projects.findIndex((entry) => entry.slug === project.slug);
+  const previous = index > 0 ? projects[index - 1] : null;
+  const next = index >= 0 ? projects[index + 1] || null : null;
+  if (!previous && !next) return "";
+  const mode = previous && next ? "" : previous ? " is-single-prev" : " is-single-next";
+  const card = (entry, direction) =>
+    [
+      `<a class="track-card related-card pager-card" href="${projectIndexHref(entry)}">`,
+      `  <p class="stack-label">${
+        direction === "previous"
+          ? `<span class="pager-arrow" aria-hidden="true">←</span>${pairKey("detail.prev")}`
+          : `${pairKey("detail.next")}<span class="pager-arrow" aria-hidden="true">→</span>`
+      }</p>`,
+      `  <h3>${pair(entry.title, entry.titleEn || entry.title)}</h3>`,
+      `</a>`
+    ].join("\n");
+  return [
+    `<section class="section">`,
+    `  <div class="detail-pager${mode}">`,
+    previous ? card(previous, "previous") : null,
+    next ? card(next, "next") : null,
+    `  </div>`,
+    `</section>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const projectBody = (project) => {
+  const highlights = Array.isArray(project.highlights) ? project.highlights : [];
+  const highlightsEn = Array.isArray(project.highlightsEn) ? project.highlightsEn : [];
+  const relatedNotes = (project.relatedNotes || [])
+    .map((slug) => notes.find((entry) => entry.slug === slug))
+    .filter(Boolean);
+  const lines = [
+    `<section class="section">`,
+    `  <div class="section-head"><h2>${pairKey("detail.highlights")}</h2></div>`,
+    `  <div class="build-track-grid">`,
+    ...highlights.map((item, index) =>
+      staticProjectHighlight(item, index, highlightsEn[index])
+        .split("\n")
+        .map((line) => `    ${line}`)
+        .join("\n")
+    ),
+    `  </div>`,
+    `</section>`
+  ];
+  if (relatedNotes.length > 0) {
+    lines.push(
+      `<section class="section">`,
+      `  <div class="section-head"><h2>${pairKey("detail.relatedNotes")}</h2></div>`,
+      `  <div class="build-track-grid related-track-grid">`,
+      ...relatedNotes.map((note) =>
+        staticRelatedNote(note)
+          .split("\n")
+          .map((line) => `    ${line}`)
+          .join("\n")
+      ),
+      `  </div>`,
+      `</section>`
+    );
+  }
+  const pager = staticProjectPager(project);
+  if (pager) lines.push(pager);
+  return lines.join("\n");
+};
+
 const noteBody = (note) => {
   const relatedProjects = (note.relatedProjects || [])
     .map((slug) => projects.find((entry) => entry.slug === slug))
@@ -1235,9 +1351,14 @@ const prerenderDetail = (shellFile, containerAttr, heroHtml, headMeta, bodyHtml 
   const shell = readFileSync(join(PUBLIC, shellFile), "utf8");
   const marker = `<main id="main-content" ${containerAttr} tabindex="-1"></main>`;
   if (!shell.includes(marker)) throw new Error(`prerender: container not found in ${shellFile}`);
+  /* Put the marker class on the hero section itself instead of wrapping it in
+     a div: a wrapper breaks sibling selectors like `.page-hero + .section`
+     (the first body section then keeps 48px top padding pre-hydration instead
+     of the 36px it gets once app.js inserts the hero as a direct sibling). */
+  const heroWithMarker = heroHtml.replace(/^<section class="/, `<section class="prerender-hero `);
   const withHero = shell.replace(
     marker,
-    `<main id="main-content" ${containerAttr} tabindex="-1">\n      <div class="prerender-hero">${heroHtml}</div>${
+    `<main id="main-content" ${containerAttr} tabindex="-1">\n      ${heroWithMarker}${
       bodyHtml ? `\n${bodyHtml}` : ""
     }\n    </main>`
   );
@@ -1250,7 +1371,8 @@ for (const project of projects) {
     "project.html",
     "data-project-detail",
     projectHero(project),
-    projectHeadMeta(project)
+    projectHeadMeta(project),
+    projectBody(project)
   );
 }
 for (const note of notes) {

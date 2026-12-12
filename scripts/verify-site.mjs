@@ -558,7 +558,7 @@ if (!existsSync(prerenderDir)) {
     const noteEntry = (siteData.notes || []).find((entry) => entry.slug === slug);
     const entryTitle = projectEntry ? projectEntry.title : noteEntry.title;
     const expectedCanonical = `${SITE}/${projectEntry ? "project" : "note"}.html?slug=${slug}`;
-    if (!html.includes('class="prerender-hero"')) fail(`prerender: public/p/${slug}.html has no hero block`);
+    if (!/class="[^"]*\bprerender-hero\b/.test(html)) fail(`prerender: public/p/${slug}.html has no hero block`);
     if (!/<h1[^>]*>/.test(html)) fail(`prerender: public/p/${slug}.html has no h1`);
     if (/<link rel="canonical" href="[^"]*\/p\//.test(html)) fail(`prerender: public/p/${slug}.html must keep the ?slug= canonical`);
     const title = html.match(/<title>([^<]*)<\/title>/);
@@ -574,6 +574,25 @@ if (!existsSync(prerenderDir)) {
       fail(`prerender: public/p/${slug}.html JSON-LD does not carry the entry URL`);
     }
     if (!html.includes("data-lang-en")) fail(`prerender: public/p/${slug}.html hero is not bilingual`);
+    if (projectEntry) {
+      const highlights = Array.isArray(projectEntry.highlights) ? projectEntry.highlights.length : 0;
+      const related = Array.isArray(projectEntry.relatedNotes) ? projectEntry.relatedNotes.length : 0;
+      const projectIndex = projectSlugs.indexOf(slug);
+      const expectedPager = (projectIndex > 0 ? 1 : 0) + (projectIndex < projectSlugs.length - 1 ? 1 : 0);
+      const highlightCards = (html.match(/class="track-card"/g) || []).length;
+      const relatedCards = (html.match(/class="track-card related-card related-note-card"/g) || []).length;
+      const pagerCards = (html.match(/class="track-card related-card pager-card"/g) || []).length;
+      if (!html.includes('class="build-track-grid"')) fail(`prerender: public/p/${slug}.html has no project body`);
+      if (highlightCards !== highlights) fail(`prerender: public/p/${slug}.html ships ${highlightCards} highlights for ${highlights}`);
+      if (relatedCards !== related) fail(`prerender: public/p/${slug}.html ships ${relatedCards} related notes for ${related}`);
+      if (pagerCards !== expectedPager) fail(`prerender: public/p/${slug}.html ships ${pagerCards} pager cards, expected ${expectedPager}`);
+      const bodyStart = html.indexOf('<section class="section">');
+      const mainEnd = html.indexOf("</main>", bodyStart);
+      const bodyHtml = bodyStart >= 0 && mainEnd > bodyStart ? html.slice(bodyStart, mainEnd) : "";
+      if (/class="[^"]*\breveal\b/.test(bodyHtml)) {
+        fail(`prerender: public/p/${slug}.html body must not carry .reveal`);
+      }
+    }
     if (noteEntry) {
       const bullets = Array.isArray(noteEntry.bullets) ? noteEntry.bullets.length : 0;
       const builds = Array.isArray(noteEntry.relatedProjects) ? noteEntry.relatedProjects.length : 0;

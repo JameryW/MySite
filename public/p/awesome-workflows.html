@@ -171,7 +171,7 @@
       </header>
 
       <main id="main-content" data-project-detail tabindex="-1">
-      <div class="prerender-hero"><section class="page-hero">
+      <section class="prerender-hero page-hero">
         <nav class="detail-breadcrumb" aria-label="面包屑导航">
           <a href="./index.html"><span data-lang-zh>首页</span><span data-lang-en>Home</span></a><span aria-hidden="true">/</span>
           <a href="./projects.html"><span data-lang-zh>项目</span><span data-lang-en>Projects</span></a><span aria-hidden="true">/</span>
@@ -188,7 +188,66 @@
           <a class="button primary" href="https://github.com/jameryw?tab=repositories" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span data-lang-zh>查看公开仓库</span><span data-lang-en>View public repos</span></a>
           <a class="button secondary" href="./projects.html"><span data-lang-zh>返回项目</span><span data-lang-en>Back to projects</span></a>
         </div>
-      </section></div>
+      </section>
+<section class="section">
+  <div class="section-head"><h2><span data-lang-zh>关键设计</span><span data-lang-en>Key design</span></h2></div>
+  <div class="build-track-grid">
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
+      <h3><span data-lang-zh>完整交付链</span><span data-lang-en>Full delivery chain</span></h3>
+      <p><span data-lang-zh>Idea <wbr>→ grill-with-docs/<wbr>wayfinder <wbr>→ prototype <wbr>→ to-spec <wbr>→ to-tickets（带 blocking edges）<wbr>→ tdd <wbr>→ 实现 <wbr>→ Trellis check + code-review <wbr>→ commit gate。</span><span data-lang-en>Idea <wbr>→ grill-with-docs/<wbr>wayfinder <wbr>→ prototype <wbr>→ to-spec <wbr>→ to-tickets (with blocking edges) <wbr>→ tdd <wbr>→ implement <wbr>→ Trellis check + code-review <wbr>→ commit gate.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
+      <h3><span data-lang-zh>多平台同一套约定</span><span data-lang-en>One contract across platforms</span></h3>
+      <p><span data-lang-zh>Codex `$codex-issue-flow`、Claude Code `/<wbr>issue-delivery-flow`、Grok Build 与 DeepSeek Harness 各自入口，共享 .agents/<wbr>skills/<wbr> 技能主体。</span><span data-lang-en>Codex `$codex-issue-flow`, Claude Code `/<wbr>issue-delivery-flow`, plus Grok Build and DeepSeek Harness entrypoints sharing `.agents/<wbr>skills/<wbr>`.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
+      <h3><span data-lang-zh>Matt Pocock 技能集</span><span data-lang-en>Matt Pocock skill set (14+)</span></h3>
+      <p><span data-lang-zh>内置 14+ 个（grilling、grill-with-docs、wayfinder、prototype、to-spec、to-tickets、tdd、implement、code-review、triage、domain-modeling 等），MIT 许可并附来源与许可文件。</span><span data-lang-en>Grilling, grill-with-docs, wayfinder, prototype, to-spec, to-tickets, tdd, implement, code-review, triage, domain-modeling, and more — MIT with attribution.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
+      <h3><span data-lang-zh>Trellis 集成</span><span data-lang-en>Trellis integration</span></h3>
+      <p><span data-lang-zh>Docs/<wbr>agents/<wbr>trellis.md 明确初始化前置条件，一张实现 ticket 对应一个新 Codex task + Trellis task；Trellis 运行时不在仓库内复制。</span><span data-lang-en>Docs/<wbr>agents/<wbr>trellis.md states the init prerequisites; one implement ticket maps to one new Codex task + Trellis task without vendoring the Trellis runtime.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 05</p>
+      <h3><span data-lang-zh>Issue Tracker</span><span data-lang-en>Issue tracker</span></h3>
+      <p><span data-lang-zh>优先 GitHub Issues，gh 未认证自动降级为 .scratch/<wbr> 本地 Markdown ticket，远程修改需显式授权；附自检脚本 scripts/<wbr>check-codex-issue-flow.py 验证接线完整性。</span><span data-lang-en>Prefers GitHub Issues; without `gh` auth it falls back to `.scratch/<wbr>` Markdown tickets, and remote edits need explicit approval — plus `scripts/<wbr>check-codex-issue-flow.py` for wiring checks.</span></p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><h2><span data-lang-zh>相关随笔</span><span data-lang-en>Related essays</span></h2></div>
+  <div class="build-track-grid related-track-grid">
+    <a class="track-card related-card related-note-card" href="./note.html?slug=skills-devoured-tools-fortified">
+      <p class="stack-label">N10 / Moat</p>
+      <h3><span data-lang-zh>技能被吞，工具成护城河</span><span data-lang-en>Skills Devoured, Tools Fortified</span></h3>
+      <p><span data-lang-zh>模型能力越强，纯软件技能越像免费 API 一样被吞噬。真正难复刻的是连接物理世界的 tools——传感器、执行器、私有协议、真实环境的反馈闭环。</span><span data-lang-en>The stronger models get, the more pure-software skills get devoured like free APIs. Truly hard to replicate are tools that touch the physical world — sensors, actuators, private protocols, real-environment feedback loops.</span></p>
+      <div class="card-actions">
+        <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="track-card related-card related-note-card" href="./note.html?slug=evolve-in-loop">
+      <p class="stack-label">N7 / Loop</p>
+      <h3><span data-lang-zh>在loop中进化</span><span data-lang-en>Evolve In Loop</span></h3>
+      <p><span data-lang-zh>进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。</span><span data-lang-en>Evolution isn&#39;t a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.</span></p>
+      <div class="card-actions">
+        <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="section">
+  <div class="detail-pager is-single-prev">
+<a class="track-card related-card pager-card" href="./project.html?slug=ultimate-coders">
+  <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span><span data-lang-zh>上一条</span><span data-lang-en>Previous</span></p>
+  <h3><span data-lang-zh>UltimateCoders</span><span data-lang-en>UltimateCoders</span></h3>
+</a>
+  </div>
+</section>
     </main>
 
       <footer class="footer reveal">
