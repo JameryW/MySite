@@ -32,7 +32,7 @@ Content is driven entirely by `data.js`, which sets `window.siteData` with `proj
 
 **Cross-referencing:** Projects and notes link to each other via `relatedNotes[]` and `relatedProjects[]` slug arrays.
 
-**Prerendered listings:** `notes.html` ships a generated copy of the essays index (lead + rows) between `<!-- gen:essay-index start/end -->`, `projects.html` ships its six cards between `<!-- gen:project-index start/end -->`, `showcase.html` ships its three demo cards between `<!-- gen:showcase-index start/end -->`, `index.html` ships its four home bands between `<!-- gen:home-* start/end -->`, and `about.html` ships its focus chips / now rows / counts between `<!-- gen:about-* start/end -->` — all with bilingual pairs (and static counts), written by `npm run gen:seo`; `npm run check` fails when any of them drifts from `data.js`. Never edit inside the markers by hand.
+**Prerendered listings:** `p/<slug>.html` for notes now carries the full article body (lens, points, builds, pager, rail) as well as the hero, so `note.html?slug=` is readable without JS. `notes.html` ships a generated copy of the essays index (lead + rows) between `<!-- gen:essay-index start/end -->`, `projects.html` ships its six cards between `<!-- gen:project-index start/end -->`, `showcase.html` ships its three demo cards between `<!-- gen:showcase-index start/end -->`, `index.html` ships its four home bands between `<!-- gen:home-* start/end -->`, and `about.html` ships its focus chips / now rows / counts between `<!-- gen:about-* start/end -->` — all with bilingual pairs (and static counts), written by `npm run gen:seo`; `npm run check` fails when any of them drifts from `data.js`. Never edit inside the markers by hand.
 
 ### File responsibilities
 
