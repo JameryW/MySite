@@ -13,7 +13,9 @@
 (function () {
   var CONTAINERS =
     '[data-home-projects],[data-project-library],[data-note-library],[data-project-detail],[data-note-detail],[data-showcase],[data-now-building]';
-  var CARDS = '.work-card,.note-card,.repo-card,.note-entry-card,.showcase-card,.track-card,.note-point,.notfound-hero,.about-now-row';
+  var CARDS =
+    '.work-card,.note-card,.repo-card,.note-entry-card,.showcase-card,.track-card,' +
+    '.essay-lead,.essay-row,.essay-point,.essay-build,.notfound-hero,.about-now-row';
   var observer = null;
   var pollTimer = 0;
   var pollTries = 0;

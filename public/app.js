@@ -371,7 +371,7 @@ const I18N = {
     "nav.home": "首页",
     "nav.projects": "项目",
     "nav.showcase": "Showcase",
-    "nav.notes": "笔记",
+    "nav.notes": "随笔",
     "nav.about": "关于",
     "aria.search": "搜索",
     "aria.breadcrumb": "面包屑导航",
@@ -390,7 +390,7 @@ const I18N = {
     "aria.xhs": "小红书",
     "aria.principles": "怎么读这些构建",
     "aria.work": "精选项目",
-    "aria.latestNotes": "最新笔记",
+    "aria.latestNotes": "最新随笔",
     "aria.demos": "在线演示",
     "cta.projects": "浏览项目",
     "cta.showcase": "在线作品",
@@ -402,8 +402,8 @@ const I18N = {
     "cta.openDetail": "查看详情",
     "cta.tryDemo": "在线体验",
     "cta.backProjects": "返回项目",
-    "cta.backNotes": "返回笔记",
-    "cta.readNote": "阅读全文",
+    "cta.backNotes": "返回随笔",
+    "cta.readNote": "阅读随笔",
     "cta.all": "全部",
     "cta.repos": "仓库列表",
     "cta.home": "首页",
@@ -422,7 +422,7 @@ const I18N = {
     "cta.allDemos": "全部演示",
     "demo.open": "打开演示",
     "demo.shotAlt": "在线演示界面截图",
-    "home.notesSummary": "判断、失败和构建方法，沉淀成还能继续改的笔记。",
+    "home.notesSummary": "判断、失败和构建方法，沉淀成还能继续改的随笔。",
     "home.principlesKicker": "Lens",
     "home.principlesTitle": "怎么读这些构建",
     "home.principlesSummary": "执行、内核、信号——比简历声明更靠谱的判断标准。",
@@ -452,26 +452,39 @@ const I18N = {
     "palette.external": "外部",
     "palette.github": "GitHub 主页",
     "palette.project": "项目",
-    "palette.note": "笔记",
+    "palette.note": "随笔",
     "showcase.eyebrow": "Showcase / Live Demos",
     "showcase.lead": "三个可直接打开的运行面：XhsGrowthAgent 的 Showcase / Replay、QuantAgent 演示，以及 UltimateCoders。",
     "showcase.badge": "在线演示",
     "showcase.footerKicker": "Showcase / Ship Then Show",
     "showcase.demosAria": "在线演示",
-    "notes.eyebrow": "Notes / Working Thoughts",
-    "notes.topbarStatus": "思考随笔",
+    "notes.eyebrow": "随笔 / ESSAYS",
+    "notes.topbarStatus": "随笔",
     "notes.metaTag": "公开思考",
     "notes.metaSuffix": " / 杭州 / 在线",
-    "notes.lead": "关于 Agent、构建方法和界面判断的短笔记。",
-    "notes.signalPublished": "篇在线",
+    "notes.lead": "关于 Agent、构建方法和界面判断的短随笔。",
+    "notes.signalPublished": "篇随笔",
     "notes.signalScopeValue": "Agents · tools · failures · UI",
-    "notes.footerKicker": "Notes / Think In Public",
-    "notes.signalAria": "笔记概览",
-    "notes.libraryAria": "全部笔记",
+    "notes.footerKicker": "Essays / Think In Public",
+    "notes.signalAria": "随笔概览",
+    "notes.libraryAria": "全部随笔",
+    "cta.rss": "订阅 RSS",
+    "essays.topics": "主题",
+    "essays.featured": "置顶",
+    "essays.info": "随笔信息",
+    "essays.status": "状态",
+    "essays.timeframe": "时间尺度",
+    "essays.subscribe": "订阅",
+    "essays.subscribeCopy": "通过 RSS 订阅新随笔。",
+    "essays.aboutTitle": "关于这些随笔",
+    "essays.aboutCopy": "短篇观察、判断与失败记录，按时间倒序排列。",
+    "essays.more": "其它入口",
+    "essays.prev": "上一篇",
+    "essays.next": "下一篇",
     "section.work": "核心构建",
     "section.workKicker": "Selected Work",
-    "section.notes": "思考随笔",
-    "section.notesKicker": "Latest Notes",
+    "section.notes": "随笔",
+    "section.notesKicker": "Latest Essays",
     "home.eyebrow": "Build Portal / Live Signal",
     "home.footerKicker": "Build Portal / Live Signal",
     "home.topbarStatus": "杭州 / 在线",
@@ -488,59 +501,57 @@ const I18N = {
     "showcase.metaTag": "先交付再展示",
     "showcase.metaSuffix": " / 杭州 / 在线",
     "detail.projectTopbar": "项目详情",
-    "detail.noteTopbar": "笔记详情",
+    "detail.noteTopbar": "随笔详情",
     "detail.projectFooterKicker": "Project Detail",
-    "detail.noteFooterKicker": "Note Detail",
+    "detail.noteFooterKicker": "Essay Detail",
     "detail.projectMetaTag": "案例页",
     "detail.projectMetaSuffix": " / 杭州 / 在线",
-    "detail.noteMetaTag": "思考层",
+    "detail.noteMetaTag": "写作层",
     "detail.noteMetaSuffix": " / 杭州 / 在线",
     "detail.highlights": "关键设计",
     "detail.highlightLabel": "要点",
-    "detail.relatedNotes": "相关笔记",
+    "detail.relatedNotes": "相关随笔",
     "detail.relatedProjects": "相关项目",
     "detail.keyPoints": "关键要点",
-    "detail.overview": "概览",
     "detail.lens": "视角",
     "detail.prev": "上一条",
     "detail.next": "下一条",
-    "detail.openProject": "打开项目详情",
     "detail.notFoundProject": "这个项目还不存在，或者 slug 不正确。",
-    "detail.notFoundNote": "这篇笔记还不存在，或者 slug 不正确。",
+    "detail.notFoundNote": "这篇随笔还不存在，或者 slug 不正确。",
     "detail.notFoundProjectTitle": "未找到项目",
-    "detail.notFoundNoteTitle": "未找到笔记",
+    "detail.notFoundNoteTitle": "未找到随笔",
     "detail.notFoundProjectEyebrow": "Error 404 / Projects",
-    "detail.notFoundNoteEyebrow": "Error 404 / Notes",
+    "detail.notFoundNoteEyebrow": "Error 404 / Essays",
     "meta.builds": "关联",
     "meta.min": "分钟",
     "meta.updated": "更新",
     "detail.signal": "项目信号",
-    "detail.noteSignal": "笔记信号",
+    "detail.noteSignal": "随笔信息",
     "about.eyebrow": "About / AI-Native Profile",
     "about.nowKicker": "Now Building",
     "about.signalProjects": "项目",
-    "about.signalNotes": "笔记",
+    "about.signalNotes": "随笔",
     "about.signalAria": "个人快照",
     "about.nowAria": "最新进展",
     "about.entryKicker": "Entry Points",
     "card.relatedBuilds": "关联项目",
     "card.openDetail": "查看详情",
-    "palette.placeholder": "搜索项目、笔记或页面...",
+    "palette.placeholder": "搜索项目、随笔或页面...",
     "palette.empty": "没有匹配结果",
     "footer.home": "围绕 AI、自动化、原型和公开构建过程持续迭代。",
     "footer.about": "兴趣、偏好和构建方法，整理成可读的公开说明。",
-    "footer.projects": "从核心项目直接进入代码、设计选择和相关笔记。",
+    "footer.projects": "从核心项目直接进入代码、设计选择和相关随笔。",
     "footer.showcase": "从代码到可运行系统，把原型变成可验证的在线体验。",
     "footer.notes": "把观察、失败和工作流判断留在公开轨迹里，方便继续迭代。",
     "footer.projectDetail": "把外部链接转换成站内可阅读的项目说明，逐步积累成更完整的作品资料。",
-    "footer.noteDetail": "把短观察扩成站内可持续阅读的笔记条目，为后续长文和项目复盘打底。",
+    "footer.noteDetail": "把短观察扩成站内可持续阅读的随笔条目，为后续长文和项目复盘打底。",
     "aria.skip": "跳到主要内容",
   },
   en: {
     "nav.home": "Home",
     "nav.projects": "Projects",
     "nav.showcase": "Showcase",
-    "nav.notes": "Notes",
+    "nav.notes": "Essays",
     "nav.about": "About",
     "aria.search": "Search",
     "aria.breadcrumb": "Breadcrumb",
@@ -559,7 +570,7 @@ const I18N = {
     "aria.xhs": "Xiaohongshu",
     "aria.principles": "How to read these builds",
     "aria.work": "Selected work",
-    "aria.latestNotes": "Latest notes",
+    "aria.latestNotes": "Latest essays",
     "aria.demos": "Live demos",
     "cta.projects": "Browse projects",
     "cta.showcase": "Live work",
@@ -571,8 +582,8 @@ const I18N = {
     "cta.openDetail": "Open detail",
     "cta.tryDemo": "Try demo",
     "cta.backProjects": "Back to projects",
-    "cta.backNotes": "Back to notes",
-    "cta.readNote": "Read note",
+    "cta.backNotes": "Back to essays",
+    "cta.readNote": "Read essay",
     "cta.all": "All",
     "cta.repos": "Repositories",
     "cta.home": "Home",
@@ -591,7 +602,7 @@ const I18N = {
     "cta.allDemos": "All demos",
     "demo.open": "Open demo",
     "demo.shotAlt": "live demo screenshot",
-    "home.notesSummary": "Judgment, failure, and build method — kept as notes you can still revise.",
+    "home.notesSummary": "Judgment, failure, and build method — kept as essays you can still revise.",
     "home.principlesKicker": "Lens",
     "home.principlesTitle": "How to read these builds",
     "home.principlesSummary": "Execution, kernel, signal — better judgment criteria than resume claims.",
@@ -621,26 +632,39 @@ const I18N = {
     "palette.external": "External",
     "palette.github": "GitHub Profile",
     "palette.project": "Project",
-    "palette.note": "Note",
+    "palette.note": "Essay",
     "showcase.eyebrow": "Showcase / Live Demos",
     "showcase.lead": "Three live surfaces you can open now: XhsGrowthAgent Showcase / Replay, the QuantAgent demo, and UltimateCoders.",
     "showcase.badge": "Live demo",
     "showcase.footerKicker": "Showcase / Ship Then Show",
     "showcase.demosAria": "Live demos",
-    "notes.eyebrow": "Notes / Working Thoughts",
-    "notes.topbarStatus": "Thinking Notes",
+    "notes.eyebrow": "ESSAYS",
+    "notes.topbarStatus": "Essays",
     "notes.metaTag": "Think in public",
     "notes.metaSuffix": " / Hangzhou / Online",
-    "notes.lead": "Short notes on Agents, build method, and interface judgment.",
-    "notes.signalPublished": "notes live",
+    "notes.lead": "Short essays on Agents, build method, and interface judgment.",
+    "notes.signalPublished": "essays live",
     "notes.signalScopeValue": "Agents · tools · failures · UI",
-    "notes.footerKicker": "Notes / Think In Public",
-    "notes.signalAria": "Notes overview",
-    "notes.libraryAria": "All notes",
+    "notes.footerKicker": "Essays / Think In Public",
+    "notes.signalAria": "Essays overview",
+    "notes.libraryAria": "All essays",
+    "cta.rss": "Subscribe via RSS",
+    "essays.topics": "Topics",
+    "essays.featured": "Featured",
+    "essays.info": "About this essay",
+    "essays.status": "Status",
+    "essays.timeframe": "Timeframe",
+    "essays.subscribe": "Subscribe",
+    "essays.subscribeCopy": "Follow new essays over RSS.",
+    "essays.aboutTitle": "About these essays",
+    "essays.aboutCopy": "Short observations, judgments, and failures, newest first.",
+    "essays.more": "More",
+    "essays.prev": "Previous essay",
+    "essays.next": "Next essay",
     "section.work": "Core Builds",
     "section.workKicker": "Selected Work",
-    "section.notes": "Thinking Notes",
-    "section.notesKicker": "Latest Notes",
+    "section.notes": "Essays",
+    "section.notesKicker": "Latest Essays",
     "home.eyebrow": "Build Portal / Live Signal",
     "home.footerKicker": "Build Portal / Live Signal",
     "home.topbarStatus": "Hangzhou / Online",
@@ -657,52 +681,50 @@ const I18N = {
     "showcase.metaTag": "Ship then show",
     "showcase.metaSuffix": " / Hangzhou / Online",
     "detail.projectTopbar": "Project Detail",
-    "detail.noteTopbar": "Note Detail",
+    "detail.noteTopbar": "Essay Detail",
     "detail.projectFooterKicker": "Project Detail",
-    "detail.noteFooterKicker": "Note Detail",
+    "detail.noteFooterKicker": "Essay Detail",
     "detail.projectMetaTag": "Case page",
     "detail.projectMetaSuffix": " / Hangzhou / Online",
-    "detail.noteMetaTag": "Thinking layer",
+    "detail.noteMetaTag": "Writing layer",
     "detail.noteMetaSuffix": " / Hangzhou / Online",
     "detail.highlights": "Key design",
     "detail.highlightLabel": "Point",
-    "detail.relatedNotes": "Related notes",
+    "detail.relatedNotes": "Related essays",
     "detail.relatedProjects": "Related projects",
     "detail.keyPoints": "Key points",
-    "detail.overview": "Overview",
     "detail.lens": "Lens",
     "detail.prev": "Previous",
     "detail.next": "Next",
-    "detail.openProject": "open project detail",
     "detail.notFoundProject": "This project doesn't exist yet, or the slug is wrong.",
-    "detail.notFoundNote": "This note doesn't exist yet, or the slug is wrong.",
+    "detail.notFoundNote": "This essay doesn't exist yet, or the slug is wrong.",
     "detail.notFoundProjectTitle": "Project Not Found",
-    "detail.notFoundNoteTitle": "Note Not Found",
+    "detail.notFoundNoteTitle": "Essay Not Found",
     "detail.notFoundProjectEyebrow": "Error 404 / Projects",
-    "detail.notFoundNoteEyebrow": "Error 404 / Notes",
+    "detail.notFoundNoteEyebrow": "Error 404 / Essays",
     "meta.builds": "Builds",
     "meta.min": "min",
     "meta.updated": "Updated",
     "detail.signal": "Project Signal",
-    "detail.noteSignal": "Note Signal",
+    "detail.noteSignal": "Essay details",
     "about.eyebrow": "About / AI-Native Profile",
     "about.nowKicker": "Now Building",
     "about.signalProjects": "Projects",
-    "about.signalNotes": "Notes",
+    "about.signalNotes": "Essays",
     "about.signalAria": "Profile snapshot",
     "about.nowAria": "Now building",
     "about.entryKicker": "Entry Points",
     "card.relatedBuilds": "builds",
     "card.openDetail": "Open detail",
-    "palette.placeholder": "Search projects, notes, or pages...",
+    "palette.placeholder": "Search projects, essays, or pages...",
     "palette.empty": "No matches",
     "footer.home": "Iterating on AI, automation, prototypes, and building in public.",
     "footer.about": "Interests, bias, and build method — kept as a readable public profile.",
-    "footer.projects": "Jump from core builds into code, design choices, and related notes.",
+    "footer.projects": "Jump from core builds into code, design choices, and related essays.",
     "footer.showcase": "From code to a running system — prototypes you can verify online.",
     "footer.notes": "Leave observations, failures, and workflow judgment in a public trail.",
     "footer.projectDetail": "Turn external repos into readable on-site case notes that compound over time.",
-    "footer.noteDetail": "Expand short observations into lasting note entries for later reviews.",
+    "footer.noteDetail": "Expand short observations into lasting essay entries for later reviews.",
     "aria.skip": "Skip to main content",
   }
 };
@@ -815,7 +837,14 @@ function renderNoteLibraries(instant = false) {
       .join("");
   }
   if (noteLibraryNode) {
-    noteLibraryNode.innerHTML = siteData.notes.map(noteCardMarkup).join("");
+    /* The essays index reads newest-first and leads with the latest essay,
+       the way a print index opens with its featured piece. */
+    const essays = [...siteData.notes].sort((a, b) =>
+      String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || ""))
+    );
+    noteLibraryNode.innerHTML = essays
+      .map((note, index) => (index === 0 ? essayLeadMarkup(note) : essayRowMarkup(note)))
+      .join("");
     updateNoteCount(applyStoredFilter(noteLibraryNode));
   }
   updateLangToggleUI();
@@ -836,8 +865,16 @@ const updateNoteCount = (visible) => {
   });
 };
 const noteReadMinutes = (note) => {
-  const text = [noteText(note, "overview"), noteLens(note), ...noteBullets(note)].join(" ");
-  const cjk = (text.match(/[一-鿿豈-﫿]/g) || []).length;
+  /* Listing pages render from the pruned data-list.js, which has no bullets —
+     gen-seo ships a precomputed readMin for those rows. The detail page keeps
+     the full entry and measures the same Chinese copy that scripts/gen-seo.mjs
+     counts, in both locales: the prerendered hero, the index rows and the
+     hydrated page then always agree on the number (a locale-dependent count
+     made two essays flip 1 min → 2 min on hydration). */
+  if (Number.isFinite(note.readMin)) return note.readMin;
+  const bullets = Array.isArray(note.bullets) ? note.bullets : [];
+  const text = [note.overview, note.lensZh || note.lens, ...bullets].join(" ");
+  const cjk = (text.match(/[\u4e00-\u9fff\uf900-\ufaff]/g) || []).length;
   const words = (text.match(/[A-Za-z0-9']+/g) || []).length;
   return Math.max(1, Math.ceil(cjk / 400 + words / 200));
 };
@@ -914,17 +951,6 @@ const setDetailMeta = ({ title, description, canonical }) => {
   }
 };
 
-const relatedProjectMarkup = (project) => `
-  <a class="track-card reveal related-card" href="${projectDetailHref(project)}">
-    <p class="stack-label">${escapeHtml(project.label)}</p>
-    <h3>${escapeHtml(project.title)}</h3>
-    <p>${escapeHtml(projectText(project, "summary"))}</p>
-    <div class="card-actions">
-      <span class="card-inline-link">${t("detail.openProject")} <span aria-hidden="true">→</span></span>
-    </div>
-  </a>
-`;
-
 const relatedNoteMarkup = (note) => `
   <a class="track-card reveal related-card related-note-card" href="${noteDetailHref(note)}">
     <p class="stack-label">${note.code ? `${escapeHtml(note.code)} / ` : ""}${escapeHtml(note.label)}</p>
@@ -939,7 +965,9 @@ const relatedNoteMarkup = (note) => `
 const entryDisplayTitle = (entry) => (entry && entry.titleEn ? noteTitle(entry) : (entry && entry.title) || "");
 
 const detailPagerMarkup = (options) => {
-  const { previous, next, previousHref, nextHref } = options;
+  const { previous, next, previousHref, nextHref, previousLabel, nextLabel } = options;
+  const prevText = previousLabel || t("detail.prev");
+  const nextText = nextLabel || t("detail.next");
 
   if (!previous && !next) {
     return "";
@@ -954,7 +982,7 @@ const detailPagerMarkup = (options) => {
           previous
             ? `
               <a class="track-card reveal related-card pager-card" href="${previousHref(previous)}">
-                <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span>${t("detail.prev")}</p>
+                <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span>${prevText}</p>
                 <h3>${escapeHtml(entryDisplayTitle(previous))}</h3>
               </a>
             `
@@ -964,7 +992,7 @@ const detailPagerMarkup = (options) => {
           next
             ? `
               <a class="track-card reveal related-card pager-card" href="${nextHref(next)}">
-                <p class="stack-label">${t("detail.next")}<span class="pager-arrow" aria-hidden="true">→</span></p>
+                <p class="stack-label">${nextText}<span class="pager-arrow" aria-hidden="true">→</span></p>
                 <h3>${escapeHtml(entryDisplayTitle(next))}</h3>
               </a>
             `
@@ -1044,6 +1072,79 @@ const noteCardMarkup = (note) => {
   </a>
   `;
 };
+
+/* ── Essays index (notes.html) ──
+   An editorial index instead of an even card grid: the newest essay gets a
+   lead block, the rest read as date-ordered rows with a right-hand meta
+   column. Stays inside [data-note-library] so the count/filter helpers and
+   the boot guard keep finding rendered entries. */
+const essayCodeLine = (note) =>
+  [note.code || "Essay", note.label].filter(Boolean).map((part) => escapeHtml(part)).join(" / ");
+
+const essayLeadMarkup = (note) => {
+  const summary = escapeHtml(noteText(note, "summary") || "");
+  const lens = escapeHtml(noteLens(note) || "");
+  const title = escapeHtml(noteTitle(note));
+  const titleSub = escapeHtml(noteTitleSub(note));
+  const stamp = note.updated || note.date || "";
+  return `
+  <a class="essay-lead reveal" href="${noteDetailHref(note)}">
+    <div class="essay-lead-main">
+      <p class="essay-lead-top">
+        <span class="essay-lead-flag">${t("essays.featured")}</span>
+        <span class="essay-lead-code stack-label">${essayCodeLine(note)}</span>
+        ${stamp ? `<span class="essay-lead-date">${escapeHtml(stamp)}</span>` : ""}
+      </p>
+      <h2 class="essay-lead-title">${title}${titleSub ? `<span class="title-en">${titleSub}</span>` : ""}</h2>
+      <p class="essay-lead-summary">${summary}</p>
+    </div>
+    ${
+      lens
+        ? `<blockquote class="essay-lead-lens"><span class="essay-lead-lens-label">${t("detail.lens")}</span><p>${lens}</p></blockquote>`
+        : ""
+    }
+    <span class="essay-lead-cta">${t("cta.readNote")} <span aria-hidden="true">→</span></span>
+  </a>
+  `;
+};
+
+const essayRowMarkup = (note) => {
+  const summary = escapeHtml(noteText(note, "summary") || "");
+  const title = escapeHtml(noteTitle(note));
+  const titleSub = escapeHtml(noteTitleSub(note));
+  const stamp = note.updated || note.date || "";
+  const builds = Array.isArray(note.relatedProjects) ? note.relatedProjects.length : 0;
+  const buildWord = siteLang === "en" && builds === 1 ? "build" : t("meta.builds");
+  return `
+  <a class="essay-row reveal" href="${noteDetailHref(note)}">
+    <p class="essay-row-code">${escapeHtml(note.code || "")}</p>
+    <div class="essay-row-main">
+      <h3>${title}${titleSub ? `<span class="title-en">${titleSub}</span>` : ""}</h3>
+      <p class="essay-row-summary">${summary}</p>
+    </div>
+    <p class="essay-row-meta">
+      ${note.label ? `<span class="essay-row-label stack-label">${escapeHtml(note.label)}</span>` : ""}
+      ${stamp ? `<span>${escapeHtml(stamp)}</span>` : ""}
+      <span>${noteReadMinutes(note)} ${t("meta.min")}</span>
+      ${builds ? `<span>${builds} ${buildWord}</span>` : ""}
+    </p>
+    <span class="essay-row-arrow" aria-hidden="true">→</span>
+  </a>
+  `;
+};
+
+/* Essay detail: linked builds read as a compact stack of rows, not cards,
+   so the reading column stays uninterrupted. */
+const essayBuildMarkup = (project) => `
+  <a class="essay-build reveal" href="${projectDetailHref(project)}">
+    <span class="essay-build-code">${escapeHtml(project.code || "")}</span>
+    <span class="essay-build-copy">
+      <strong>${escapeHtml(project.title)}</strong>
+      <span>${escapeHtml(projectText(project, "summary"))}</span>
+    </span>
+    <span class="essay-build-arrow" aria-hidden="true">→</span>
+  </a>
+`;
 
 document.querySelectorAll(".nav a").forEach((link) => {
   const href = link.getAttribute("href");
@@ -1227,7 +1328,7 @@ if (noteLibraryNode) {
   upsertJsonLd("notes-itemlist", {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Notes",
+    name: "Essays",
     numberOfItems: siteData.notes.length,
     itemListElement: siteData.notes.map((note, index) => ({
       "@type": "ListItem",
@@ -1449,10 +1550,16 @@ const renderNoteDetail = (instant = false) => {
       ]
     });
     noteDetailNode.setAttribute("aria-busy", "true");
+    const essayFacts = [
+      note.label ? [t("essays.topics"), note.label] : null,
+      note.status ? [t("essays.status"), note.status] : null,
+      note.timeframe ? [t("essays.timeframe"), note.timeframe] : null
+    ].filter(Boolean);
     noteDetailNode.innerHTML = `
-      <section class="page-hero note-detail-hero reveal">${detailBreadcrumbMarkup(t("nav.notes"), "./notes.html", noteTitle(note))}
+      <article class="essay-page">
+      <header class="page-hero note-detail-hero essay-hero reveal">${detailBreadcrumbMarkup(t("nav.notes"), "./notes.html", noteTitle(note))}
         <p class="eyebrow">${note.code ? `${note.code} / ` : ""}${note.label}</p>
-        <h1 class="page-title">
+        <h1 class="page-title essay-title">
           ${noteTitle(note)}
           <span>${noteDetailTitle(note)}</span>
         </h1>
@@ -1469,61 +1576,67 @@ const renderNoteDetail = (instant = false) => {
             .map((value) => `<span>${escapeHtml(String(value))}</span>`)
             .join("")}
         </p>
-        <div class="page-actions">
+      </header>
+
+      <div class="essay-layout">
+        <div class="essay-body">
+          <blockquote class="essay-lens reveal">
+            <span class="note-lens-label">${t("detail.lens")}</span>
+            <p>${noteLens(note)}</p>
+          </blockquote>
+
+          <p class="essay-lede-text reveal">${noteText(note, "overview")}</p>
+
+          <section class="essay-points-section" aria-label="${t("detail.keyPoints")}">
+            <h2 class="essay-h2 reveal">${t("detail.keyPoints")}</h2>
+            <ol class="essay-points">
+              ${noteBullets(note)
+                .map((item, index) => `
+                  <li class="essay-point reveal" id="essay-point-${String(index + 1).padStart(2, "0")}">
+                    <span class="essay-point-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                    <p>${item}</p>
+                  </li>
+                `)
+                .join("")}
+            </ol>
+          </section>
+
           ${
             relatedProjects.length > 0
-              ? `<a class="button secondary" href="./notes.html">${t("cta.backNotes")}</a>
-          <a class="button primary" href="#linked-builds">${t("detail.relatedProjects")}</a>`
-              : `<a class="button primary" href="./notes.html">${t("cta.backNotes")}</a>
-          <a class="button secondary" href="./projects.html">${t("cta.projects")}</a>`
+              ? `
+          <section class="essay-builds-section" id="linked-builds">
+            <h2 class="essay-h2 reveal">${t("detail.relatedProjects")}</h2>
+            <div class="essay-builds">
+              ${relatedProjects.map((project) => essayBuildMarkup(project)).join("")}
+            </div>
+          </section>
+          `
+              : ""
           }
-        </div>
-      </section>
 
-      <section class="section note-overview-section">
-        <blockquote class="note-lens reveal">
-          <span class="note-lens-label">${t("detail.lens")}</span>
-          <p>${noteLens(note)}</p>
-        </blockquote>
-        <div class="note-overview-card reveal">
-          <p class="note-overview-label">${t("detail.overview")}</p>
-          <p class="note-overview-text">${noteText(note, "overview")}</p>
+          ${detailPagerMarkup({
+            previous: siblings.previous,
+            next: siblings.next,
+            previousHref: noteDetailHref,
+            nextHref: noteDetailHref,
+            previousLabel: t("essays.prev"),
+            nextLabel: t("essays.next")
+          })}
         </div>
-      </section>
 
-      <section class="section note-detail-body">
-        <div class="section-head reveal">
-          <h2>${t("detail.keyPoints")}</h2>
-        </div>
-        <ol class="note-points">
-          ${noteBullets(note)
-            .map((item, index) => `
-                <li class="note-point reveal" id="note-point-${String(index + 1).padStart(2, "0")}">
-                  <span class="note-point-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-                  <p>${item}</p>
-                </li>
-            `)
-            .join("")}
-        </ol>
-      </section>
-
-      ${relatedProjects.length > 0 ? `
-      <section class="section" id="linked-builds">
-        <div class="section-head reveal">
-          <h2>${t("detail.relatedProjects")}</h2>
-        </div>
-        <div class="build-track-grid related-track-grid">
-          ${relatedProjects.map((project) => relatedProjectMarkup(project)).join("")}
-        </div>
-      </section>
-      ` : ''}
-
-      ${detailPagerMarkup({
-        previous: siblings.previous,
-        next: siblings.next,
-        previousHref: noteDetailHref,
-        nextHref: noteDetailHref
-       })}
+        <aside class="essay-rail reveal" aria-label="${t("essays.info")}">
+          <div class="essay-rail-block">
+            <p class="essay-rail-kicker">${t("essays.info")}</p>
+            <dl class="essay-rail-facts">
+              ${essayFacts
+                .map(([term, value]) => `<div><dt>${escapeHtml(String(term))}</dt><dd>${escapeHtml(String(value))}</dd></div>`)
+                .join("")}
+            </dl>
+          </div>
+          <a class="essay-rail-back" href="./notes.html"><span aria-hidden="true">←</span> ${t("cta.backNotes")}</a>
+        </aside>
+      </div>
+      </article>
     `;
     noteDetailNode.setAttribute("aria-busy", "false");
     syncLangSeo();

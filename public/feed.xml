@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Jamery Wang — Notes</title>
+    <title>Jamery Wang — Essays</title>
     <link>https://www.jameryw.dev/notes.html</link>
-    <description>Thinking notes on Agent engineering, kernels, memory, and build-in-public.</description>
+    <description>Essays on Agent engineering, kernels, memory, and build-in-public.</description>
     <language>zh-cn</language>
     <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.jameryw.dev/feed.xml" rel="self" type="application/rss+xml" />
