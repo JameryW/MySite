@@ -5490,7 +5490,11 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
     border-radius: 22px;
   }
 
+  /* Phones: the date owns its line in both font states. Letting it join the
+     badge row made it wrap only while the fallback face was active, which
+     moved the whole lead panel by 24 px on the font swap. */
   .essay-lead-date {
+    flex-basis: 100%;
     margin-left: 0;
   }
 
