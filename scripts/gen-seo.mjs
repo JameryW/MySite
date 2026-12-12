@@ -699,6 +699,54 @@ const applyProjectsPrerender = (html) => {
   return out;
 };
 
+/* ── showcase.html: prerendered demo cards ── */
+const showcaseIndexStart = "<!-- gen:showcase-index start -->";
+const showcaseIndexEnd = "<!-- gen:showcase-index end -->";
+const showcaseIndexIndent = " ".repeat(12);
+const demoProjects = projects.filter((project) => project.demoUrl);
+
+const staticShowcaseCard = (project) => {
+  const summary = oneLine(project.summary);
+  const summaryEn = oneLine(project.summaryEn) || summary;
+  return [
+    `<article class="showcase-card">`,
+    `  <div class="showcase-card-header">`,
+    `    <p class="card-topline">`,
+    `      ${esc(project.label)}`,
+    `      <span class="card-status-dot ${projectStatusDot(project.status)}" aria-hidden="true"></span>`,
+    `    </p>`,
+    `    <div class="showcase-demo-badge">${pairKey("showcase.badge")}</div>`,
+    `  </div>`,
+    `  <h3><a href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer">${esc(project.title)}</a></h3>`,
+    `  <p>${pair(summary, summaryEn)}</p>`,
+    `  <div class="card-tags">${staticTagList(project.stack)}</div>`,
+    `  <div class="card-actions">`,
+    `    <a class="work-link" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer">${pairKey(
+      "cta.tryDemo"
+    )} <span aria-hidden="true">→</span></a>`,
+    `    <a class="card-inline-link" href="${projectIndexHref(project)}">${pairKey("cta.openDetail")}</a>`,
+    `  </div>`,
+    `</article>`
+  ].join("\n");
+};
+
+const staticShowcaseIndex = () =>
+  demoProjects
+    .map(staticShowcaseCard)
+    .join("\n")
+    .split("\n")
+    .map((line) => showcaseIndexIndent + line)
+    .join("\n");
+
+const applyShowcasePrerender = (html) => {
+  const pattern = new RegExp(`${showcaseIndexStart}[\\s\\S]*?${showcaseIndexEnd}`);
+  if (!pattern.test(html)) throw new Error("showcase.html: gen:showcase-index markers not found");
+  return html.replace(
+    pattern,
+    `${showcaseIndexStart}\n${staticShowcaseIndex()}\n${showcaseIndexIndent}${showcaseIndexEnd}`
+  );
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -943,6 +991,21 @@ if (existsSync(notesHtmlPath)) {
     } else {
       writeFileSync(notesHtmlPath, next, "utf8");
       console.log("wrote public/notes.html (essays index)");
+    }
+  }
+}
+
+const showcaseHtmlPath = join(PUBLIC, "showcase.html");
+if (existsSync(showcaseHtmlPath)) {
+  const current = readFileSync(showcaseHtmlPath, "utf8");
+  const next = applyShowcasePrerender(current);
+  if (current !== next) {
+    if (CHECK) {
+      stale += 1;
+      console.error("stale: public/showcase.html (showcase cards)");
+    } else {
+      writeFileSync(showcaseHtmlPath, next, "utf8");
+      console.log("wrote public/showcase.html (showcase cards)");
     }
   }
 }
