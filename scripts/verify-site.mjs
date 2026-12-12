@@ -657,6 +657,34 @@ if (indexStart === -1 || indexEnd === -1 || indexEnd < indexStart) {
   pass(`essays index prerender: 1 lead + ${rowCount} rows in notes.html, bilingual, no .reveal`);
 }
 
+const projectsPageHtml = (pages.find(({ name }) => name === "projects.html") || {}).html || "";
+const projectStartTag = "<!-- gen:project-index start -->";
+const projectEndTag = "<!-- gen:project-index end -->";
+const projectStart = projectsPageHtml.indexOf(projectStartTag);
+const projectEnd = projectsPageHtml.indexOf(projectEndTag);
+if (projectStart === -1 || projectEnd === -1 || projectEnd < projectStart) {
+  fail("projects.html: generated projects-index markers are missing");
+} else {
+  const block = projectsPageHtml.slice(projectStart + projectStartTag.length, projectEnd);
+  const cards = (block.match(/class="repo-card project-entry-card"/g) || []).length;
+  if (cards !== projectSlugs.length) {
+    fail(`projects.html: projects index ships ${cards} cards for ${projectSlugs.length} projects`);
+  }
+  const missingSlug = projectSlugs.filter((slug) => !block.includes(`project.html?slug=${slug}`));
+  if (missingSlug.length) fail(`projects.html: projects index is missing ${missingSlug.slice(0, 3).join(", ")}`);
+  if (!block.includes("data-lang-zh") || !block.includes("data-lang-en")) {
+    fail("projects.html: prerendered projects index is not bilingual");
+  }
+  if (/class="[^"]*\breveal\b/.test(block)) {
+    fail("projects.html: prerendered projects index must not carry .reveal (no-JS visitors would see nothing)");
+  }
+  const projectCountNode = projectsPageHtml.match(/<strong data-project-count>(\d+)<\/strong>/);
+  if (!projectCountNode || Number(projectCountNode[1]) !== projectSlugs.length) {
+    fail(`projects.html: static project count is ${projectCountNode ? projectCountNode[1] : "missing"}, expected ${projectSlugs.length}`);
+  }
+  pass(`projects index prerender: ${cards} cards in projects.html, bilingual, no .reveal`);
+}
+
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
        cannot parse ES2020 syntax, and the failure mode is a *parse-time*

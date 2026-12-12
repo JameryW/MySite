@@ -627,6 +627,78 @@ const applyNotesPrerender = (html) => {
   return out;
 };
 
+/* ── projects.html: prerendered project listing ──
+   Same contract as the essays index: the cards ship in the HTML (bilingual
+   pairs, no `.reveal`, static count) so the listing is readable without JS and
+   its largest block is not gated on downloading app.js. */
+const projectsIndexStart = "<!-- gen:project-index start -->";
+const projectsIndexEnd = "<!-- gen:project-index end -->";
+const projectsIndexIndent = " ".repeat(12);
+
+const projectIndexHref = (project) => `./project.html?slug=${project.slug}`;
+const projectStatusDot = (status) => {
+  const value = String(status || "").trim().toLowerCase();
+  if (value === "active" || value === "live" || value.includes("production")) return "live";
+  if (value === "archive") return "archive";
+  return "dev";
+};
+const staticTagList = (items, limit = 3) =>
+  (Array.isArray(items) ? items : [])
+    .slice(0, limit)
+    .map((item) => `<span>${esc(item)}</span>`)
+    .join("");
+
+const staticProjectCard = (project) => {
+  const summary = oneLine(project.summary);
+  const summaryEn = oneLine(project.summaryEn) || summary;
+  return [
+    `<a class="repo-card project-entry-card" href="${projectIndexHref(project)}">`,
+    `  <div class="project-entry-head">`,
+    `    <p class="stack-label">${esc(project.label)}</p>`,
+    project.demoUrl ? `    <span class="showcase-demo-badge">${pairKey("showcase.badge")}</span>` : null,
+    `  </div>`,
+    `  <h3>${esc(project.title)}</h3>`,
+    `  <p>${pair(summary, summaryEn)}</p>`,
+    `  <div class="project-entry-meta">`,
+    `    <span class="project-entry-status"><span class="card-status-dot ${projectStatusDot(
+      project.status
+    )}" aria-hidden="true"></span>${esc(project.status)}</span>`,
+    `    <div class="card-tags">${staticTagList(project.stack)}</div>`,
+    `  </div>`,
+    `  <div class="card-actions">`,
+    `    <span class="card-inline-link">${pairKey("card.openDetail")} <span aria-hidden="true">→</span></span>`,
+    `  </div>`,
+    `</a>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const staticProjectIndex = () =>
+  projects
+    .map(staticProjectCard)
+    .join("\n")
+    .split("\n")
+    .map((line) => projectsIndexIndent + line)
+    .join("\n");
+
+const applyProjectsPrerender = (html) => {
+  const pattern = new RegExp(`${projectsIndexStart}[\\s\\S]*?${projectsIndexEnd}`);
+  if (!pattern.test(html)) throw new Error("projects.html: gen:project-index markers not found");
+  let out = html.replace(
+    pattern,
+    `${projectsIndexStart}\n${staticProjectIndex()}\n${projectsIndexIndent}${projectsIndexEnd}`
+  );
+  if (!/<strong data-project-count>[^<]*<\/strong>/.test(out)) {
+    throw new Error("projects.html: data-project-count node not found");
+  }
+  out = out.replace(
+    /<strong data-project-count>[^<]*<\/strong>/,
+    `<strong data-project-count>${projects.length}</strong>`
+  );
+  return out;
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -858,8 +930,8 @@ for (const [name, content] of Object.entries(outputs)) {
   }
 }
 
-/* notes.html is hand-authored around one generated region; converge it in
-   place (idempotent, so --check can detect drift from data.js). */
+/* notes.html / projects.html are hand-authored around one generated region
+   each; converge them in place (idempotent, so --check can detect drift). */
 const notesHtmlPath = join(PUBLIC, "notes.html");
 if (existsSync(notesHtmlPath)) {
   const current = readFileSync(notesHtmlPath, "utf8");
@@ -871,6 +943,21 @@ if (existsSync(notesHtmlPath)) {
     } else {
       writeFileSync(notesHtmlPath, next, "utf8");
       console.log("wrote public/notes.html (essays index)");
+    }
+  }
+}
+
+const projectsHtmlPath = join(PUBLIC, "projects.html");
+if (existsSync(projectsHtmlPath)) {
+  const current = readFileSync(projectsHtmlPath, "utf8");
+  const next = applyProjectsPrerender(current);
+  if (current !== next) {
+    if (CHECK) {
+      stale += 1;
+      console.error("stale: public/projects.html (projects index)");
+    } else {
+      writeFileSync(projectsHtmlPath, next, "utf8");
+      console.log("wrote public/projects.html (projects index)");
     }
   }
 }
