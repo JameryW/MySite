@@ -5040,7 +5040,7 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
 }
 
 [data-note-detail] .essay-hero .page-lead {
-  max-width: 44rem;
+  max-width: 56rem;
   margin-top: 16px;
   font-size: 1.16rem;
   line-height: 1.8;
