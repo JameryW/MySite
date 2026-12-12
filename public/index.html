@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=187" />
-    <link rel="stylesheet" href="./styles-home.css?v=24" />
+    <link rel="stylesheet" href="./styles-home.css?v=25" />
     <link rel="preload" href="./data-list.js?v=17" as="script" />
     <link rel="preload" href="./app.js?v=128" as="script" />
     <script type="application/ld+json">
@@ -189,7 +189,26 @@
               <span class="console-title">signal.log</span>
               <span class="console-pulse"></span>
             </div>
-            <ul class="home-signal-strip" data-home-signals aria-label="当前信号" data-i18n-aria="home.signalsAria"></ul>
+            <ul class="home-signal-strip" data-home-signals aria-label="当前信号" data-i18n-aria="home.signalsAria">
+              <!-- gen:home-signals start -->
+              <li>
+                <a class="home-signal-row" href="./project.html?slug=xhs-growth-agent">
+                  <span class="home-signal-code">A1</span>
+                  <strong class="home-signal-title">XhsGrowthAgent</strong>
+                  <span class="home-signal-beat"><span data-lang-zh>内核运行时已落地；公开 Showcase / Replay；可选接入 hy-memory。</span><span data-lang-en>Kernel runtime is live; public Showcase / Replay; optional hy-memory.</span></span>
+                  <span class="home-signal-live"><span data-lang-zh>Live</span><span data-lang-en>Live</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="home-signal-row" href="./project.html?slug=ultimate-coders">
+                  <span class="home-signal-code">E5</span>
+                  <strong class="home-signal-title">UltimateCoders</strong>
+                  <span class="home-signal-beat"><span data-lang-zh>已公开部署在 uc.jameryw.dev；DAG 编排与 Dashboard 可观测。</span><span data-lang-en>Publicly deployed at uc.jameryw.dev; DAG orchestration and an observable Dashboard.</span></span>
+                  <span class="home-signal-live"><span data-lang-zh>Live</span><span data-lang-en>Live</span></span>
+                </a>
+              </li>
+              <!-- gen:home-signals end -->
+            </ul>
           </div>
         </section>
 
@@ -204,7 +223,58 @@
             </div>
             <p class="section-summary" data-i18n="home.workSummary"><span data-lang-zh>当前主线上的增长 Agent、分布式编程与量化系统。</span><span data-lang-en>Growth Agents, distributed coding systems, and quant builds on the current main line.</span></p>
           </div>
-          <div class="work-list" data-home-projects></div>
+          <div class="work-list" data-home-projects>
+            <!-- gen:home-projects start -->
+            <a class="work-card" href="./project.html?slug=xhs-growth-agent">
+              <div class="work-index">A1</div>
+              <div class="work-copy">
+                <p class="card-topline">
+                  Growth Agent
+                  <span class="card-status-dot live" aria-hidden="true"></span>
+                </p>
+                <h3>XhsGrowthAgent</h3>
+                <p class="work-summary"><span data-lang-zh>小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。</span><span data-lang-en>Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.</span></p>
+                <div class="card-tags work-tags"><span>LangGraph</span><span>Kernel Runtime</span><span>Python</span><span>Vue 3</span></div>
+                <div class="card-actions">
+                  <span class="showcase-demo-badge work-demo"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                  <span class="work-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span class="work-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </a>
+            <a class="work-card" href="./project.html?slug=quant-agent">
+              <div class="work-index">B2</div>
+              <div class="work-copy">
+                <p class="card-topline">
+                  Quant Agent
+                  <span class="card-status-dot dev" aria-hidden="true"></span>
+                </p>
+                <h3>QuantAgent</h3>
+                <p class="work-summary"><span data-lang-zh>代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。</span><span data-lang-en>A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.</span></p>
+                <div class="card-tags work-tags"><span>Python</span><span>LLM</span><span>Code-as-Policy</span><span>SQLite</span></div>
+                <div class="card-actions">
+                  <span class="showcase-demo-badge work-demo"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                  <span class="work-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span class="work-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </a>
+            <a class="work-card" href="./project.html?slug=ultimate-coders">
+              <div class="work-index">E5</div>
+              <div class="work-copy">
+                <p class="card-topline">
+                  Distributed AI
+                  <span class="card-status-dot live" aria-hidden="true"></span>
+                </p>
+                <h3>UltimateCoders</h3>
+                <p class="work-summary"><span data-lang-zh>分布式 AI 编程平台：DAG 编排、可观测 Dashboard、多适配 Worker，共享分层记忆与混合检索。</span><span data-lang-en>Distributed AI coding platform: DAG orchestration, observable Dashboard, multi-adapter Workers, shared layered memory and hybrid retrieval.</span></p>
+                <div class="card-tags work-tags"><span>Rust</span><span>Python</span><span>DAG</span><span>NATS</span></div>
+                <div class="card-actions">
+                  <span class="showcase-demo-badge work-demo"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                  <span class="work-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span class="work-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </a>
+            <!-- gen:home-projects end -->
+          </div>
         </section>
 
         <section class="section demos" id="demos" aria-label="在线演示" data-i18n-aria="aria.demos">
@@ -218,7 +288,43 @@
             </div>
             <p class="section-summary" data-i18n="home.demosSummary"><span data-lang-zh>三个正在跑的系统——点进去是真实界面，不是渲染图。</span><span data-lang-en>Three systems running in production — real interfaces, not mockups.</span></p>
           </div>
-          <div class="demo-grid reveal" data-home-demos></div>
+          <div class="demo-grid reveal" data-home-demos>
+            <!-- gen:home-demos start -->
+            <a class="demo-card" href="https://xhs.jameryw.dev" target="_blank" rel="noreferrer">
+              <span class="demo-frame">
+                <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                <img src="./shots/xhs-growth-agent-dark.webp" alt="XhsGrowthAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+              </span>
+              <span class="demo-meta">
+                <span class="demo-title">XhsGrowthAgent</span>
+                <span class="demo-label">Growth Agent</span>
+              </span>
+              <span class="demo-open"><span><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="demo-card" href="https://quant.jameryw.dev" target="_blank" rel="noreferrer">
+              <span class="demo-frame">
+                <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                <img src="./shots/quant-agent.webp" alt="QuantAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+              </span>
+              <span class="demo-meta">
+                <span class="demo-title">QuantAgent</span>
+                <span class="demo-label">Quant Agent</span>
+              </span>
+              <span class="demo-open"><span><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="demo-card" href="https://uc.jameryw.dev" target="_blank" rel="noreferrer">
+              <span class="demo-frame">
+                <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                <img src="./shots/ultimate-coders.webp" alt="UltimateCoders — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+              </span>
+              <span class="demo-meta">
+                <span class="demo-title">UltimateCoders</span>
+                <span class="demo-label">Distributed AI</span>
+              </span>
+              <span class="demo-open"><span><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">→</span></span>
+            </a>
+            <!-- gen:home-demos end -->
+          </div>
         </section>
 
         <section class="section" id="notes" aria-label="最新随笔" data-i18n-aria="aria.latestNotes">
@@ -234,7 +340,54 @@
             </div>
             <p class="section-summary" data-i18n="home.notesSummary"><span data-lang-zh>判断、失败和构建方法，沉淀成还能继续改的随笔。</span><span data-lang-en>Judgment, failure, and build method — kept as essays you can still revise.</span></p>
           </div>
-          <div class="notes-grid" data-home-notes></div>
+          <div class="notes-grid" data-home-notes>
+            <!-- gen:home-notes start -->
+            <a class="note-card note-entry-card" href="./note.html?slug=context-is-all-you-need">
+              <div class="note-card-head">
+                <p class="stack-label"><span class="note-code">N13</span><span class="note-label-rest"> / Context</span></p>
+              </div>
+              <h3><span data-lang-zh>上下文就是一切</span><span data-lang-en>Context Is All You Need</span><span class="title-en">Context Is All You Need</span></h3>
+              <p class="note-summary"><span data-lang-zh>把模型当作固定函数，上下文才是变量。同一个模型换一套上下文，表现可以差出一个产品代差。</span><span data-lang-en>Treat the model as a fixed function and context as the variable. The same model with a different context can land a product generation apart.</span></p>
+              <div class="card-actions">
+                <span class="note-meta-inline"><span class="repo-meta"><span data-lang-zh>3 关联项目</span><span data-lang-en>3 builds</span></span></span>
+                <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="note-card note-entry-card" href="./note.html?slug=ai-k-shaped-divergence">
+              <div class="note-card-head">
+                <p class="stack-label"><span class="note-code">N12</span><span class="note-label-rest"> / Divergence</span></p>
+              </div>
+              <h3><span data-lang-zh>AI 时代的 K 型分化</span><span data-lang-en>K-Shaped Divergence In The AI Era</span><span class="title-en">K-Shaped Divergence In The AI Era</span></h3>
+              <p class="note-summary"><span data-lang-zh>AI 把世界撕成两极：应用侧越来越文科化，审美与品格决定胜负；技术侧越来越硬核，绑定物理世界的硬件、真实环境的感知—行动—反馈，以及自我进化。</span><span data-lang-en>AI splits the world into a K: apps go liberal-arts — taste and character decide who wins; tech goes hardcore — hardware bound to the physical world, perception–action–feedback in real environments, and self-evolution.</span></p>
+              <div class="card-actions">
+                <span class="note-meta-inline"><span class="repo-meta"><span data-lang-zh>3 关联项目</span><span data-lang-en>3 builds</span></span></span>
+                <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="note-card note-entry-card" href="./note.html?slug=evolve-in-loop">
+              <div class="note-card-head">
+                <p class="stack-label"><span class="note-code">N7</span><span class="note-label-rest"> / Loop</span></p>
+              </div>
+              <h3><span data-lang-zh>在loop中进化</span><span data-lang-en>Evolve In Loop</span><span class="title-en">Evolve In Loop</span></h3>
+              <p class="note-summary"><span data-lang-zh>进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。</span><span data-lang-en>Evolution isn&#39;t a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.</span></p>
+              <div class="card-actions">
+                <span class="note-meta-inline"><span class="repo-meta"><span data-lang-zh>4 关联项目</span><span data-lang-en>4 builds</span></span></span>
+                <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="note-card note-entry-card" href="./note.html?slug=why-agents-matter">
+              <div class="note-card-head">
+                <p class="stack-label"><span class="note-code">N1</span><span class="note-label-rest"> / Agents</span></p>
+              </div>
+              <h3><span data-lang-zh>为什么 Agent 重要</span><span data-lang-en>Why Agents Matter</span><span class="title-en">Why Agents Matter</span></h3>
+              <p class="note-summary"><span data-lang-zh>我更关心连续执行、记忆和工具协作，而不是单轮问答的漂亮程度。</span><span data-lang-en>I care more about continuous execution, memory, and tool collaboration than about polished single-turn answers.</span></p>
+              <div class="card-actions">
+                <span class="note-meta-inline"><span class="repo-meta"><span data-lang-zh>4 关联项目</span><span data-lang-en>4 builds</span></span></span>
+                <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <!-- gen:home-notes end -->
+          </div>
         </section>
 
         <section class="section home-principles" id="principles" aria-label="怎么读这些构建" data-i18n-aria="aria.principles">
@@ -310,7 +463,7 @@
     </div>
       <noscript>
       <div class="site-frame">
-        <p>此页面使用 JavaScript 渲染项目与随笔内容。<a href="./archive.html">查看静态站点索引</a>，或阅读 <a href="./llms-full.txt">llms-full.txt</a> 获取完整文本。</p>
+        <p>首页内容已直接写在 HTML 里，无需 JavaScript 即可阅读；搜索、语言切换与主题切换需要 JavaScript。也可以查看 <a href="./archive.html">静态站点索引</a>，或在 <a href="./llms-full.txt">llms-full.txt</a> 阅读完整文本。</p>
       </div>
     </noscript>
   </body>

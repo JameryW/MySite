@@ -716,6 +716,58 @@ if (showcaseStart === -1 || showcaseEnd === -1 || showcaseEnd < showcaseStart) {
   pass(`showcase prerender: ${cards} bilingual cards in showcase.html, no .reveal`);
 }
 
+const indexPageHtml = (pages.find(({ name }) => name === "index.html") || {}).html || "";
+const homeProblem = [];
+const homeBlock = (name) => {
+  const startTag = `<!-- gen:${name} start -->`;
+  const endTag = `<!-- gen:${name} end -->`;
+  const start = indexPageHtml.indexOf(startTag);
+  const end = indexPageHtml.indexOf(endTag);
+  if (start === -1 || end === -1 || end < start) {
+    homeProblem.push(`index.html: ${startTag} markers missing`);
+    return "";
+  }
+  return indexPageHtml.slice(start + startTag.length, end);
+};
+const featuredProjects = (siteData.projects || []).filter((project) => project.featured);
+const demoProjectsWithPreview = (siteData.projects || []).filter((project) => project.demoUrl && project.preview);
+const featuredNotes = [...(siteData.notes || [])]
+  .filter((note) => note.featured)
+  .sort((a, b) => String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || "")))
+  .slice(0, 4);
+const homeRegions = [
+  ["home-signals", (siteData.profile && siteData.profile.now) || [], "home-signal-row"],
+  ["home-projects", featuredProjects, "work-card"],
+  ["home-demos", demoProjectsWithPreview, "demo-card"],
+  ["home-notes", featuredNotes, "note-card"]
+];
+for (const [name, entries, className] of homeRegions) {
+  const block = homeBlock(name);
+  if (!block) continue;
+  const count = (block.match(new RegExp(`class="${className}(?: |")`, "g")) || []).length;
+  if (count !== entries.length) homeProblem.push(`index.html: ${name} ships ${count} entries, expected ${entries.length}`);
+  if (!block.includes("data-lang-zh") || !block.includes("data-lang-en")) {
+    homeProblem.push(`index.html: ${name} is not bilingual`);
+  }
+  if (/class="[^"]*\breveal\b/.test(block)) {
+    homeProblem.push(`index.html: ${name} must not carry .reveal (no-JS visitors would see nothing)`);
+  }
+}
+for (const project of featuredProjects) {
+  if (!indexPageHtml.includes(`project.html?slug=${project.slug}`)) homeProblem.push(`index.html: missing featured project ${project.slug}`);
+}
+for (const note of featuredNotes) {
+  if (!indexPageHtml.includes(`note.html?slug=${note.slug}`)) homeProblem.push(`index.html: missing featured note ${note.slug}`);
+}
+if (homeProblem.length) fail(`home prerender: ${homeProblem.slice(0, 3).join(" | ")}`);
+else {
+  pass(
+    `home prerender: ${(siteData.profile.now || []).length} signal rows + ${featuredProjects.length} work cards + ${
+      demoProjectsWithPreview.length
+    } demo cards + ${featuredNotes.length} note cards in index.html`
+  );
+}
+
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
        cannot parse ES2020 syntax, and the failure mode is a *parse-time*

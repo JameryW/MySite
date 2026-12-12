@@ -110,6 +110,40 @@ const checkIndexPrerender = async () => {
     problems.length ? problems.join(", ") : `1 lead + ${rows} rows, count ${count}`);
 };
 
+const checkHomePrerender = async () => {
+  const [html, source] = await Promise.all([
+    (await fetch(`${BASE}/index.html`)).text(),
+    (await fetch(`${BASE}/data-list.js`)).text()
+  ]);
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const data = sandbox.window.siteData || {};
+  const now = (data.profile && data.profile.now) || [];
+  const featuredProjects = (data.projects || []).filter((project) => project.featured);
+  const demos = (data.projects || []).filter((project) => project.demoUrl && project.preview);
+  const featuredNotes = [...(data.notes || [])]
+    .filter((note) => note.featured)
+    .sort((a, b) => String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || "")))
+    .slice(0, 4);
+  const problems = [];
+  const region = (name, itemClass, expected) => {
+    const start = html.indexOf(`<!-- gen:${name} start -->`);
+    const end = html.indexOf(`<!-- gen:${name} end -->`);
+    const block = start >= 0 && end > start ? html.slice(start, end) : "";
+    if (!block) problems.push(`${name} markers missing`);
+    const count = (block.match(new RegExp(`class="${itemClass}(?: |")`, "g")) || []).length;
+    if (count !== expected) problems.push(`${name}: ${count}/${expected}`);
+    if (/class="[^"]*\breveal\b/.test(block)) problems.push(`${name} carries .reveal`);
+    return block;
+  };
+  region("home-signals", "home-signal-row", now.length);
+  region("home-projects", "work-card", featuredProjects.length);
+  region("home-demos", "demo-card", demos.length);
+  region("home-notes", "note-card", featuredNotes.length);
+  record("home bands ship in the HTML (no-JS)", problems.length === 0,
+    problems.length ? problems.join(", ") : `${now.length} signals, ${featuredProjects.length} work, ${demos.length} demos, ${featuredNotes.length} notes`);
+};
+
 const checkShowcasePrerender = async () => {
   const [html, source] = await Promise.all([
     (await fetch(`${BASE}/showcase.html`)).text(),
@@ -345,6 +379,27 @@ const checkParity = async (browser, detail) => {
   record("prerendered showcase cards hydrate without moving", showcaseOk,
     showcaseOk ? `grid ${showcasePre.grid}/${showcasePost.grid}px, ${showcasePost.cards} cards`
       : JSON.stringify({ showcasePre, showcasePost }));
+
+  const homeMeasure = `({
+    console: Math.round(document.querySelector(".hero-console").getBoundingClientRect().height),
+    projects: Math.round(document.querySelector("[data-home-projects]").getBoundingClientRect().height),
+    demos: Math.round(document.querySelector("[data-home-demos]").getBoundingClientRect().height),
+    notes: Math.round(document.querySelector("[data-home-notes]").getBoundingClientRect().height),
+    signals: document.querySelectorAll(".home-signal-row").length
+  })`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(`${BASE}/index.html`, 2600);
+  const homePre = await browser.evaluate(homeMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(`${BASE}/index.html`, 4200);
+  const homePost = await browser.evaluate(homeMeasure);
+  const homeKeys = ["console", "projects", "demos", "notes"];
+  const homeOk = homePre && homePost && homePre.signals > 0
+    && homeKeys.every((key) => Math.abs(homePre[key] - homePost[key]) <= 2);
+  record("prerendered home bands hydrate without moving", homeOk,
+    homeOk
+      ? homeKeys.map((key) => `${key} ${homePre[key]}/${homePost[key]}px`).join(", ")
+      : JSON.stringify({ homePre, homePost }));
 };
 
 const checkOffline = async (browser, detail) => {
@@ -396,6 +451,7 @@ const main = async () => {
   await checkIndexPrerender();
   await checkProjectsPrerender();
   await checkShowcasePrerender();
+  await checkHomePrerender();
   if (!CHROME) {
     skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
   } else {
