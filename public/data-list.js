@@ -157,12 +157,15 @@ window.siteData = {
       "featured": true,
       "summary": "我更关心连续执行、记忆和工具协作，而不是单轮问答的漂亮程度。",
       "summaryEn": "I care more about continuous execution, memory, and tool collaboration than about polished single-turn answers.",
+      "lens": "Agent systems are valuable when they coordinate memory, tools, and multi-step execution — not just when they talk better.",
+      "lensZh": "Agent 的价值在于协调记忆、工具和多步执行，而不只是更会说话。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "prototype-first",
@@ -174,12 +177,15 @@ window.siteData = {
       "titleEn": "Prototype First",
       "summary": "先跑起来，再暴露真正的问题。很多判断只有在界面和脚本一起工作时才成立。",
       "summaryEn": "Get it running first, then let the real problems surface. Many judgments only hold once the interface and the scripts work together.",
+      "lens": "A runnable prototype is often a better decision tool than extended speculation — it surfaces the real constraints.",
+      "lensZh": "可运行的原型往往是比长篇推演更好的决策工具，它暴露的是真实约束。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "interface-as-signal",
@@ -191,9 +197,12 @@ window.siteData = {
       "titleEn": "Interface as Signal",
       "summary": "界面选择会暴露技术理解和产品判断，所以站点本身也应该是作品的一部分。",
       "summaryEn": "Interface choices reveal technical understanding and product judgment, so the site itself should be part of the work.",
+      "lens": "The page itself is part of the message, not just a neutral wrapper around it — design choices are statements.",
+      "lensZh": "页面本身就是信息的一部分，而不只是中性容器，设计选择即表态。",
       "relatedProjects": [
         "xhs-growth-agent"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "prompt-engineering-evolution",
@@ -205,12 +214,15 @@ window.siteData = {
       "titleEn": "Prompt Engineering Is Evolving",
       "summary": "提示工程正在从手工技巧转向结构化接口，从写 prompt 变成设计工具和编排流程。",
       "summaryEn": "Prompt engineering is shifting from handcrafted tricks to structured interfaces — from writing prompts to designing tools and orchestrating flows.",
+      "lens": "The future of prompt engineering is less about clever phrasing and more about system design — tool interfaces, execution flows, and context management.",
+      "lensZh": "提示工程的未来不在巧妙措辞，而在系统设计：工具接口、执行流和上下文管理。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "build-in-public",
@@ -223,12 +235,15 @@ window.siteData = {
       "featured": true,
       "summary": "公开构建不是表演，是让迭代过程本身成为信号，让能力、判断和执行力可直接验证。",
       "summaryEn": "Building in public isn't performance — it turns the iteration process itself into signal, making ability, judgment, and execution directly verifiable.",
+      "lens": "Public building makes your process verifiable — it turns claims into evidence and intentions into track records.",
+      "lensZh": "公开构建让过程可验证，把宣称变成证据，把意图变成记录。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "productivity-and-relations",
@@ -241,10 +256,13 @@ window.siteData = {
       "featured": false,
       "summary": "生产力决定生产关系，用旧的组织形态匹配新生产力，终将被效率更极致的新形态替代。",
       "summaryEn": "Productive forces determine production relations: organizations that match new productive forces with old forms will ultimately be replaced by a more radically efficient form.",
+      "lens": "Organizations that cling to outdated structures in the face of new productive forces will be displaced — not by worse competitors, but by fundamentally more efficient organizational forms.",
+      "lensZh": "抱着过时结构的组织将被取代，不是被更差的对手，而是被根本更高效的组织形态。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "evolve-in-loop",
@@ -257,12 +275,15 @@ window.siteData = {
       "featured": true,
       "summary": "进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。",
       "summaryEn": "Evolution isn't a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.",
+      "lens": "Growth isn't a leap but a loop — each cycle of action, feedback, and adjustment compounds into real evolution.",
+      "lensZh": "成长不是跳跃而是循环，行动、反馈、调整的每一次复合都沉淀为真正的进化。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "quantity-to-quality",
@@ -275,11 +296,14 @@ window.siteData = {
       "featured": false,
       "summary": "持续高质量的数据产生高质量的策略，高质量策略催生新的 alpha。这是一个自增强的飞轮，不是线性积累。",
       "summaryEn": "Sustained high-quality data produces high-quality strategies, and high-quality strategies spawn new alpha. It's a self-reinforcing flywheel, not linear accumulation.",
+      "lens": "Alpha isn't discovered in a single insight — it emerges from a compounding flywheel where quality data and quality strategies reinforce each other.",
+      "lensZh": "Alpha 不是在某次灵光一现中被发现的，它从优质数据与优质策略互相增强的复利飞轮中涌现。",
       "relatedProjects": [
         "quant-agent",
         "real-quant-engine",
         "quant-strategy-prototypes"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "knowledge-depreciates-experience-appreciates",
@@ -292,10 +316,13 @@ window.siteData = {
       "featured": false,
       "summary": "AI 让可检索的知识快速贬值，却让从踩坑里长出来的工程经验升值。设计能扛亿级并发的分布式架构，靠的不是教科书上的基本知识。",
       "summaryEn": "AI rapidly depreciates retrievable knowledge while appreciating engineering experience earned from real failures. Designing distributed architectures that survive hundred-million-scale concurrency takes more than textbook basics.",
+      "lens": "Knowledge is retrievable and AI drives its cost toward zero; experience is earned through failure and scale — and that's what becomes scarce and valuable.",
+      "lensZh": "知识可检索，AI 把它的成本压向零；经验靠失败和规模挣来，这才是稀缺和值钱的部分。",
       "relatedProjects": [
         "real-quant-engine",
         "quant-agent"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "skills-devoured-tools-fortified",
@@ -308,10 +335,13 @@ window.siteData = {
       "featured": false,
       "summary": "模型能力越强，纯软件技能越像免费 API 一样被吞噬。真正难复刻的是连接物理世界的 tools——传感器、执行器、私有协议、真实环境的反馈闭环。",
       "summaryEn": "The stronger models get, the more pure-software skills get devoured like free APIs. Truly hard to replicate are tools that touch the physical world — sensors, actuators, private protocols, real-environment feedback loops.",
+      "lens": "Skills are LLM-callable and trend toward free; tools that bridge the physical world carry friction — hardware, private protocols, real feedback loops — that models can't shortcut.",
+      "lensZh": "技能可被模型调用并趋向免费；连接物理世界的工具自带摩擦，硬件、私有协议、真实反馈闭环，模型无法抄近道。",
       "relatedProjects": [
         "real-quant-engine",
         "quant-agent"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "pure-software-devalued-physical-premium",
@@ -324,10 +354,13 @@ window.siteData = {
       "featured": false,
       "summary": "大模型把纯软件能力不断内化为免费基础设施，与物理世界相连的软硬一体技术反而因真实数据闭环而升值。",
       "summaryEn": "Large models keep internalizing pure-software capability into free infrastructure, while software-hardware integration tied to the physical world appreciates on the back of real-world data loops.",
+      "lens": "Pure software is internalized by models toward zero marginal cost; software-hardware systems that close the loop with the physical world earn a premium from friction and real-world data no model can synthesize.",
+      "lensZh": "纯软件被模型内化到边际成本归零；与物理世界闭环的软硬一体系统，凭摩擦和模型合成不出的真实数据拿到溢价。",
       "relatedProjects": [
         "real-quant-engine",
         "quant-agent"
-      ]
+      ],
+      "readMin": 1
     },
     {
       "slug": "ai-k-shaped-divergence",
@@ -340,11 +373,14 @@ window.siteData = {
       "featured": true,
       "summary": "AI 把世界撕成两极：应用侧越来越文科化，审美与品格决定胜负；技术侧越来越硬核，绑定物理世界的硬件、真实环境的感知—行动—反馈，以及自我进化。",
       "summaryEn": "AI splits the world into a K: apps go liberal-arts — taste and character decide who wins; tech goes hardcore — hardware bound to the physical world, perception–action–feedback in real environments, and self-evolution.",
+      "lens": "Apps win on taste and character; tech wins on physical binding, real-environment feedback, and self-evolution — the soft middle gets squeezed.",
+      "lensZh": "应用靠审美与品格取胜；技术靠绑定物理、真实反馈与自我进化取胜——中间的软层被挤空。",
       "relatedProjects": [
         "xhs-growth-agent",
         "real-quant-engine",
         "ultimate-coders"
-      ]
+      ],
+      "readMin": 2
     },
     {
       "slug": "context-is-all-you-need",
@@ -357,11 +393,14 @@ window.siteData = {
       "featured": true,
       "summary": "把模型当作固定函数，上下文才是变量。同一个模型换一套上下文，表现可以差出一个产品代差。",
       "summaryEn": "Treat the model as a fixed function and context as the variable. The same model with a different context can land a product generation apart.",
+      "lens": "The model is a fixed function; context is the variable. Selection, ordering, compaction, and state are where products diverge.",
+      "lensZh": "模型是固定函数，上下文才是变量；选择、排序、压缩与状态，才是产品拉开差距的地方。",
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
         "ultimate-coders"
-      ]
+      ],
+      "readMin": 1
     }
   ]
 };

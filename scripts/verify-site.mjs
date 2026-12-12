@@ -601,12 +601,26 @@ if (!existsSync(dataListPath)) {
   if (fullWithBuilds > 0 && listWithBuilds !== fullWithBuilds) {
     fail(`data-list.js: stripped relatedProjects from notes (${listWithBuilds}/${fullWithBuilds} preserved)`);
   }
+  /* The essays index leads with the newest entry and quotes its lens, and every
+     row prints a read time: those fields survive the prune on purpose, and a
+     later prune that drops them would silently empty the lead/rows instead of
+     failing here. */
+  const pruneRequirements = ["lens", "lensZh", "readMin", "titleEn", "summaryEn", "relatedProjects"];
+  const prunedMissing = [];
+  for (const note of listNotes) {
+    for (const field of pruneRequirements) {
+      if (note[field] === undefined) prunedMissing.push(`${note.slug || "?"}: ${field}`);
+    }
+  }
+  if (prunedMissing.length) {
+    fail(`data-list.js: the essays index needs ${pruneRequirements.join(" / ")} — missing ${prunedMissing.slice(0, 3).join(", ")}`);
+  }
   for (const { name, html } of pages) {
     const detailShell = name === "project.html" || name === "note.html";
     if (detailShell && !html.includes("data.js?")) fail(`${name}: detail shell must load the full data.js`);
     if (!detailShell && html.includes("data.js?")) fail(`${name}: listings must load the pruned data-list.js`);
   }
-  pass(`data split: listing pages use data-list.js (${Math.round(listFileSize / 1024)} KB) instead of data.js (${Math.round(fullSize / 1024)} KB)`);
+  pass(`data split: listing pages use data-list.js (${Math.round(listFileSize / 1024)} KB) instead of data.js (${Math.round(fullSize / 1024)} KB), essay fields preserved`);
 }
 
 /* 15. Script syntax floor: the site has to render on older phone WebViews.

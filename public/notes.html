@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Notes — Agent Engineering & Build in Public | Jamery Wang</title>
-    <meta name="description" content="关于 Agent 工程、内核、记忆、界面判断与公开构建的短笔记；从失败复盘到可复用方法，持续更新。" />
+    <title>Essays — Agent Engineering & Build in Public | Jamery Wang</title>
+    <meta name="description" content="关于 Agent 工程、内核、记忆、界面判断与公开构建的短随笔；从失败复盘到可复用方法，持续更新。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <meta property="og:title" content="Notes — Agent Engineering & Build in Public | Jamery Wang" />
-    <meta property="og:description" content="Thinking notes on agent engineering, kernels, memory, interface judgment, and build-in-public." />
+    <meta property="og:title" content="Essays — Agent Engineering & Build in Public | Jamery Wang" />
+    <meta property="og:description" content="Short essays on agent engineering, kernels, memory, interface judgment, and build-in-public." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://www.jameryw.dev/notes.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/notes.html" />
     <link rel="alternate" hreflang="en" href="https://www.jameryw.dev/notes.html?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://www.jameryw.dev/notes.html" />
-    <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Notes" href="./feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Essays" href="./feed.xml" />
     <meta property="og:url" content="https://www.jameryw.dev/notes.html" />
     <meta property="og:site_name" content="Jamery Wang" />
     <meta property="og:locale" content="zh_CN" />
@@ -23,15 +23,15 @@
     <meta property="og:image" content="https://www.jameryw.dev/og/notes.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Notes — Agent Engineering & Build in Public | Jamery Wang" />
+    <meta property="og:image:alt" content="Essays — Agent Engineering & Build in Public | Jamery Wang" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@JameryWang" />
     <meta name="twitter:creator" content="@JameryWang" />
     <meta name="twitter:image" content="https://www.jameryw.dev/og/notes.jpg" />
-    <meta name="twitter:image:alt" content="Notes — Agent Engineering & Build in Public | Jamery Wang" />
-    <meta name="twitter:title" content="Notes — Agent Engineering & Build in Public | Jamery Wang" />
-    <meta name="twitter:description" content="Thinking notes on agent engineering, kernels, memory, interface judgment, and build-in-public." />
+    <meta name="twitter:image:alt" content="Essays — Agent Engineering & Build in Public | Jamery Wang" />
+    <meta name="twitter:title" content="Essays — Agent Engineering & Build in Public | Jamery Wang" />
+    <meta name="twitter:description" content="Short essays on agent engineering, kernels, memory, interface judgment, and build-in-public." />
     <meta name="theme-color" content="#050816" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -41,18 +41,18 @@
     <meta name="apple-mobile-web-app-title" content="Jamery Wang">
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
-    <link rel="stylesheet" href="./styles.css?v=183" />
-    <link rel="preload" href="./data-list.js?v=16" as="script" />
-    <link rel="preload" href="./app.js?v=125" as="script" />
+    <link rel="stylesheet" href="./styles.css?v=184" />
+    <link rel="preload" href="./data-list.js?v=17" as="script" />
+    <link rel="preload" href="./app.js?v=126" as="script" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Notes",
+      "name": "Essays",
       "url": "https://www.jameryw.dev/notes.html",
-      "description": "公开思考缓存 — AI 观察、工作流拆解和失败记录。",
+      "description": "公开随笔 — AI 观察、工作流拆解和失败记录。",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Jamery Wang",
@@ -71,7 +71,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Notes",
+          "name": "Essays",
           "item": "https://www.jameryw.dev/notes.html"
         }
       ]
@@ -112,7 +112,7 @@
             <a href="./index.html" data-i18n="nav.home"><span data-lang-zh>首页</span><span data-lang-en>Home</span></a>
             <a href="./projects.html" data-i18n="nav.projects"><span data-lang-zh>项目</span><span data-lang-en>Projects</span></a>
             <a href="./showcase.html" data-i18n="nav.showcase"><span data-lang-zh>Showcase</span><span data-lang-en>Showcase</span></a>
-            <a href="./notes.html" data-i18n="nav.notes"><span data-lang-zh>笔记</span><span data-lang-en>Notes</span></a>
+            <a href="./notes.html" data-i18n="nav.notes"><span data-lang-zh>随笔</span><span data-lang-en>Essays</span></a>
             <a href="./about.html" data-i18n="nav.about"><span data-lang-zh>关于</span><span data-lang-en>About</span></a>
           </nav>
           <div class="topbar-actions">
@@ -124,7 +124,7 @@
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
-            <p class="topbar-status" data-i18n="notes.topbarStatus"><span data-lang-zh>思考随笔</span><span data-lang-en>Thinking Notes</span></p>
+            <p class="topbar-status" data-i18n="notes.topbarStatus"><span data-lang-zh>随笔</span><span data-lang-en>Essays</span></p>
           </div>
         </div>
         <div class="topbar-end">
@@ -150,32 +150,50 @@
       </header>
 
       <main id="main-content" tabindex="-1">
-        <section class="page-hero reveal">
-          <p class="eyebrow" data-i18n="notes.eyebrow"><span data-lang-zh>Notes / Working Thoughts</span><span data-lang-en>Notes / Working Thoughts</span></p>
+        <section class="page-hero essays-hero reveal">
+          <p class="eyebrow" data-i18n="notes.eyebrow"><span data-lang-zh>随笔 / ESSAYS</span><span data-lang-en>ESSAYS</span></p>
           <h1 class="page-title">
-            <span class="page-title-main" data-i18n="nav.notes"><span data-lang-zh>笔记</span><span data-lang-en>Notes</span></span>
+            <span class="page-title-main" data-i18n="nav.notes"><span data-lang-zh>随笔</span><span data-lang-en>Essays</span></span>
           </h1>
-          <p class="page-lead" data-i18n="notes.lead"><span data-lang-zh>关于 Agent、构建方法和界面判断的短笔记。</span><span data-lang-en>Short notes on Agents, build method, and interface judgment.</span></p>
-          <p class="listing-hero-meta" aria-label="笔记概览" data-i18n-aria="notes.signalAria">
-            <span><strong data-note-count></strong> <span data-i18n="notes.signalPublished"><span data-lang-zh>篇在线</span><span data-lang-en>notes live</span></span></span>
+          <p class="page-lead" data-i18n="notes.lead"><span data-lang-zh>关于 Agent、构建方法和界面判断的短随笔。</span><span data-lang-en>Short essays on Agents, build method, and interface judgment.</span></p>
+          <p class="listing-hero-meta" aria-label="随笔概览" data-i18n-aria="notes.signalAria">
+            <span><strong data-note-count></strong> <span data-i18n="notes.signalPublished"><span data-lang-zh>篇随笔</span><span data-lang-en>essays live</span></span></span>
             <span data-i18n="notes.signalScopeValue"><span data-lang-zh>Agents · tools · failures · UI</span><span data-lang-en>Agents · tools · failures · UI</span></span>
           </p>
           <div class="page-actions">
-            <a class="button primary" href="./projects.html" data-i18n="cta.projects"><span data-lang-zh>浏览项目</span><span data-lang-en>Browse projects</span></a>
-            <a class="button secondary" href="./showcase.html" data-i18n="cta.showcase"><span data-lang-zh>在线作品</span><span data-lang-en>Live work</span></a>
+            <a class="button primary" href="./feed.xml" data-i18n="cta.rss"><span data-lang-zh>订阅 RSS</span><span data-lang-en>Subscribe via RSS</span></a>
+            <a class="button secondary" href="./projects.html" data-i18n="cta.projects"><span data-lang-zh>浏览项目</span><span data-lang-en>Browse projects</span></a>
           </div>
         </section>
 
-        <section class="section listing-section" id="notes" aria-label="全部笔记" data-i18n-aria="notes.libraryAria">
-          <h2 class="visually-hidden" data-i18n="notes.libraryAria"><span data-lang-zh>全部笔记</span><span data-lang-en>All notes</span></h2>
-          <div class="notes-grid" data-note-library></div>
-        </section>
+        <div class="essays-shell">
+          <section class="essays-main" aria-label="全部随笔" data-i18n-aria="notes.libraryAria">
+            <div class="essays-index" data-note-library></div>
+          </section>
+          <aside class="essays-rail" aria-label="关于这些随笔" data-i18n-aria="essays.aboutTitle">
+            <div class="essays-rail-block">
+              <p class="essays-rail-kicker" data-i18n="essays.subscribe"><span data-lang-zh>订阅</span><span data-lang-en>Subscribe</span></p>
+              <a class="essays-rail-link" href="./feed.xml">RSS <span aria-hidden="true">→</span></a>
+              <p class="essays-rail-copy" data-i18n="essays.subscribeCopy"><span data-lang-zh>通过 RSS 订阅新随笔。</span><span data-lang-en>Follow new essays over RSS.</span></p>
+            </div>
+            <div class="essays-rail-block">
+              <p class="essays-rail-kicker" data-i18n="essays.aboutTitle"><span data-lang-zh>关于这些随笔</span><span data-lang-en>About these essays</span></p>
+              <p class="essays-rail-copy" data-i18n="essays.aboutCopy"><span data-lang-zh>短篇观察、判断与失败记录，按时间倒序排列。</span><span data-lang-en>Short observations, judgments, and failures, newest first.</span></p>
+            </div>
+            <nav class="essays-rail-block essays-rail-nav" aria-label="其它入口" data-i18n-aria="essays.more">
+              <p class="essays-rail-kicker" data-i18n="essays.more"><span data-lang-zh>其它入口</span><span data-lang-en>More</span></p>
+              <a class="essays-rail-link" href="./archive.html"><span data-lang-zh>站点索引</span><span data-lang-en>Archive</span> <span aria-hidden="true">→</span></a>
+              <a class="essays-rail-link" href="./llms-full.txt"><span data-lang-zh>全部文字</span><span data-lang-en>Full text</span> <span aria-hidden="true">→</span></a>
+              <a class="essays-rail-link" href="./projects.html"><span data-lang-zh>项目</span><span data-lang-en>Projects</span> <span aria-hidden="true">→</span></a>
+            </nav>
+          </aside>
+        </div>
       </main>
 
       <footer class="footer reveal">
         <div class="footer-grid">
           <div class="footer-copy">
-            <p class="footer-kicker" data-i18n="notes.footerKicker"><span data-lang-zh>Notes / Think In Public</span><span data-lang-en>Notes / Think In Public</span></p>
+            <p class="footer-kicker" data-i18n="notes.footerKicker"><span data-lang-zh>Essays / Think In Public</span><span data-lang-en>Essays / Think In Public</span></p>
             <p data-i18n="footer.notes"><span data-lang-zh>把观察、失败和工作流判断留在公开轨迹里，方便继续迭代。</span><span data-lang-en>Leave observations, failures, and workflow judgment in a public trail.</span></p>
           </div>
           <nav class="footer-links" aria-label="页脚导航" data-i18n-aria="aria.footerNav">
@@ -197,24 +215,24 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data-list.js?v=16" defer fetchpriority="high"></script>
+    <script src="./data-list.js?v=17" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=125" defer fetchpriority="high"></script>
-    <script src="./boot-guard.js?v=4" defer></script>
+    <script src="./app.js?v=126" defer fetchpriority="high"></script>
+    <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->
     <div class="palette-overlay" data-palette-overlay aria-hidden="true"></div>
     <div class="palette" data-palette role="dialog" aria-hidden="true" aria-modal="true" aria-label="搜索面板" data-i18n-aria="aria.palette">
       <div class="palette-input-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="palette-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="palette-results" placeholder="搜索项目、笔记或页面..." data-i18n-placeholder="palette.placeholder" data-palette-input autocomplete="off" />
+        <input class="palette-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="palette-results" placeholder="搜索项目、随笔或页面..." data-i18n-placeholder="palette.placeholder" data-palette-input autocomplete="off" />
         <span class="palette-kbd">ESC</span>
       </div>
       <div class="palette-results" id="palette-results" role="listbox" aria-label="搜索结果" data-i18n-aria="aria.paletteResults" data-palette-results></div>
     </div>
       <noscript>
       <div class="site-frame">
-        <p>此页面使用 JavaScript 渲染项目与笔记内容。<a href="./archive.html">查看静态站点索引</a>，或阅读 <a href="./llms-full.txt">llms-full.txt</a> 获取完整文本。</p>
+        <p>此页面使用 JavaScript 渲染项目与随笔内容。<a href="./archive.html">查看静态站点索引</a>，或阅读 <a href="./llms-full.txt">llms-full.txt</a> 获取完整文本。</p>
       </div>
     </noscript>
   </body>

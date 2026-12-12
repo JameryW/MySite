@@ -55,7 +55,7 @@ const socials = [
 ];
 
 const siteSummary =
-  "Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case notes, thinking notes, and live demos in Chinese with an English toggle.";
+  "Jamery Wang is an AI-native builder based in Hangzhou, building agent kernels, layered memory, and observable execution surfaces (Kernel runtime, LangGraph, DAG, hy-memory). The site collects project case studies, essays, and live demos in Chinese with an English toggle.";
 
 /* ── llms.txt ── */
 const llms = [
@@ -65,7 +65,7 @@ const llms = [
   "",
   `Canonical: ${SITE}`,
   "Languages: Chinese (primary), English (site-wide toggle via localStorage `site-lang`)",
-  `Machine-readable: ${SITE}/llms-full.txt (full text) · ${SITE}/feed.xml (notes RSS) · ${SITE}/archive.html (static index) · ${SITE}/sitemap.xml`,
+  `Machine-readable: ${SITE}/llms-full.txt (full text) · ${SITE}/feed.xml (essays RSS) · ${SITE}/archive.html (static index) · ${SITE}/sitemap.xml`,
   "",
   "## Profile",
   "",
@@ -82,9 +82,9 @@ const llms = [
   "",
   "## Pages",
   "",
-  `- [Home](${SITE}/) — featured projects and notes`,
+  `- [Home](${SITE}/) — featured projects and essays`,
   `- [Projects](${SITE}/projects.html) — all ${projects.length} projects`,
-  `- [Notes](${SITE}/notes.html) — ${notes.length} thinking notes`,
+  `- [Essays](${SITE}/notes.html) — ${notes.length} essays on agent engineering and build-in-public`,
   `- [Showcase](${SITE}/showcase.html) — runnable demos`,
   `- [About](${SITE}/about.html) — profile, latest progress, entry points`,
   `- [Archive](${SITE}/archive.html) — static text index of everything`,
@@ -98,7 +98,7 @@ const llms = [
       )}`
   ),
   "",
-  "## Notes",
+  "## Essays",
   "",
   ...notes.map(
     (note) =>
@@ -165,7 +165,7 @@ const llmsFull = [
       ""
     ].join("\n")
   ),
-  "## Notes",
+  "## Essays",
   "",
   ...notes.map((note) =>
     [
@@ -204,7 +204,7 @@ const llmsFull = [
   )
 ].join("\n");
 
-/* ── feed.xml (notes, newest first by updated/date) ── */
+/* ── feed.xml (essays, newest first by updated/date) ── */
 const rfc822 = (isoDate) => new Date(`${isoDate}T00:00:00Z`).toUTCString();
 const maxUpdated = [...projects, ...notes]
   .map((entry) => entry.updated || entry.date)
@@ -234,9 +234,9 @@ const feed = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
   "  <channel>",
-  "    <title>Jamery Wang — Notes</title>",
+  "    <title>Jamery Wang — Essays</title>",
   `    <link>${SITE}/notes.html</link>`,
-  "    <description>Thinking notes on Agent engineering, kernels, memory, and build-in-public.</description>",
+  "    <description>Essays on Agent engineering, kernels, memory, and build-in-public.</description>",
   "    <language>zh-cn</language>",
   maxUpdated ? `    <lastBuildDate>${rfc822(maxUpdated)}</lastBuildDate>` : "",
   `    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />`,
@@ -286,11 +286,11 @@ const demoItems = projects
   .join("\n");
 
 const archiveIntroZh =
-  '无需 JavaScript 的静态索引：全部项目、笔记和在线演示。机器可读版本见 ' +
+  '无需 JavaScript 的静态索引：全部项目、随笔和在线演示。机器可读版本见 ' +
   '<a href="./llms.txt">llms.txt</a>、<a href="./llms-full.txt">llms-full.txt</a> 与 ' +
   '<a href="./feed.xml">feed.xml</a>。';
 const archiveIntroEn =
-  'A JavaScript-free static index of every project, note, and live demo. ' +
+  'A JavaScript-free static index of every project, essay, and live demo. ' +
   'Machine-readable versions: <a href="./llms.txt">llms.txt</a>, ' +
   '<a href="./llms-full.txt">llms-full.txt</a>, and <a href="./feed.xml">feed.xml</a>.';
 
@@ -300,7 +300,7 @@ const archive = `<!DOCTYPE html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>站点索引 / Site Archive — Jamery Wang</title>
-    <meta name="description" content="Jamery Wang 站点的静态纯文本索引：全部项目、笔记与在线演示，无需 JavaScript 即可阅读。" />
+    <meta name="description" content="Jamery Wang 站点的静态纯文本索引：全部项目、随笔与在线演示，无需 JavaScript 即可阅读。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="canonical" href="${SITE}/archive.html" />
@@ -308,7 +308,7 @@ const archive = `<!DOCTYPE html>
     <link rel="alternate" hreflang="en" href="${SITE}/archive.html?lang=en" />
     <link rel="alternate" hreflang="x-default" href="${SITE}/archive.html" />
     <meta property="og:title" content="站点索引 / Site Archive — Jamery Wang" />
-    <meta property="og:description" content="Static text index of every project, note, and live demo on jameryw.dev." />
+    <meta property="og:description" content="Static text index of every project, essay, and live demo on jameryw.dev." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${SITE}/archive.html" />
     <meta property="og:site_name" content="Jamery Wang" />
@@ -321,14 +321,14 @@ const archive = `<!DOCTYPE html>
     <meta name="twitter:site" content="@JameryWang" />
     <meta name="twitter:creator" content="@JameryWang" />
     <meta name="twitter:title" content="站点索引 / Site Archive — Jamery Wang" />
-    <meta name="twitter:description" content="Static text index of every project, note, and live demo on jameryw.dev." />
+    <meta name="twitter:description" content="Static text index of every project, essay, and live demo on jameryw.dev." />
     <meta name="twitter:image" content="${SITE}/og/archive.jpg" />
     <meta name="twitter:image:alt" content="站点索引 / Site Archive — Jamery Wang" />
     <meta name="theme-color" content="#050816" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
     <link rel="stylesheet" href="${stylesHref}" />
-    <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Notes" href="./feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Essays" href="./feed.xml" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -336,7 +336,7 @@ const archive = `<!DOCTYPE html>
       "name": "Site Archive — Jamery Wang",
       "url": "${SITE}/archive.html",
       "isPartOf": { "@type": "WebSite", "name": "Jamery Wang", "url": "${SITE}" },
-      "description": "Static text index of every project, note, and live demo on jameryw.dev."
+      "description": "Static text index of every project, essay, and live demo on jameryw.dev."
     }
     </script>
   </head>
@@ -351,7 +351,7 @@ const archive = `<!DOCTYPE html>
           <a class="button secondary" href="./index.html">${bi("首页", "Home")}</a>
           <a class="button secondary" href="./projects.html">${bi("项目", "Projects")}</a>
           <a class="button secondary" href="./showcase.html">${bi("Showcase", "Showcase")}</a>
-          <a class="button secondary" href="./notes.html">${bi("笔记", "Notes")}</a>
+          <a class="button secondary" href="./notes.html">${bi("随笔", "Essays")}</a>
           <a class="button secondary" href="./about.html">${bi("关于", "About")}</a>
         </nav>
       </header>
@@ -363,7 +363,7 @@ ${projectItems}
           </ul>
         </section>
         <section class="section archive-section" aria-labelledby="archive-notes">
-          <h2 id="archive-notes">${bi("笔记", "Notes")}</h2>
+          <h2 id="archive-notes">${bi("随笔", "Essays")}</h2>
           <ul class="archive-list">
 ${noteItems}
           </ul>
@@ -532,6 +532,10 @@ const noteReadMinutes = (note) => {
 };
 
 const noteHero = (note) => {
+  /* Mirrors the essay hero that public/app.js renders for a note detail page:
+     same classes, same order, no buttons (the reading page drops them and the
+     rail carries "back to essays"). Any drift here shows up as a jump when
+     app.js hydrates the shell. */
   const summary = oneLine(note.summary);
   const relatedCount = Array.isArray(note.relatedProjects) ? note.relatedProjects.length : 0;
   const stamp = note.updated || note.date;
@@ -542,31 +546,19 @@ const noteHero = (note) => {
       : null,
     relatedCount ? `<span>${relatedCount} ${pairKey("meta.builds")}</span>` : null
   ].filter(Boolean);
-  const actionBits = relatedCount
-    ? [
-        `    <a class="button secondary" href="./notes.html">${pairKey("cta.backNotes")}</a>`,
-        `    <a class="button primary" href="#linked-builds">${pairKey("detail.relatedProjects")}</a>`
-      ]
-    : [
-        `    <a class="button primary" href="./notes.html">${pairKey("cta.backNotes")}</a>`,
-        `    <a class="button secondary" href="./projects.html">${pairKey("cta.projects")}</a>`
-      ];
   return [
-    '<section class="page-hero note-detail-hero">',
+    '<section class="page-hero note-detail-hero essay-hero">',
     `  <nav class="detail-breadcrumb" aria-label="${esc(I18N.zh["aria.breadcrumb"])}">`,
     `    <a href="./index.html">${pairKey("nav.home")}</a><span aria-hidden="true">/</span>`,
     `    <a href="./notes.html">${pairKey("nav.notes")}</a><span aria-hidden="true">/</span>`,
     `    <span aria-current="page">${pair(note.title, note.titleEn || note.title)}</span>`,
     '  </nav>',
     `  <p class="eyebrow">${note.code ? `${esc(note.code)} / ` : ""}${esc(note.label)}</p>`,
-    `  <h1 class="page-title">${pair(note.title, note.titleEn || note.title)}<span>${pair(note.detailTitle, note.detailTitleEn || note.detailTitle)}</span></h1>`,
+    `  <h1 class="page-title essay-title">${pair(note.title, note.titleEn || note.title)}<span>${pair(note.detailTitle, note.detailTitleEn || note.detailTitle)}</span></h1>`,
     `  <p class="page-lead">${pair(summary, oneLine(note.summaryEn) || summary)}</p>`,
     `  <p class="listing-hero-meta detail-hero-meta note-detail-meta" aria-label="${esc(I18N.zh["detail.noteSignal"])}">`,
     `    ${metaBits.join("\n    ")}`,
     '  </p>',
-    '  <div class="page-actions">',
-    ...actionBits,
-    '  </div>',
     '</section>'
   ].join("\n      ");
 };
@@ -717,7 +709,9 @@ for (const note of notes) {
    file for the two detail shells, which are the only pages that render it. */
 const DETAIL_ONLY = {
   projects: ["detailTitle", "role", "overview", "overviewEn", "highlights", "highlightsEn", "outputs", "relatedNotes", "href", "sourcePrivate", "timeframe", "date", "updated"],
-  notes: ["detailTitle", "detailTitleEn", "overview", "overviewEn", "lens", "lensZh", "bullets", "bulletsEn", "outputs", "meta", "status", "timeframe"]
+  /* The essays index leads with the newest entry and quotes its lens, so the
+     lens survives the prune; bullets/overview remain detail-only. */
+  notes: ["detailTitle", "detailTitleEn", "overview", "overviewEn", "bullets", "bulletsEn", "outputs", "meta", "status", "timeframe"]
 };
 const pruneEntry = (entry, dropList) => {
   const copy = {};
@@ -729,7 +723,9 @@ const pruneEntry = (entry, dropList) => {
 const listData = {
   profile,
   projects: projects.map((project) => pruneEntry(project, DETAIL_ONLY.projects)),
-  notes: notes.map((note) => pruneEntry(note, DETAIL_ONLY.notes))
+  /* readMin rides along so index rows can show a read time without shipping
+     the bullet copy the detail page counts (same formula as app.js). */
+  notes: notes.map((note) => ({ ...pruneEntry(note, DETAIL_ONLY.notes), readMin: noteReadMinutes(note) }))
 };
 const dataList = `/* Generated by scripts/gen-seo.mjs from data.js — do not edit.
    Listing pages (home / projects / notes / showcase / about) load this pruned
