@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The essays index hero no longer re-wraps on the font swap at phone widths: the hero meta line dropped the topic list (it now shows only the live count, and the topics moved into the rail's about copy) because at 390 px it wrapped to two lines with the fallback face and collapsed to one when Space Grotesk landed, and the lead-panel date chip always owns its line on ≤760 px. Together those two moves took the live throttled mobile CLS from **0.147 to 0.001** (listing 1440 0.001, essay detail 390 0.000), with the LCP element being the lead summary at ~3.9 s under the same 300 ms / 800 KB/s profile
 - Light-theme essay accents use `--cyan-text` instead of the pale `--cyan`, and muted meta copy got one step more ink: measured against the real pale panels the row codes / lens label / point numbers went from 3.0–3.1:1 to ≥5:1 and the small meta labels from 4.07–4.45:1 to ≥4.8:1 (AA for normal text)
 - The old notes index rendered thirteen identical cards from `data-list.js`; when the lead/rows were added, `noteReadMinutes()` spread `noteBullets()`, which the pruned file does not ship, so `app.js` threw and the listing stayed empty. The listing now reads `readMin` from `data-list.js` and the detail page falls back to measuring the full entry.
 
