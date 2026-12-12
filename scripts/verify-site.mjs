@@ -768,6 +768,53 @@ else {
   );
 }
 
+const aboutPageHtml = (pages.find(({ name }) => name === "about.html") || {}).html || "";
+const aboutProblem = [];
+const aboutBlock = (name) => {
+  const startTag = `<!-- gen:${name} start -->`;
+  const endTag = `<!-- gen:${name} end -->`;
+  const start = aboutPageHtml.indexOf(startTag);
+  const end = aboutPageHtml.indexOf(endTag);
+  if (start === -1 || end === -1 || end < start) {
+    aboutProblem.push(`about.html: ${startTag} markers missing`);
+    return "";
+  }
+  return aboutPageHtml.slice(start + startTag.length, end);
+};
+const focusItems = (siteData.profile && siteData.profile.focus) || [];
+const nowItems = (siteData.profile && siteData.profile.now) || [];
+const focusBlock = aboutBlock("about-focus");
+if (focusBlock) {
+  const chips = (focusBlock.match(/<span>/g) || []).length;
+  if (chips !== focusItems.length) aboutProblem.push(`about focus ships ${chips} chips for ${focusItems.length}`);
+}
+const nowBlock = aboutBlock("about-now");
+if (nowBlock) {
+  const rows = (nowBlock.match(/class="about-now-row"/g) || []).length;
+  if (rows !== nowItems.length) aboutProblem.push(`about now ships ${rows} rows for ${nowItems.length}`);
+  if (!nowBlock.includes("data-lang-zh") || !nowBlock.includes("data-lang-en")) {
+    aboutProblem.push("about now rows are not bilingual");
+  }
+  if (/class="[^"]*\breveal\b/.test(nowBlock)) aboutProblem.push("about now rows must not carry .reveal");
+  for (const item of nowItems) {
+    const project = (siteData.projects || []).find((entry) => entry.slug === item.slug);
+    const href = project ? `project.html?slug=${project.slug}` : "./projects.html";
+    if (!nowBlock.includes(href)) aboutProblem.push(`about now is missing ${item.slug}`);
+  }
+}
+const aboutProjectCount = aboutPageHtml.match(/<strong data-project-count>(\d+)<\/strong>/);
+const aboutNoteCount = aboutPageHtml.match(/<strong data-note-count>(\d+)<\/strong>/);
+if (!aboutProjectCount || Number(aboutProjectCount[1]) !== (siteData.projects || []).length) {
+  aboutProblem.push(`about project count is ${aboutProjectCount ? aboutProjectCount[1] : "missing"}`);
+}
+if (!aboutNoteCount || Number(aboutNoteCount[1]) !== (siteData.notes || []).length) {
+  aboutProblem.push(`about note count is ${aboutNoteCount ? aboutNoteCount[1] : "missing"}`);
+}
+if (aboutProblem.length) fail(`about prerender: ${aboutProblem.slice(0, 3).join(" | ")}`);
+else {
+  pass(`about prerender: ${focusItems.length} focus chips + ${nowItems.length} now rows + ${siteData.projects.length}/${siteData.notes.length} counts`);
+}
+
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
        cannot parse ES2020 syntax, and the failure mode is a *parse-time*
