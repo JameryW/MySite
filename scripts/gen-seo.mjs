@@ -747,6 +747,144 @@ const applyShowcasePrerender = (html) => {
   );
 };
 
+/* ── index.html: prerendered home bands ──
+   The hero signal log and the three listing bands used to be filled by app.js,
+   which is what styles-home.css reserved their heights for. Prerendering them
+   removes the JS dependency (no-JS visitors get the whole page) and the
+   reservations: the markup is identical apart from bilingual pairs and the
+   missing `.reveal`, and app.js re-renders the same thing on boot. */
+const homeRegionIndent = { "home-signals": 14, "home-projects": 12, "home-demos": 12, "home-notes": 12 };
+
+const staticHomeSignal = (item) => {
+  const project = projects.find((entry) => entry.slug === item.slug);
+  const href = project ? projectIndexHref(project) : "./projects.html";
+  const code = item.code || (project && project.code) || "";
+  const beat = item.beat || "";
+  const beatEn = item.beatEn || beat;
+  return [
+    `<li>`,
+    `  <a class="home-signal-row" href="${href}">`,
+    `    <span class="home-signal-code">${esc(code)}</span>`,
+    `    <strong class="home-signal-title">${esc(item.title)}</strong>`,
+    `    <span class="home-signal-beat">${pair(beat, beatEn)}</span>`,
+    project && project.demoUrl ? `    <span class="home-signal-live">${pairKey("home.signalLive")}</span>` : null,
+    `  </a>`,
+    `</li>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const staticHomeSignals = () =>
+  (profile.now || [])
+    .map(staticHomeSignal)
+    .join("\n");
+
+const staticHomeWorkCard = (project) => {
+  const summary = oneLine(project.summary);
+  const summaryEn = oneLine(project.summaryEn) || summary;
+  return [
+    `<a class="work-card" href="${projectIndexHref(project)}">`,
+    `  <div class="work-index">${esc(project.code)}</div>`,
+    `  <div class="work-copy">`,
+    `    <p class="card-topline">`,
+    `      ${esc(project.label)}`,
+    `      <span class="card-status-dot ${projectStatusDot(project.status)}" aria-hidden="true"></span>`,
+    `    </p>`,
+    `    <h3>${esc(project.title)}</h3>`,
+    `    <p class="work-summary">${pair(summary, summaryEn)}</p>`,
+    `    <div class="card-tags work-tags">${staticTagList(project.stack, 4)}</div>`,
+    `    <div class="card-actions">`,
+    project.demoUrl ? `      <span class="showcase-demo-badge work-demo">${pairKey("showcase.badge")}</span>` : null,
+    `      <span class="work-link">${pairKey("card.openDetail")} <span class="work-arrow" aria-hidden="true">→</span></span>`,
+    `    </div>`,
+    `  </div>`,
+    `</a>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const staticHomeProjects = () => projects.filter((project) => project.featured).map(staticHomeWorkCard).join("\n");
+
+const staticHomeDemo = (project) => [
+  `<a class="demo-card" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer">`,
+  `  <span class="demo-frame">`,
+  `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>`,
+  `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`,
+  `  </span>`,
+  `  <span class="demo-meta">`,
+  `    <span class="demo-title">${esc(project.title)}</span>`,
+  `    <span class="demo-label">${esc(project.label)}</span>`,
+  `  </span>`,
+  `  <span class="demo-open"><span>${pairKey("demo.open")}</span> <span aria-hidden="true">→</span></span>`,
+  `</a>`
+].join("\n");
+
+const staticHomeDemos = () =>
+  projects
+    .filter((project) => project.demoUrl && project.preview)
+    .map(staticHomeDemo)
+    .join("\n");
+
+const staticHomeNoteCard = (note) => {
+  const teaser = oneLine(note.summary) || oneLine(note.overview);
+  const teaserEn = oneLine(note.summaryEn) || oneLine(note.overviewEn) || teaser;
+  const buildCount = Array.isArray(note.relatedProjects) ? note.relatedProjects.length : 0;
+  const buildWord = pair(`${buildCount} 关联项目`, `${buildCount} ${buildCount === 1 ? "build" : "builds"}`);
+  return [
+    `<a class="note-card note-entry-card" href="${noteIndexHref(note)}">`,
+    `  <div class="note-card-head">`,
+    `    <p class="stack-label"><span class="note-code">${esc(note.code || "Note")}</span><span class="note-label-rest"> / ${esc(
+      note.label || ""
+    )}</span></p>`,
+    `  </div>`,
+    `  <h3>${pair(note.title, note.titleEn || note.title)}${
+      note.titleEn ? `<span class="title-en">${esc(note.titleEn)}</span>` : ""
+    }</h3>`,
+    `  <p class="note-summary">${pair(teaser, teaserEn)}</p>`,
+    `  <div class="card-actions">`,
+    `    <span class="note-meta-inline">${
+      buildCount > 0 ? `<span class="repo-meta">${buildWord}</span>` : ""
+    }</span>`,
+    `    <span class="card-inline-link">${pairKey("cta.readNote")} <span aria-hidden="true">→</span></span>`,
+    `  </div>`,
+    `</a>`
+  ].join("\n");
+};
+
+const staticHomeNotes = () =>
+  [...notes]
+    .filter((note) => note.featured)
+    .sort((a, b) => String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || "")))
+    .slice(0, 4)
+    .map(staticHomeNoteCard)
+    .join("\n");
+
+const homeRegions = {
+  "home-signals": staticHomeSignals,
+  "home-projects": staticHomeProjects,
+  "home-demos": staticHomeDemos,
+  "home-notes": staticHomeNotes
+};
+
+const applyHomePrerender = (html) => {
+  let out = html;
+  for (const [name, build] of Object.entries(homeRegions)) {
+    const start = `<!-- gen:${name} start -->`;
+    const end = `<!-- gen:${name} end -->`;
+    const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
+    if (!pattern.test(out)) throw new Error(`index.html: ${start} markers not found`);
+    const indent = " ".repeat(homeRegionIndent[name]);
+    const markup = build()
+      .split("\n")
+      .map((line) => indent + line)
+      .join("\n");
+    out = out.replace(pattern, `${start}\n${markup}\n${indent}${end}`);
+  }
+  return out;
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -991,6 +1129,21 @@ if (existsSync(notesHtmlPath)) {
     } else {
       writeFileSync(notesHtmlPath, next, "utf8");
       console.log("wrote public/notes.html (essays index)");
+    }
+  }
+}
+
+const indexHtmlPath = join(PUBLIC, "index.html");
+if (existsSync(indexHtmlPath)) {
+  const current = readFileSync(indexHtmlPath, "utf8");
+  const next = applyHomePrerender(current);
+  if (current !== next) {
+    if (CHECK) {
+      stale += 1;
+      console.error("stale: public/index.html (home bands)");
+    } else {
+      writeFileSync(indexHtmlPath, next, "utf8");
+      console.log("wrote public/index.html (home bands)");
     }
   }
 }
