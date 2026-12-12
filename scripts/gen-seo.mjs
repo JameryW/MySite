@@ -961,6 +961,133 @@ const applyAboutPrerender = (html) => {
   return out;
 };
 
+/* ── Essay detail body (prerendered into p/<slug>.html) ──
+   The hero already shipped; the body below it used to wait for app.js. Mirror
+   the client markup exactly (bilingual pairs, no .reveal so no-JS readers see
+   everything; app.js replaces it with the same thing on boot). */
+const staticEssayBuild = (project) => {
+  const summary = oneLine(project.summary);
+  const summaryEn = oneLine(project.summaryEn) || summary;
+  return [
+    `<a class="essay-build" href="${projectIndexHref(project)}">`,
+    `  <span class="essay-build-code">${esc(project.code || "")}</span>`,
+    `  <span class="essay-build-copy">`,
+    `    <strong>${esc(project.title)}</strong>`,
+    `    <span>${pair(summary, summaryEn)}</span>`,
+    `  </span>`,
+    `  <span class="essay-build-arrow" aria-hidden="true">→</span>`,
+    `</a>`
+  ].join("\n");
+};
+
+const staticNotePager = (note) => {
+  const index = notes.findIndex((entry) => entry.slug === note.slug);
+  const previous = index > 0 ? notes[index - 1] : null;
+  const next = index >= 0 ? notes[index + 1] || null : null;
+  if (!previous && !next) return "";
+  const mode = previous && next ? "" : previous ? " is-single-prev" : " is-single-next";
+  const card = (entry, direction) =>
+    [
+      `<a class="track-card related-card pager-card" href="${noteIndexHref(entry)}">`,
+      `  <p class="stack-label">${
+        direction === "previous"
+          ? `<span class="pager-arrow" aria-hidden="true">←</span>${pairKey("essays.prev")}`
+          : `${pairKey("essays.next")}<span class="pager-arrow" aria-hidden="true">→</span>`
+      }</p>`,
+      `  <h3>${pair(entry.title, entry.titleEn || entry.title)}</h3>`,
+      `</a>`
+    ].join("\n");
+  return [
+    `<section class="section">`,
+    `  <div class="detail-pager${mode}">`,
+    previous ? card(previous, "previous") : null,
+    next ? card(next, "next") : null,
+    `  </div>`,
+    `</section>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const noteBody = (note) => {
+  const relatedProjects = (note.relatedProjects || [])
+    .map((slug) => projects.find((entry) => entry.slug === slug))
+    .filter(Boolean);
+  const facts = [
+    note.label ? [pairKey("essays.topics"), note.label] : null,
+    note.status ? [pairKey("essays.status"), note.status] : null,
+    note.timeframe ? [pairKey("essays.timeframe"), note.timeframe] : null
+  ].filter(Boolean);
+  const lensZh = note.lensZh || note.lens || "";
+  const lensEn = note.lens || lensZh;
+  const overview = oneLine(note.overview);
+  const overviewEn = oneLine(note.overviewEn) || overview;
+  const bullets = Array.isArray(note.bullets) ? note.bullets : [];
+  const bulletsEn = Array.isArray(note.bulletsEn) ? note.bulletsEn : [];
+
+  const lines = [
+    `<div class="essay-layout">`,
+    `  <div class="essay-body">`,
+    `    <blockquote class="essay-lens">`,
+    `      <span class="note-lens-label">${pairKey("detail.lens")}</span>`,
+    `      <p>${pair(lensZh, lensEn)}</p>`,
+    `    </blockquote>`,
+    `    <p class="essay-lede-text">${pair(overview, overviewEn)}</p>`,
+    `    <section class="essay-points-section" aria-label="${esc(I18N.zh["detail.keyPoints"])}">`,
+    `      <h2 class="essay-h2">${pairKey("detail.keyPoints")}</h2>`,
+    `      <ol class="essay-points">`,
+    ...bullets.map(
+      (item, index) =>
+        `        <li class="essay-point" id="essay-point-${String(index + 1).padStart(
+          2,
+          "0"
+        )}"><span class="essay-point-index" aria-hidden="true">${String(index + 1).padStart(
+          2,
+          "0"
+        )}</span><p>${pair(item, bulletsEn[index] || item)}</p></li>`
+    ),
+    `      </ol>`,
+    `    </section>`
+  ];
+  if (relatedProjects.length > 0) {
+    lines.push(
+      `    <section class="essay-builds-section" id="linked-builds">`,
+      `      <h2 class="essay-h2">${pairKey("detail.relatedProjects")}</h2>`,
+      `      <div class="essay-builds">`,
+      ...relatedProjects.map((project) =>
+        staticEssayBuild(project)
+          .split("\n")
+          .map((line) => `        ${line}`)
+          .join("\n")
+      ),
+      `      </div>`,
+      `    </section>`
+    );
+  }
+  const pager = staticNotePager(note);
+  if (pager) {
+    lines.push(
+      ...pager
+        .split("\n")
+        .map((line) => `    ${line}`)
+    );
+  }
+  lines.push(
+    `  </div>`,
+    `  <aside class="essay-rail" aria-label="${esc(I18N.zh["essays.info"])}">`,
+    `    <div class="essay-rail-block">`,
+    `      <p class="essay-rail-kicker">${pairKey("essays.info")}</p>`,
+    `      <dl class="essay-rail-facts">`,
+    ...facts.map(([term, value]) => `        <div><dt>${term}</dt><dd>${esc(value)}</dd></div>`),
+    `      </dl>`,
+    `    </div>`,
+    `    <a class="essay-rail-back" href="./notes.html"><span aria-hidden="true">←</span> ${pairKey("cta.backNotes")}</a>`,
+    `  </aside>`,
+    `</div>`
+  );
+  return lines.join("\n");
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -1104,13 +1231,15 @@ const withDetailHead = (html, meta) => {
   return out;
 };
 
-const prerenderDetail = (shellFile, containerAttr, heroHtml, headMeta) => {
+const prerenderDetail = (shellFile, containerAttr, heroHtml, headMeta, bodyHtml = "") => {
   const shell = readFileSync(join(PUBLIC, shellFile), "utf8");
   const marker = `<main id="main-content" ${containerAttr} tabindex="-1"></main>`;
   if (!shell.includes(marker)) throw new Error(`prerender: container not found in ${shellFile}`);
   const withHero = shell.replace(
     marker,
-    `<main id="main-content" ${containerAttr} tabindex="-1">\n      <div class="prerender-hero">${heroHtml}</div>\n    </main>`
+    `<main id="main-content" ${containerAttr} tabindex="-1">\n      <div class="prerender-hero">${heroHtml}</div>${
+      bodyHtml ? `\n${bodyHtml}` : ""
+    }\n    </main>`
   );
   return withDetailHead(withHero, headMeta);
 };
@@ -1129,7 +1258,8 @@ for (const note of notes) {
     "note.html",
     "data-note-detail",
     noteHero(note),
-    noteHeadMeta(note)
+    noteHeadMeta(note),
+    noteBody(note)
   );
 }
 

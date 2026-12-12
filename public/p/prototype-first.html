@@ -41,7 +41,7 @@
     <meta name="apple-mobile-web-app-title" content="Jamery Wang">
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
-    <link rel="stylesheet" href="./styles.css?v=187" />
+    <link rel="stylesheet" href="./styles.css?v=188" />
     <link rel="preload" href="./data.js?v=60" as="script" />
     <link rel="preload" href="./app.js?v=128" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
@@ -185,6 +185,84 @@
     <span>4 <span data-lang-zh>关联</span><span data-lang-en>Builds</span></span>
         </p>
       </section></div>
+<div class="essay-layout">
+  <div class="essay-body">
+    <blockquote class="essay-lens">
+      <span class="note-lens-label"><span data-lang-zh>视角</span><span data-lang-en>Lens</span></span>
+      <p><span data-lang-zh>可运行的原型往往是比长篇推演更好的决策工具，它暴露的是真实约束。</span><span data-lang-en>A runnable prototype is often a better decision tool than extended speculation — it surfaces the real constraints.</span></p>
+    </blockquote>
+    <p class="essay-lede-text"><span data-lang-zh>很多问题在抽象讨论里并不会出现，只有当脚本、界面和真实流程接起来之后，问题才会被准确暴露。先做一版不是粗糙的借口，而是更高效的判断工具。</span><span data-lang-en>Many problems never appear in abstract discussion; they surface accurately only after scripts, interfaces, and real workflows are wired together. Shipping a first version isn&#39;t an excuse for roughness — it&#39;s a more efficient decision-making tool.</span></p>
+    <section class="essay-points-section" aria-label="关键要点">
+      <h2 class="essay-h2"><span data-lang-zh>关键要点</span><span data-lang-en>Key points</span></h2>
+      <ol class="essay-points">
+        <li class="essay-point" id="essay-point-01"><span class="essay-point-index" aria-hidden="true">01</span><p><span data-lang-zh>真实交互能更快揭露结构问题和信息缺口，纸面讨论无法模拟真实路径。</span><span data-lang-en>Real interaction exposes structural problems and information gaps faster; whiteboard discussion can&#39;t simulate real paths.</span></p></li>
+        <li class="essay-point" id="essay-point-02"><span class="essay-point-index" aria-hidden="true">02</span><p><span data-lang-zh>先做一版可以让后续优化有明确的基准，而不是对着虚无的完美方案去修改。</span><span data-lang-en>A first version gives later optimization a concrete baseline, instead of revising against an imaginary perfect plan.</span></p></li>
+        <li class="essay-point" id="essay-point-03"><span class="essay-point-index" aria-hidden="true">03</span><p><span data-lang-zh>原型不是粗糙的借口，而是更高效的判断工具。重要的是从结果里学习，而不是从概念里推演。</span><span data-lang-en>Prototypes aren&#39;t an excuse for sloppiness but a sharper judgment tool. What matters is learning from results, not deducing from concepts.</span></p></li>
+        <li class="essay-point" id="essay-point-04"><span class="essay-point-index" aria-hidden="true">04</span><p><span data-lang-zh>这个站点本身就是 prototype-first 的产物：先上线，再从使用中迭代。</span><span data-lang-en>This site is itself the product of prototype-first thinking: ship first, then iterate from real usage.</span></p></li>
+      </ol>
+    </section>
+    <section class="essay-builds-section" id="linked-builds">
+      <h2 class="essay-h2"><span data-lang-zh>相关项目</span><span data-lang-en>Related projects</span></h2>
+      <div class="essay-builds">
+        <a class="essay-build" href="./project.html?slug=xhs-growth-agent">
+          <span class="essay-build-code">A1</span>
+          <span class="essay-build-copy">
+            <strong>XhsGrowthAgent</strong>
+            <span><span data-lang-zh>小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。</span><span data-lang-en>Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=quant-agent">
+          <span class="essay-build-code">B2</span>
+          <span class="essay-build-copy">
+            <strong>QuantAgent</strong>
+            <span><span data-lang-zh>代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。</span><span data-lang-en>A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=real-quant-engine">
+          <span class="essay-build-code">C3</span>
+          <span class="essay-build-copy">
+            <strong>RealQuantEngine</strong>
+            <span><span data-lang-zh>模块化量化策略库 — 多策略编排、券商适配和风控管理的交易引擎，支持 Futu 实盘与 dry-run。</span><span data-lang-en>A modular quant strategy library — multi-strategy orchestration, broker adapters, and risk controls, with Futu live trading and dry-run.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=quant-strategy-prototypes">
+          <span class="essay-build-code">D4</span>
+          <span class="essay-build-copy">
+            <strong>QuantStrategyPrototypes</strong>
+            <span><span data-lang-zh>受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。</span><span data-lang-en>Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="detail-pager">
+    <a class="track-card related-card pager-card" href="./note.html?slug=why-agents-matter">
+      <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span><span data-lang-zh>上一篇</span><span data-lang-en>Previous essay</span></p>
+      <h3><span data-lang-zh>为什么 Agent 重要</span><span data-lang-en>Why Agents Matter</span></h3>
+    </a>
+    <a class="track-card related-card pager-card" href="./note.html?slug=interface-as-signal">
+      <p class="stack-label"><span data-lang-zh>下一篇</span><span data-lang-en>Next essay</span><span class="pager-arrow" aria-hidden="true">→</span></p>
+      <h3><span data-lang-zh>界面即信号</span><span data-lang-en>Interface as Signal</span></h3>
+    </a>
+      </div>
+    </section>
+  </div>
+  <aside class="essay-rail" aria-label="随笔信息">
+    <div class="essay-rail-block">
+      <p class="essay-rail-kicker"><span data-lang-zh>随笔信息</span><span data-lang-en>About this essay</span></p>
+      <dl class="essay-rail-facts">
+        <div><dt><span data-lang-zh>主题</span><span data-lang-en>Topics</span></dt><dd>Build</dd></div>
+        <div><dt><span data-lang-zh>状态</span><span data-lang-en>Status</span></dt><dd>Build note</dd></div>
+        <div><dt><span data-lang-zh>时间尺度</span><span data-lang-en>Timeframe</span></dt><dd>Working rule</dd></div>
+      </dl>
+    </div>
+    <a class="essay-rail-back" href="./notes.html"><span aria-hidden="true">←</span> <span data-lang-zh>返回随笔</span><span data-lang-en>Back to essays</span></a>
+  </aside>
+</div>
     </main>
 
       <footer class="footer reveal">

@@ -452,6 +452,31 @@ const checkParity = async (browser, detail) => {
   record("prerendered about content hydrates without moving", aboutOk,
     aboutOk ? `${aboutPre.focus} chips, ${aboutPre.rows} rows, now ${aboutPre.now}/${aboutPost.now}px`
       : JSON.stringify({ aboutPre, aboutPost }));
+
+  const detailMeasure = `({
+    layout: Math.round(document.querySelector(".essay-layout").getBoundingClientRect().height),
+    points: document.querySelectorAll(".essay-point").length,
+    builds: document.querySelectorAll(".essay-build").length,
+    rail: !!document.querySelector(".essay-rail")
+  })`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(detail, 2600);
+  const detailPre = await browser.evaluate(detailMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(detail, 4200);
+  const detailPost = await browser.evaluate(detailMeasure);
+  if (!detailPre) {
+    record("prerendered essay detail body hydrates without moving", true,
+      "skipped: this origin serves the JS detail shell (use the deployed origin to exercise the prerendered file)");
+  } else {
+    const detailOk = detailPost && detailPre.points > 0 && detailPre.rail
+      && detailPost.points === detailPre.points
+      && detailPost.builds === detailPre.builds
+      && Math.abs(detailPost.layout - detailPre.layout) <= 2;
+    record("prerendered essay detail body hydrates without moving", detailOk,
+      detailOk ? `layout ${detailPre.layout}/${detailPost.layout}px, ${detailPost.points} points, ${detailPost.builds} builds`
+        : JSON.stringify({ detailPre, detailPost }));
+  }
 };
 
 const checkOffline = async (browser, detail) => {

@@ -41,7 +41,7 @@
     <meta name="apple-mobile-web-app-title" content="Jamery Wang">
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
-    <link rel="stylesheet" href="./styles.css?v=187" />
+    <link rel="stylesheet" href="./styles.css?v=188" />
     <link rel="preload" href="./data.js?v=60" as="script" />
     <link rel="preload" href="./app.js?v=128" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
@@ -185,6 +185,80 @@
     <span>4 <span data-lang-zh>关联</span><span data-lang-en>Builds</span></span>
         </p>
       </section></div>
+<div class="essay-layout">
+  <div class="essay-body">
+    <blockquote class="essay-lens">
+      <span class="note-lens-label"><span data-lang-zh>视角</span><span data-lang-en>Lens</span></span>
+      <p><span data-lang-zh>Agent 的价值在于协调记忆、工具和多步执行，而不只是更会说话。</span><span data-lang-en>Agent systems are valuable when they coordinate memory, tools, and multi-step execution — not just when they talk better.</span></p>
+    </blockquote>
+    <p class="essay-lede-text"><span data-lang-zh>我看重 Agent 的原因，不在于把聊天体验包装得更复杂，而在于它能不能把多个动作串成一个连续执行的过程。单轮回答再漂亮，也只是在解释世界；连续执行是在改变世界。</span><span data-lang-en>What I value in agents isn&#39;t a more elaborate chat experience, but whether they can chain multiple actions into one continuous execution loop. A brilliant single-turn answer only explains the world; continuous execution changes it.</span></p>
+    <section class="essay-points-section" aria-label="关键要点">
+      <h2 class="essay-h2"><span data-lang-zh>关键要点</span><span data-lang-en>Key points</span></h2>
+      <ol class="essay-points">
+        <li class="essay-point" id="essay-point-01"><span class="essay-point-index" aria-hidden="true">01</span><p><span data-lang-zh>连续执行比单轮回答更接近真实任务。用户要的不是一段解释，而是一个结果。</span><span data-lang-en>Continuous execution is closer to real tasks than single-turn answers. Users don&#39;t want an explanation; they want an outcome.</span></p></li>
+        <li class="essay-point" id="essay-point-02"><span class="essay-point-index" aria-hidden="true">02</span><p><span data-lang-zh>工具调用能力决定了系统能否真正做事，而不只是生成文本。没有工具的 Agent 本质上还是聊天机器人。</span><span data-lang-en>Tool-calling ability determines whether a system can actually do things rather than just generate text. An agent without tools is still essentially a chatbot.</span></p></li>
+        <li class="essay-point" id="essay-point-03"><span class="essay-point-index" aria-hidden="true">03</span><p><span data-lang-zh>记忆和上下文管理是把体验从 demo 推向 workflow 的关键。每次对话都从零开始，等于每次都在重做。</span><span data-lang-en>Memory and context management are what push an experience from demo to workflow. Starting from zero each time means redoing everything.</span></p></li>
+        <li class="essay-point" id="essay-point-04"><span class="essay-point-index" aria-hidden="true">04</span><p><span data-lang-zh>好的 Agent 框架应该让失败变得可见和可恢复，而不是把错误吞掉假装什么都没发生。</span><span data-lang-en>A good agent framework should make failure visible and recoverable, instead of swallowing errors and pretending nothing happened.</span></p></li>
+      </ol>
+    </section>
+    <section class="essay-builds-section" id="linked-builds">
+      <h2 class="essay-h2"><span data-lang-zh>相关项目</span><span data-lang-en>Related projects</span></h2>
+      <div class="essay-builds">
+        <a class="essay-build" href="./project.html?slug=xhs-growth-agent">
+          <span class="essay-build-code">A1</span>
+          <span class="essay-build-copy">
+            <strong>XhsGrowthAgent</strong>
+            <span><span data-lang-zh>小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。</span><span data-lang-en>Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=quant-agent">
+          <span class="essay-build-code">B2</span>
+          <span class="essay-build-copy">
+            <strong>QuantAgent</strong>
+            <span><span data-lang-zh>代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。</span><span data-lang-en>A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=real-quant-engine">
+          <span class="essay-build-code">C3</span>
+          <span class="essay-build-copy">
+            <strong>RealQuantEngine</strong>
+            <span><span data-lang-zh>模块化量化策略库 — 多策略编排、券商适配和风控管理的交易引擎，支持 Futu 实盘与 dry-run。</span><span data-lang-en>A modular quant strategy library — multi-strategy orchestration, broker adapters, and risk controls, with Futu live trading and dry-run.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="essay-build" href="./project.html?slug=quant-strategy-prototypes">
+          <span class="essay-build-code">D4</span>
+          <span class="essay-build-copy">
+            <strong>QuantStrategyPrototypes</strong>
+            <span><span data-lang-zh>受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。</span><span data-lang-en>Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.</span></span>
+          </span>
+          <span class="essay-build-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="detail-pager is-single-next">
+    <a class="track-card related-card pager-card" href="./note.html?slug=prototype-first">
+      <p class="stack-label"><span data-lang-zh>下一篇</span><span data-lang-en>Next essay</span><span class="pager-arrow" aria-hidden="true">→</span></p>
+      <h3><span data-lang-zh>先做原型</span><span data-lang-en>Prototype First</span></h3>
+    </a>
+      </div>
+    </section>
+  </div>
+  <aside class="essay-rail" aria-label="随笔信息">
+    <div class="essay-rail-block">
+      <p class="essay-rail-kicker"><span data-lang-zh>随笔信息</span><span data-lang-en>About this essay</span></p>
+      <dl class="essay-rail-facts">
+        <div><dt><span data-lang-zh>主题</span><span data-lang-en>Topics</span></dt><dd>Agents</dd></div>
+        <div><dt><span data-lang-zh>状态</span><span data-lang-en>Status</span></dt><dd>Research note</dd></div>
+        <div><dt><span data-lang-zh>时间尺度</span><span data-lang-en>Timeframe</span></dt><dd>Current lens</dd></div>
+      </dl>
+    </div>
+    <a class="essay-rail-back" href="./notes.html"><span aria-hidden="true">←</span> <span data-lang-zh>返回随笔</span><span data-lang-en>Back to essays</span></a>
+  </aside>
+</div>
     </main>
 
       <footer class="footer reveal">

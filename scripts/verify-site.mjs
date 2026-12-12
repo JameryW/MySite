@@ -574,6 +574,22 @@ if (!existsSync(prerenderDir)) {
       fail(`prerender: public/p/${slug}.html JSON-LD does not carry the entry URL`);
     }
     if (!html.includes("data-lang-en")) fail(`prerender: public/p/${slug}.html hero is not bilingual`);
+    if (noteEntry) {
+      const bullets = Array.isArray(noteEntry.bullets) ? noteEntry.bullets.length : 0;
+      const builds = Array.isArray(noteEntry.relatedProjects) ? noteEntry.relatedProjects.length : 0;
+      const points = (html.match(/class="essay-point"/g) || []).length;
+      const buildRows = (html.match(/class="essay-build"/g) || []).length;
+      if (!html.includes('class="essay-layout"')) fail(`prerender: public/p/${slug}.html has no essay body`);
+      if (points !== bullets) fail(`prerender: public/p/${slug}.html ships ${points} points for ${bullets}`);
+      if (buildRows !== builds) fail(`prerender: public/p/${slug}.html ships ${buildRows} builds for ${builds}`);
+      if (!html.includes('class="essay-rail"')) fail(`prerender: public/p/${slug}.html has no essay rail`);
+      const bodyStart = html.indexOf('<div class="essay-layout">');
+      const mainEnd = html.indexOf("</main>", bodyStart);
+      const bodyHtml = bodyStart >= 0 && mainEnd > bodyStart ? html.slice(bodyStart, mainEnd) : "";
+      if (/class="[^"]*\breveal\b/.test(bodyHtml)) {
+        fail(`prerender: public/p/${slug}.html body must not carry .reveal`);
+      }
+    }
   }
   for (const loc of sitemapLocs) {
     if (loc.includes("/p/")) fail(`sitemap.xml must not list prerendered file ${loc}`);
