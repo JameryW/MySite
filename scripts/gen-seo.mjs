@@ -885,6 +885,82 @@ const applyHomePrerender = (html) => {
   return out;
 };
 
+/* ── about.html: prerendered now rows + focus chips + counts ── */
+const aboutFocusIndent = " ".repeat(16);
+const aboutNowIndent = " ".repeat(12);
+
+const staticAboutFocus = () =>
+  ((profile && profile.focus) || [])
+    .map((item) => `<span>${esc(item)}</span>`)
+    .join("");
+
+const staticAboutNowRow = (item, index) => {
+  const project = projects.find((entry) => entry.slug === item.slug);
+  const href = project ? projectIndexHref(project) : "./projects.html";
+  const demoHref = (project && project.demoUrl) || "";
+  const order = String(index + 1).padStart(2, "0");
+  const label = (project && project.label) || item.code || "Now";
+  const beat = item.beat || "";
+  const beatEn = item.beatEn || beat;
+  return [
+    `<article class="about-now-row">`,
+    `  <div class="about-now-row-meta">`,
+    `    <span class="about-now-index">${order}</span>`,
+    item.when ? `    <span class="about-now-when">${esc(item.when)}</span>` : null,
+    `  </div>`,
+    `  <div class="about-now-row-body">`,
+    `    <div class="about-now-row-head">`,
+    `      <p class="about-now-label">`,
+    `        ${esc(label)}`,
+    `        <span class="card-status-dot ${projectStatusDot(project && project.status)}" aria-hidden="true"></span>`,
+    `      </p>`,
+    `      <h3><a href="${href}">${esc(item.title)}</a></h3>`,
+    `    </div>`,
+    `    <p>${pair(beat, beatEn)}</p>`,
+    `    <div class="about-now-row-actions">`,
+    `      <a class="card-inline-link" href="${href}">${pairKey("cta.openDetail")} <span aria-hidden="true">→</span></a>`,
+    demoHref
+      ? `      <a class="card-inline-link" href="${esc(demoHref)}" target="_blank" rel="noreferrer">${pairKey("cta.tryDemo")}</a>`
+      : null,
+    `    </div>`,
+    `  </div>`,
+    `</article>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const staticAboutNow = () =>
+  ((profile && profile.now) || [])
+    .map((item, index) => staticAboutNowRow(item, index))
+    .join("\n");
+
+const applyAboutPrerender = (html) => {
+  let out = html;
+  const regions = {
+    "about-focus": [staticAboutFocus(), aboutFocusIndent],
+    "about-now": [staticAboutNow(), aboutNowIndent]
+  };
+  for (const [name, [markup, indent]] of Object.entries(regions)) {
+    const start = `<!-- gen:${name} start -->`;
+    const end = `<!-- gen:${name} end -->`;
+    const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
+    if (!pattern.test(out)) throw new Error(`about.html: ${start} markers not found`);
+    const indented = markup
+      .split("\n")
+      .map((line) => indent + line)
+      .join("\n");
+    out = out.replace(pattern, `${start}\n${indented}\n${indent}${end}`);
+  }
+  if (!/<strong data-project-count>[^<]*<\/strong>/.test(out) || !/<strong data-note-count>[^<]*<\/strong>/.test(out)) {
+    throw new Error("about.html: count nodes not found");
+  }
+  out = out
+    .replace(/<strong data-project-count>[^<]*<\/strong>/, `<strong data-project-count>${projects.length}</strong>`)
+    .replace(/<strong data-note-count>[^<]*<\/strong>/, `<strong data-note-count>${notes.length}</strong>`);
+  return out;
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -1129,6 +1205,21 @@ if (existsSync(notesHtmlPath)) {
     } else {
       writeFileSync(notesHtmlPath, next, "utf8");
       console.log("wrote public/notes.html (essays index)");
+    }
+  }
+}
+
+const aboutHtmlPath = join(PUBLIC, "about.html");
+if (existsSync(aboutHtmlPath)) {
+  const current = readFileSync(aboutHtmlPath, "utf8");
+  const next = applyAboutPrerender(current);
+  if (current !== next) {
+    if (CHECK) {
+      stale += 1;
+      console.error("stale: public/about.html (now rows)");
+    } else {
+      writeFileSync(aboutHtmlPath, next, "utf8");
+      console.log("wrote public/about.html (now rows)");
     }
   }
 }

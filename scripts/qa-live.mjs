@@ -110,6 +110,38 @@ const checkIndexPrerender = async () => {
     problems.length ? problems.join(", ") : `1 lead + ${rows} rows, count ${count}`);
 };
 
+const checkAboutPrerender = async () => {
+  const [html, source] = await Promise.all([
+    (await fetch(`${BASE}/about.html`)).text(),
+    (await fetch(`${BASE}/data-list.js`)).text()
+  ]);
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const data = sandbox.window.siteData || {};
+  const focus = (data.profile && data.profile.focus) || [];
+  const now = (data.profile && data.profile.now) || [];
+  const block = (name) => {
+    const start = html.indexOf(`<!-- gen:${name} start -->`);
+    const end = html.indexOf(`<!-- gen:${name} end -->`);
+    return start >= 0 && end > start ? html.slice(start, end) : "";
+  };
+  const focusBlock = block("about-focus");
+  const nowBlock = block("about-now");
+  const problems = [];
+  if (!focusBlock) problems.push("about-focus markers missing");
+  if (!nowBlock) problems.push("about-now markers missing");
+  if ((focusBlock.match(/<span>/g) || []).length !== focus.length) problems.push("focus chips mismatch");
+  if ((nowBlock.match(/class="about-now-row"/g) || []).length !== now.length) problems.push("now rows mismatch");
+  if (!nowBlock.includes("data-lang-zh") || !nowBlock.includes("data-lang-en")) problems.push("now rows not bilingual");
+  if (/class="[^"]*\breveal\b/.test(nowBlock)) problems.push("now rows carry .reveal");
+  const pc = (html.match(/<strong data-project-count>(\d+)<\/strong>/) || [])[1];
+  const nc = (html.match(/<strong data-note-count>(\d+)<\/strong>/) || [])[1];
+  if (Number(pc) !== (data.projects || []).length) problems.push(`project count ${pc}`);
+  if (Number(nc) !== (data.notes || []).length) problems.push(`note count ${nc}`);
+  record("about now rows + counts ship in the HTML", problems.length === 0,
+    problems.length ? problems.join(", ") : `${focus.length} chips, ${now.length} rows, ${pc}/${nc} counts`);
+};
+
 const checkHomePrerender = async () => {
   const [html, source] = await Promise.all([
     (await fetch(`${BASE}/index.html`)).text(),
@@ -400,6 +432,26 @@ const checkParity = async (browser, detail) => {
     homeOk
       ? homeKeys.map((key) => `${key} ${homePre[key]}/${homePost[key]}px`).join(", ")
       : JSON.stringify({ homePre, homePost }));
+
+  const aboutMeasure = `({
+    focus: document.querySelectorAll("[data-profile-focus] > span").length,
+    now: Math.round(document.querySelector("[data-now-building]").getBoundingClientRect().height),
+    rows: document.querySelectorAll(".about-now-row").length,
+    projectCount: (document.querySelector("[data-project-count]") || {}).textContent,
+    noteCount: (document.querySelector("[data-note-count]") || {}).textContent
+  })`;
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(`${BASE}/about.html`, 2600);
+  const aboutPre = await browser.evaluate(aboutMeasure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(`${BASE}/about.html`, 4200);
+  const aboutPost = await browser.evaluate(aboutMeasure);
+  const aboutOk = aboutPre && aboutPost && aboutPre.focus > 0 && aboutPre.rows > 0
+    && aboutPost.focus === aboutPre.focus && aboutPost.rows === aboutPre.rows
+    && Math.abs(aboutPost.now - aboutPre.now) <= 2;
+  record("prerendered about content hydrates without moving", aboutOk,
+    aboutOk ? `${aboutPre.focus} chips, ${aboutPre.rows} rows, now ${aboutPre.now}/${aboutPost.now}px`
+      : JSON.stringify({ aboutPre, aboutPost }));
 };
 
 const checkOffline = async (browser, detail) => {
@@ -452,6 +504,7 @@ const main = async () => {
   await checkProjectsPrerender();
   await checkShowcasePrerender();
   await checkHomePrerender();
+  await checkAboutPrerender();
   if (!CHROME) {
     skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
   } else {
