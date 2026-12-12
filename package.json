@@ -23,6 +23,7 @@
     "check": "node scripts/gen-seo.mjs --check && node scripts/verify-site.mjs",
     "gen:seo": "node scripts/gen-seo.mjs",
     "deploy": "bash scripts/deploy.sh",
-    "deploy:nginx": "bash scripts/deploy-nginx.sh"
+    "deploy:nginx": "bash scripts/deploy-nginx.sh",
+    "qa:live": "node scripts/qa-live.mjs"
   }
 }

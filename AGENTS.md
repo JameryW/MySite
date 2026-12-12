@@ -33,6 +33,7 @@ Root config: `package.json`, `CLAUDE.md`, `.editorconfig`, `.gitignore`
 - `npm run gen:seo` — regenerate `llms.txt`, `llms-full.txt`, `feed.xml`, `archive.html`, `sitemap.xml` from `data.js`
 - `npm run deploy` — verify, back up, rsync `public/` to the production VPS, verify deployed versions (`-- --dry-run` to preview)
 - `npm run deploy:nginx` — validate + install `deploy/nginx.conf` on the VPS and reload nginx
+- `npm run qa:live` — post-deploy QA against the live origin with a local Chrome (zero dependencies): every `sw.js` precache URL must answer 200 anonymously, the essays pages must not overflow at 320–1440 in both languages, cold-load CLS must stay under 0.1 with an LCP entry, and the service worker must install one cache and still render the listing and a `?slug=` detail offline (`--base=` to point elsewhere, `--quick` to skip the browser-heavy checks)
 - No test suite, linter, or build step is configured
 
 ## Coding Style
