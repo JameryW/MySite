@@ -2230,6 +2230,10 @@ body[data-page="about"] .about-hero-meta,
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  /* `normal` resolves from the active font, so the strip was 25 px tall in
+     the fallback face and 21 px once Space Grotesk landed — a 4 px hero shift
+     on every font swap. A relative line-height keeps the line box stable. */
+  line-height: 1.5;
 }
 body[data-page="about"] .about-hero-meta strong,
 .listing-hero-meta strong {
