@@ -531,6 +531,102 @@ const noteReadMinutes = (note) => {
   return Math.max(1, Math.ceil(cjk / 400 + words / 200));
 };
 
+/* ── notes.html: prerendered essays index ──
+   The index used to be rendered only by app.js, which made the lead panel the
+   listing's LCP element but delayed it until data-list.js + app.js had
+   downloaded. The generator now writes the same markup the client renders
+   between two markers, with bilingual pairs and WITHOUT `.reveal` so pre-JS
+   and no-JS visitors see the whole index; app.js re-renders the block with
+   `.reveal` on boot. `npm run check` fails when the block drifts from data.js. */
+const notesIndexStart = "<!-- gen:essay-index start -->";
+const notesIndexEnd = "<!-- gen:essay-index end -->";
+const notesIndexIndent = " ".repeat(12);
+
+const noteIndexHref = (note) => `./note.html?slug=${note.slug}`;
+const noteIndexCodeLine = (note) =>
+  [note.code || "Essay", note.label].filter(Boolean).map((part) => esc(part)).join(" / ");
+
+const staticEssayLead = (note) => {
+  const summary = oneLine(note.summary);
+  const summaryEn = oneLine(note.summaryEn) || summary;
+  const stamp = note.updated || note.date || "";
+  const titleEn = note.titleEn || note.title;
+  const lensZh = note.lensZh || note.lens || "";
+  const lensEn = note.lens || lensZh;
+  return [
+    `<a class="essay-lead" href="${noteIndexHref(note)}">`,
+    `  <div class="essay-lead-main">`,
+    `    <p class="essay-lead-top">`,
+    `      <span class="essay-lead-flag">${pairKey("essays.featured")}</span>`,
+    `      <span class="essay-lead-code stack-label">${noteIndexCodeLine(note)}</span>`,
+    stamp ? `      <span class="essay-lead-date">${esc(stamp)}</span>` : null,
+    `    </p>`,
+    `    <h2 class="essay-lead-title">${pair(note.title, titleEn)}${
+      note.titleEn ? `<span class="title-en">${esc(note.titleEn)}</span>` : ""
+    }</h2>`,
+    `    <p class="essay-lead-summary">${pair(summary, summaryEn)}</p>`,
+    `  </div>`,
+    lensZh
+      ? `  <blockquote class="essay-lead-lens"><span class="essay-lead-lens-label">${pairKey("detail.lens")}</span><p>${pair(
+          lensZh,
+          lensEn
+        )}</p></blockquote>`
+      : null,
+    `  <span class="essay-lead-cta">${pairKey("cta.readNote")} <span aria-hidden="true">→</span></span>`,
+    `</a>`
+  ]
+    .filter((line) => line != null)
+    .join("\n");
+};
+
+const staticEssayRow = (note) => {
+  const summary = oneLine(note.summary);
+  const summaryEn = oneLine(note.summaryEn) || summary;
+  const stamp = note.updated || note.date || "";
+  const titleEn = note.titleEn || note.title;
+  const builds = Array.isArray(note.relatedProjects) ? note.relatedProjects.length : 0;
+  const read = noteReadMinutes(note);
+  return [
+    `<a class="essay-row" href="${noteIndexHref(note)}">`,
+    `  <p class="essay-row-code">${esc(note.code || "")}</p>`,
+    `  <div class="essay-row-main">`,
+    `    <h3>${pair(note.title, titleEn)}${
+      note.titleEn ? `<span class="title-en">${esc(note.titleEn)}</span>` : ""
+    }</h3>`,
+    `    <p class="essay-row-summary">${pair(summary, summaryEn)}</p>`,
+    `  </div>`,
+    `  <p class="essay-row-meta">${
+      note.label ? `<span class="essay-row-label stack-label">${esc(note.label)}</span>` : ""
+    }${stamp ? `<span>${esc(stamp)}</span>` : ""}<span>${pair(`${read} 分钟`, `${read} min`)}</span>${
+      builds
+        ? `<span>${pair(`${builds} 关联`, `${builds} ${builds === 1 ? "build" : "Builds"}`)}</span>`
+        : ""
+    }</p>`,
+    `  <span class="essay-row-arrow" aria-hidden="true">→</span>`,
+    `</a>`
+  ].join("\n");
+};
+
+const staticEssayIndex = () =>
+  [...notes]
+    .sort((a, b) => String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || "")))
+    .map((note, index) => (index === 0 ? staticEssayLead(note) : staticEssayRow(note)))
+    .join("\n")
+    .split("\n")
+    .map((line) => notesIndexIndent + line)
+    .join("\n");
+
+const applyNotesPrerender = (html) => {
+  const pattern = new RegExp(`${notesIndexStart}[\\s\\S]*?${notesIndexEnd}`);
+  if (!pattern.test(html)) throw new Error("notes.html: gen:essay-index markers not found");
+  let out = html.replace(pattern, `${notesIndexStart}\n${staticEssayIndex()}\n${notesIndexIndent}${notesIndexEnd}`);
+  if (!/<strong data-note-count>[^<]*<\/strong>/.test(out)) {
+    throw new Error("notes.html: data-note-count node not found");
+  }
+  out = out.replace(/<strong data-note-count>[^<]*<\/strong>/, `<strong data-note-count>${notes.length}</strong>`);
+  return out;
+};
+
 const noteHero = (note) => {
   /* Mirrors the essay hero that public/app.js renders for a note detail page:
      same classes, same order, no buttons (the reading page drops them and the
@@ -759,6 +855,23 @@ for (const [name, content] of Object.entries(outputs)) {
   } else {
     writeFileSync(target, content, "utf8");
     console.log(`wrote public/${name} (${Buffer.byteLength(content)} bytes)`);
+  }
+}
+
+/* notes.html is hand-authored around one generated region; converge it in
+   place (idempotent, so --check can detect drift from data.js). */
+const notesHtmlPath = join(PUBLIC, "notes.html");
+if (existsSync(notesHtmlPath)) {
+  const current = readFileSync(notesHtmlPath, "utf8");
+  const next = applyNotesPrerender(current);
+  if (current !== next) {
+    if (CHECK) {
+      stale += 1;
+      console.error("stale: public/notes.html (essays index)");
+    } else {
+      writeFileSync(notesHtmlPath, next, "utf8");
+      console.log("wrote public/notes.html (essays index)");
+    }
   }
 }
 

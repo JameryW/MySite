@@ -623,6 +623,40 @@ if (!existsSync(dataListPath)) {
   pass(`data split: listing pages use data-list.js (${Math.round(listFileSize / 1024)} KB) instead of data.js (${Math.round(fullSize / 1024)} KB), essay fields preserved`);
 }
 
+/* 15. Essays index prerender: the listing ships its lead + rows in the HTML
+       (no-JS readers and the LCP element both depend on it), the block must
+       match data.js, keep both languages, and stay free of `.reveal` — with
+       JS disabled the reveal classes would leave every entry invisible. */
+const notesPageHtml = (pages.find(({ name }) => name === "notes.html") || {}).html || "";
+const indexStartTag = "<!-- gen:essay-index start -->";
+const indexEndTag = "<!-- gen:essay-index end -->";
+const indexStart = notesPageHtml.indexOf(indexStartTag);
+const indexEnd = notesPageHtml.indexOf(indexEndTag);
+if (indexStart === -1 || indexEnd === -1 || indexEnd < indexStart) {
+  fail("notes.html: generated essays-index markers are missing");
+} else {
+  const block = notesPageHtml.slice(indexStart + indexStartTag.length, indexEnd);
+  const leadCount = (block.match(/class="essay-lead"/g) || []).length;
+  const rowCount = (block.match(/class="essay-row"/g) || []).length;
+  if (leadCount !== 1) fail(`notes.html: essays index must ship exactly one lead panel (found ${leadCount})`);
+  if (rowCount !== Math.max(0, noteSlugs.length - 1)) {
+    fail(`notes.html: essays index ships ${rowCount} rows for ${noteSlugs.length} notes`);
+  }
+  const missingSlug = noteSlugs.filter((slug) => !block.includes(`note.html?slug=${slug}`));
+  if (missingSlug.length) fail(`notes.html: essays index is missing ${missingSlug.slice(0, 3).join(", ")}`);
+  if (!block.includes('data-lang-zh') || !block.includes('data-lang-en')) {
+    fail("notes.html: prerendered essays index is not bilingual");
+  }
+  if (/class="[^"]*\breveal\b/.test(block)) {
+    fail("notes.html: prerendered essays index must not carry .reveal (no-JS visitors would see nothing)");
+  }
+  const countNode = notesPageHtml.match(/<strong data-note-count>(\d+)<\/strong>/);
+  if (!countNode || Number(countNode[1]) !== noteSlugs.length) {
+    fail(`notes.html: static note count is ${countNode ? countNode[1] : "missing"}, expected ${noteSlugs.length}`);
+  }
+  pass(`essays index prerender: 1 lead + ${rowCount} rows in notes.html, bilingual, no .reveal`);
+}
+
 /* 15. Script syntax floor: the site has to render on older phone WebViews.
        Android WebView < 80 and WeChat's X5 (before its 2020 Chromium rebase)
        cannot parse ES2020 syntax, and the failure mode is a *parse-time*

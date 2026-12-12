@@ -32,6 +32,8 @@ Content is driven entirely by `data.js`, which sets `window.siteData` with `proj
 
 **Cross-referencing:** Projects and notes link to each other via `relatedNotes[]` and `relatedProjects[]` slug arrays.
 
+**Prerendered listing:** `notes.html` also ships a generated copy of the essays index (lead + rows, bilingual pairs, static count) between `<!-- gen:essay-index start/end -->` markers, written by `npm run gen:seo`; `npm run check` fails when it drifts from `data.js`. Never edit inside the markers by hand.
+
 ### File responsibilities
 
 | File | Purpose |

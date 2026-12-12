@@ -30,8 +30,11 @@ import { runInNewContext } from "node:vm";
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
-  const hit = args.find((arg) => arg.startsWith(`--${name}=`));
-  return hit ? hit.split("=").slice(1).join("=") : fallback;
+  const inline = args.find((arg) => arg.startsWith(`--${name}=`));
+  if (inline) return inline.split("=").slice(1).join("=");
+  /* also accept `--base http://localhost:4173` (space-separated) */
+  const index = args.indexOf(`--${name}`);
+  return index >= 0 && args[index + 1] && !args[index + 1].startsWith("--") ? args[index + 1] : fallback;
 };
 const has = (name) => args.includes(`--${name}`);
 const BASE = flag("base", "https://www.jameryw.dev").replace(/\/$/, "");
@@ -83,7 +86,31 @@ const checkPrecache = async () => {
   );
 };
 
-/* ── 2. a real browser is needed for the rest ──────────────────────────── */
+const checkIndexPrerender = async () => {
+  const [html, source] = await Promise.all([
+    (await fetch(`${BASE}/notes.html`)).text(),
+    (await fetch(`${BASE}/data-list.js`)).text()
+  ]);
+  const sandbox = { window: {} };
+  runInNewContext(source, sandbox, { filename: "data-list.js" });
+  const notes = (sandbox.window.siteData && sandbox.window.siteData.notes) || [];
+  const start = html.indexOf("<!-- gen:essay-index start -->");
+  const end = html.indexOf("<!-- gen:essay-index end -->");
+  const block = start >= 0 && end > start ? html.slice(start, end) : "";
+  const leads = (block.match(/class="essay-lead"/g) || []).length;
+  const rows = (block.match(/class="essay-row"/g) || []).length;
+  const count = (html.match(/<strong data-note-count>(\d+)<\/strong>/) || [])[1];
+  const problems = [];
+  if (!block) problems.push("essay-index markers missing");
+  if (leads !== 1) problems.push(`lead panels: ${leads}`);
+  if (rows !== Math.max(0, notes.length - 1)) problems.push(`rows: ${rows} (expected ${notes.length - 1})`);
+  if (Number(count) !== notes.length) problems.push(`count: ${count} (expected ${notes.length})`);
+  if (/class="[^"]*\breveal\b/.test(block)) problems.push("prerendered block carries .reveal");
+  record("essays index ships in the HTML (no-JS + LCP)", problems.length === 0,
+    problems.length ? problems.join(", ") : `1 lead + ${rows} rows, count ${count}`);
+};
+
+
 const connect = async () => {
   const profile = mkdtempSync(join(tmpdir(), "qa-live-"));
   const port = 9200 + Math.floor(Math.random() * 300);
@@ -219,6 +246,26 @@ const checkVitals = async (browser, detail) => {
     problems.length ? problems.join(" | ") : measured.join(" · "));
 };
 
+const checkParity = async (browser, detail) => {
+  const measure = `({
+    index: Math.round(document.querySelector(".essays-index").getBoundingClientRect().height),
+    lead: Math.round(document.querySelector(".essay-lead").getBoundingClientRect().height),
+    rows: document.querySelectorAll(".essay-row").length,
+    count: (document.querySelector("[data-note-count]") || {}).textContent
+  })`;
+  await browser.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await browser.send("Network.setBlockedURLs", { urls: ["*app.js*"] });
+  await browser.goto(`${BASE}/notes.html`, 2600);
+  const pre = await browser.evaluate(measure);
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.goto(`${BASE}/notes.html`, 4200);
+  const post = await browser.evaluate(measure);
+  const ok = pre && post && pre.rows > 0 && post.rows === pre.rows && Math.abs(pre.index - post.index) <= 2 && Math.abs(pre.lead - post.lead) <= 2;
+  record("prerendered index hydrates without moving", ok,
+    ok ? `index ${pre.index}/${post.index}px, lead ${pre.lead}/${post.lead}px, ${post.rows} rows`
+      : JSON.stringify({ pre, post }));
+};
+
 const checkOffline = async (browser, detail) => {
   await browser.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await browser.goto(`${BASE}/notes.html`, 11000);
@@ -265,6 +312,7 @@ const checkOffline = async (browser, detail) => {
 
 const main = async () => {
   await checkPrecache();
+  await checkIndexPrerender();
   if (!CHROME) {
     skip("browser checks", "no Chrome/Chromium found — set CHROME=/path/to/chrome");
   } else {
@@ -276,6 +324,7 @@ const main = async () => {
         skip("cold-load vitals", "--quick");
         skip("offline service worker", "--quick");
       } else {
+        await checkParity(browser, detail);
         await checkVitals(browser, detail);
         await checkOffline(browser, detail);
       }
