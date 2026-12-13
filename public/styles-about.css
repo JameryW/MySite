@@ -641,6 +641,7 @@ body[data-page="about"] .about-page-actions .button {
      line at common widths. */
   body[data-page="about"] .about-hero .page-title {
     white-space: normal;
+    font-size: clamp(2.1rem, 9.6vw, 2.85rem);
   }
   body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
     font-size: 0.68em;
