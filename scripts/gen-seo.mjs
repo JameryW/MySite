@@ -499,8 +499,11 @@ const projectHero = (project) => {
       ]
     : [`    ${sourceButton}`];
   actionBits.push(`    <a class="button secondary" href="./projects.html">${pairKey("cta.backProjects")}</a>`);
-  return [
-    '<section class="page-hero">',
+  const stackLine = Array.isArray(project.stack) && project.stack.length
+    ? `  <div class="detail-stack">${staticTagList(project.stack, 6)}</div>`
+    : null;
+  const hasPreview = Boolean(project.preview && project.demoUrl);
+  const copyLines = [
     `  <nav class="detail-breadcrumb" aria-label="${esc(I18N.zh["aria.breadcrumb"])}">`,
     `    <a href="./index.html">${pairKey("nav.home")}</a><span aria-hidden="true">/</span>`,
     `    <a href="./projects.html">${pairKey("nav.projects")}</a><span aria-hidden="true">/</span>`,
@@ -515,11 +518,30 @@ const projectHero = (project) => {
       ? `    <span>${pair(`${I18N.zh["meta.updated"]} ${project.updated}`, `${I18N.en["meta.updated"]} ${project.updated}`)}</span>`
       : null,
     '  </p>',
+    stackLine,
     '  <div class="page-actions">',
     ...actionBits,
-    '  </div>',
-    '</section>'
-  ].filter((line) => line != null).join("\n      ");
+    '  </div>'
+  ].filter((line) => line != null);
+  const previewStage = hasPreview
+    ? [
+        `  <a class="detail-preview-stage" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}">`,
+        `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
+        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" decoding="async" />`,
+        '  </a>'
+      ]
+    : [];
+  if (hasPreview) {
+    return [
+      '<section class="page-hero has-preview">',
+      '  <div class="detail-hero-copy">',
+      ...copyLines.map((line) => `  ${line}`),
+      '  </div>',
+      ...previewStage,
+      '</section>'
+    ].join("\n      ");
+  }
+  return ['<section class="page-hero">', ...copyLines, '</section>'].join("\n      ");
 };
 
 /* Mirror public/app.js noteReadMinutes so the prerendered hero doesn't
@@ -657,7 +679,7 @@ const staticProjectCard = (project) => {
     `    <p class="stack-label">${esc(project.label)}</p>`,
     project.demoUrl ? `    <span class="showcase-demo-badge">${pairKey("showcase.badge")}</span>` : null,
     `  </div>`,
-    `  <h3>${esc(project.title)}</h3>`,
+    `  <h3>${softBreak(project.title)}</h3>`,
     `  <p>${pair(summary, summaryEn)}</p>`,
     `  <div class="project-entry-meta">`,
     `    <span class="project-entry-status"><span class="card-status-dot ${projectStatusDot(
@@ -704,12 +726,22 @@ const showcaseIndexStart = "<!-- gen:showcase-index start -->";
 const showcaseIndexEnd = "<!-- gen:showcase-index end -->";
 const showcaseIndexIndent = " ".repeat(12);
 const demoProjects = projects.filter((project) => project.demoUrl);
+const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 
 const staticShowcaseCard = (project) => {
   const summary = oneLine(project.summary);
   const summaryEn = oneLine(project.summaryEn) || summary;
+  const preview = project.preview
+    ? [
+        `  <a class="showcase-preview" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">`,
+        `    <span class="demo-bar"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
+        `    <img src="${esc(project.preview)}" alt="" width="800" height="500" loading="lazy" decoding="async" />`,
+        `  </a>`
+      ].join("\n")
+    : null;
   return [
     `<article class="showcase-card">`,
+    preview,
     `  <div class="showcase-card-header">`,
     `    <p class="card-topline">`,
     `      ${esc(project.label)}`,
@@ -727,7 +759,9 @@ const staticShowcaseCard = (project) => {
     `    <a class="card-inline-link" href="${projectIndexHref(project)}">${pairKey("cta.openDetail")}</a>`,
     `  </div>`,
     `</article>`
-  ].join("\n");
+  ]
+    .filter((line) => line != null)
+    .join("\n");
 };
 
 const staticShowcaseIndex = () =>
@@ -810,7 +844,7 @@ const staticHomeProjects = () => projects.filter((project) => project.featured).
 const staticHomeDemo = (project) => [
   `<a class="demo-card" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer">`,
   `  <span class="demo-frame">`,
-  `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>`,
+  `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
   `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`,
   `  </span>`,
   `  <span class="demo-meta">`,
