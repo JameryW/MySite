@@ -1025,7 +1025,7 @@ const projectCardMarkup = (project, variant) => {
         <p class="stack-label">${escapeHtml(project.label)}</p>
         ${project.demoUrl ? `<span class="showcase-demo-badge">${t("showcase.badge")}</span>` : ""}
       </div>
-      <h3>${escapeHtml(project.title)}</h3>
+      <h3>${softBreakCamelTitle(project.title)}</h3>
       <p>${summary}</p>
       <div class="project-entry-meta">
         <span class="project-entry-status"><span class="card-status-dot ${statusDotClass(project.status)}" aria-hidden="true"></span>${escapeHtml(project.status)}</span>
@@ -1180,6 +1180,8 @@ const renderHomeSignals = () => {
 /* Home demos: a framed screenshot per project that has a live deployment.
    Images are 800x500 WebP (~25 KB each), lazy and dimension-declared so they
    cannot shift the layout. */
+const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+
 const renderHomeDemos = () => {
   if (!homeDemosNode) return;
   const demos = siteData.projects.filter((project) => project.demoUrl && project.preview);
@@ -1187,7 +1189,7 @@ const renderHomeDemos = () => {
     .map(
       (project) => `<a class="demo-card" href="${project.demoUrl}" target="_blank" rel="noreferrer">
         <span class="demo-frame">
-          <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
           <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" loading="lazy" decoding="async" />
         </span>
         <span class="demo-meta">
@@ -1399,9 +1401,9 @@ const renderProjectDetail = (instant = false) => {
         ])
       ]
     });
-    projectDetailNode.setAttribute("aria-busy", "true");
-    projectDetailNode.innerHTML = `
-      <section class="page-hero reveal">${detailBreadcrumbMarkup(t("nav.projects"), "./projects.html", project.title)}
+    const hasPreview = Boolean(project.preview && project.demoUrl);
+    const heroCopyMarkup = `
+        ${detailBreadcrumbMarkup(t("nav.projects"), "./projects.html", project.title)}
         <p class="eyebrow">${project.label} / ${project.status}</p>
         <h1 class="${projectHeroTitleClass(project.title)}">
           ${softBreakCamelTitle(project.title)}
@@ -1416,6 +1418,11 @@ const renderProjectDetail = (instant = false) => {
               : ""
           }
         </p>
+        ${
+          Array.isArray(project.stack) && project.stack.length
+            ? `<div class="detail-stack">${createTagList(project.stack, 6)}</div>`
+            : ""
+        }
         <div class="page-actions">
           ${
             project.demoUrl
@@ -1431,6 +1438,17 @@ const renderProjectDetail = (instant = false) => {
           }
           <a class="button secondary" href="./projects.html">${t("cta.backProjects")}</a>
         </div>
+    `;
+    const previewStageMarkup = hasPreview
+      ? `<a class="detail-preview-stage" href="${project.demoUrl}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} — ${t("demo.shotAlt")}">
+          <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
+          <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" decoding="async" />
+        </a>`
+      : "";
+    projectDetailNode.setAttribute("aria-busy", "true");
+    projectDetailNode.innerHTML = `
+      <section class="page-hero reveal${hasPreview ? " has-preview" : ""}">
+        ${hasPreview ? `<div class="detail-hero-copy">${heroCopyMarkup}</div>${previewStageMarkup}` : heroCopyMarkup}
       </section>
 
       <section class="section">
@@ -1665,8 +1683,15 @@ const renderProjectSurfaces = (instant = false) => {
       }))
     });
     showcaseNode.innerHTML = demoProjects.map((project) => {
+      const previewMarkup = project.preview
+        ? `<a class="showcase-preview" href="${project.demoUrl}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
+          <span class="demo-bar"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
+          <img src="${project.preview}" alt="" width="800" height="500" loading="lazy" decoding="async" />
+        </a>`
+        : "";
       return `
       <article class="showcase-card reveal">
+        ${previewMarkup}
         <div class="showcase-card-header">
           <p class="card-topline">
             ${escapeHtml(project.label)}
