@@ -1486,7 +1486,7 @@ const renderProjectDetail = (instant = false) => {
     const previewStageMarkup = hasPreview
       ? `<a class="detail-preview-stage" href="${project.demoUrl}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} — ${t("demo.shotAlt")}">
           <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
-          <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" decoding="async" />
+          <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" decoding="async" fetchpriority="high" />
         </a>`
       : "";
     if (adoptStatic(projectDetailNode, projectDetailNode.children.length, ".page-hero, .section-head, .track-card")) {
