@@ -835,13 +835,18 @@ const byUpdatedDesc = (a, b) => {
 
 const adoptStatic = (container, expectedCount, revealSelector, requirePairs = true) => {
   if (!container) return false;
-  if (container.dataset.adopted === "1") {
-    if (revealSelector) container.querySelectorAll(revealSelector).forEach((node) => node.classList.add("reveal"));
-    return true;
-  }
+  if (container.dataset.adopted === "1") return true;
   if (container.children.length !== expectedCount) return false;
   if (requirePairs && !container.querySelector("[data-lang-zh]")) return false;
-  if (revealSelector) container.querySelectorAll(revealSelector).forEach((node) => node.classList.add("reveal"));
+  /* Flag the cards instead of adding `.reveal` here: the reveal setup reads
+     every rect before it writes any class, and marking them earlier forces a
+     style recalc for nothing. Below-fold adopted cards get `.reveal` there;
+     above-fold ones are left visible (no fade for the first viewport). */
+  if (revealSelector) {
+    container.querySelectorAll(revealSelector).forEach((node) => {
+      node.dataset.reveal = "1";
+    });
+  }
   container.dataset.adopted = "1";
   return true;
 };
@@ -1929,7 +1934,11 @@ updateLangToggleUI();
 syncLangSeo();
 renderProjectSurfaces();
 
-const revealNodes = document.querySelectorAll(".reveal");
+/* Static chrome ships `.reveal` (hidden until revealed); adopted cards ship
+   `[data-reveal]` and are visible from the HTML — they only get `.reveal` once
+   the observer reports them below the fold, so nothing at boot forces a layout
+   read and above-the-fold content never flashes. */
+const revealNodes = [...document.querySelectorAll(".reveal, [data-reveal]")];
 const emphasisNodes = document.querySelectorAll(".work-card");
 
 if (reduceMotion || typeof IntersectionObserver !== "function") {
@@ -1950,36 +1959,42 @@ if (reduceMotion || typeof IntersectionObserver !== "function") {
     const toRescue = [];
     revealNodes.forEach((node) => {
       if (node.classList.contains("visible")) return;
+      if (!node.classList.contains("reveal")) return;
       const rect = node.getBoundingClientRect();
       if (rect.top < vh && rect.bottom > 0) toRescue.push(node);
     });
     toRescue.forEach((node) => node.classList.add("visible"));
   }, 4000);
 
-  /* Above-the-fold reveal nodes paint immediately: holding them at opacity 0
-     while the observer spins up delayed the largest text blocks (e.g. the
-     note-detail overview) and pushed LCP past 1s on first visit.
-     Batch all rect reads before any style/class writes to avoid layout thrashing. */
-  const vh = window.innerHeight;
-  const aboveFold = [];
+  let belowFoldIndex = 0;
+  /* Stagger for the static `.reveal` chrome that ships hidden in the HTML. */
   revealNodes.forEach((node) => {
-    const rect = node.getBoundingClientRect();
-    if (rect.top < vh && rect.bottom > 0) aboveFold.push(node);
-  });
-  aboveFold.forEach((node) => {
-    /* No fade for the first viewport: transition + stagger is what held
-       above-the-fold LCP back, not the class itself. */
-    node.style.transition = "none";
-    node.classList.add("visible");
+    if (!node.classList.contains("reveal") || node.classList.contains("visible")) return;
+    node.style.transitionDelay = `${Math.min(belowFoldIndex * 40, 240)}ms`;
+    belowFoldIndex += 1;
   });
 
   const observer = new IntersectionObserver(
     (entries) => {
       observerFired = true;
       entries.forEach((entry) => {
+        const node = entry.target;
+        if (!node.classList.contains("reveal")) {
+          /* Adopted card, visible by default: above the fold it just counts as
+             visible; below the fold it is hidden now and fades in on scroll. */
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            node.classList.add("visible");
+            observer.unobserve(node);
+          } else {
+            node.classList.add("reveal");
+            node.style.transitionDelay = `${Math.min(belowFoldIndex * 40, 240)}ms`;
+            belowFoldIndex += 1;
+          }
+          return;
+        }
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          node.classList.add("visible");
+          observer.unobserve(node);
         }
       });
     },
@@ -1988,16 +2003,11 @@ if (reduceMotion || typeof IntersectionObserver !== "function") {
     }
   );
 
-  let belowFoldIndex = 0;
-  revealNodes.forEach((node) => {
-    if (node.classList.contains("visible")) return;
-    node.style.transitionDelay = `${Math.min(belowFoldIndex * 40, 240)}ms`;
-    belowFoldIndex += 1;
-    observer.observe(node);
-  });
+  revealNodes.forEach((node) => observer.observe(node));
 
   emphasisNodes.forEach((node, index) => {
     if (node.classList.contains("visible")) return;
+    if (!node.classList.contains("reveal")) return;
     node.style.transitionDelay = `${80 + Math.min(index * 40, 240)}ms`;
   });
 }
@@ -2051,7 +2061,10 @@ const updateScrollUI = () => {
 };
 
 let scrollTicking = false;
-updateScrollUI();
+/* At the top of the page there is nothing to update; reading scrollHeight here
+   would force a layout before first paint (browser scroll restoration can land
+   us mid-page, so only skip when we really are at the top). */
+if (window.scrollY > 0) updateScrollUI();
 window.addEventListener("scroll", () => {
   if (!scrollTicking) {
     scrollTicking = true;
