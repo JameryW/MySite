@@ -320,7 +320,7 @@ const checkOverflow = async (browser, detail) => {
         const out = await browser.evaluate(`({
           overflow: document.documentElement.scrollWidth - window.innerWidth,
           rows: document.querySelectorAll("[data-note-library] > a").length,
-          hydrated: !!document.querySelector(".essay-page, .essay-lead")
+          hydrated: !!document.querySelector(".essay-layout, .essay-lead")
         })`);
         runs += 1;
         if (!out || out.overflow > 0) problems.push(`${page.split("/").pop()}@${width}/${lang} overflow=${out && out.overflow}`);
@@ -538,7 +538,7 @@ const checkOffline = async (browser, detail) => {
   })`);
   await browser.goto(detail, 5500);
   const offlineDetail = await browser.evaluate(`({
-    page: !!document.querySelector(".essay-page"),
+    page: !!document.querySelector(".essay-layout, .essay-page"),
     h1: (document.querySelector(".essay-title") || {}).textContent ? "present" : "missing",
     points: document.querySelectorAll(".essay-point").length
   })`);
