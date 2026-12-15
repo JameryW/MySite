@@ -527,7 +527,7 @@ const projectHero = (project) => {
     ? [
         `  <a class="detail-preview-stage" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}">`,
         `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
-        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" decoding="async" />`,
+        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" decoding="async" fetchpriority="high" />`,
         '  </a>'
       ]
     : [];
@@ -1278,6 +1278,7 @@ const projectHeadMeta = (project) => {
     title: project.title,
     description,
     ogImage: `${SITE}/og/project-${project.slug}.jpg`,
+    preloadImage: project.preview && project.demoUrl ? project.preview : null,
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -1366,7 +1367,10 @@ const withDetailHead = (html, meta) => {
     [/(<meta name="twitter:description" content=")[^"]*(" \/>)/, (m, a, b) => `${a}${esc(meta.description)}${b}`],
     [
       /(<link rel="canonical" href=")[^"]*(" \/>)/,
-      (m, a, b) => `${a}${meta.canonical}${b}\n${alternates}`
+      (m, a, b) =>
+        `${a}${meta.canonical}${b}\n${alternates}${
+          meta.preloadImage ? `\n    <link rel="preload" as="image" href="${esc(meta.preloadImage)}" />` : ""
+        }`
     ],
     [
       /<script type="application\/ld\+json" data-seo-jsonld>[\s\S]*?<\/script>/,
