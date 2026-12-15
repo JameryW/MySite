@@ -819,24 +819,54 @@ const applyStoredFilter = (container) => {
   });
   return visible;
 };
+/* The listings and detail bodies are prerendered into the HTML (gen-seo), so
+   on boot app.js adopts the static DOM instead of replacing it: same markup,
+   no innerHTML churn, and the bilingual pairs keep switching language without
+   a re-render. `.reveal` is added to adopted cards so the scroll entrance
+   still runs (the observer is built after these calls). A container that was
+   JS-rendered (single language, no pairs) falls through to the render path. */
+/* ISO dates sort correctly with plain string comparison; localeCompare pays a
+   one-off ICU collation init (~50 ms at 4x CPU) for nothing on boot. */
+const byUpdatedDesc = (a, b) => {
+  const left = String(b.updated || b.date || "");
+  const right = String(a.updated || a.date || "");
+  return left < right ? -1 : left > right ? 1 : 0;
+};
+
+const adoptStatic = (container, expectedCount, revealSelector, requirePairs = true) => {
+  if (!container) return false;
+  if (container.dataset.adopted === "1") {
+    if (revealSelector) container.querySelectorAll(revealSelector).forEach((node) => node.classList.add("reveal"));
+    return true;
+  }
+  if (container.children.length !== expectedCount) return false;
+  if (requirePairs && !container.querySelector("[data-lang-zh]")) return false;
+  if (revealSelector) container.querySelectorAll(revealSelector).forEach((node) => node.classList.add("reveal"));
+  container.dataset.adopted = "1";
+  return true;
+};
+
 function renderNoteLibraries(instant = false) {
   if (homeNotesNode) {
-    homeNotesNode.innerHTML = siteData.notes
+    const homeNotes = siteData.notes
       .filter((note) => note.featured)
-      .sort((a, b) => String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || "")))
-      .slice(0, 4)
-      .map(noteCardMarkup)
-      .join("");
+      .sort(byUpdatedDesc)
+      .slice(0, 4);
+    if (!adoptStatic(homeNotesNode, homeNotes.length, ".note-card")) {
+      delete homeNotesNode.dataset.adopted;
+      homeNotesNode.innerHTML = homeNotes.map(noteCardMarkup).join("");
+    }
   }
   if (noteLibraryNode) {
     /* The essays index reads newest-first and leads with the latest essay,
        the way a print index opens with its featured piece. */
-    const essays = [...siteData.notes].sort((a, b) =>
-      String(b.updated || b.date || "").localeCompare(String(a.updated || a.date || ""))
-    );
-    noteLibraryNode.innerHTML = essays
-      .map((note, index) => (index === 0 ? essayLeadMarkup(note) : essayRowMarkup(note)))
-      .join("");
+    const essays = [...siteData.notes].sort(byUpdatedDesc);
+    if (!adoptStatic(noteLibraryNode, essays.length, ".essay-lead, .essay-row")) {
+      delete noteLibraryNode.dataset.adopted;
+      noteLibraryNode.innerHTML = essays
+        .map((note, index) => (index === 0 ? essayLeadMarkup(note) : essayRowMarkup(note)))
+        .join("");
+    }
     updateNoteCount(applyStoredFilter(noteLibraryNode));
   }
   updateLangToggleUI();
@@ -1156,6 +1186,8 @@ document.querySelectorAll(".nav a").forEach((link) => {
 const renderHomeSignals = () => {
   if (!homeSignalsNode) return;
   const nowItems = Array.isArray(siteData.profile && siteData.profile.now) ? siteData.profile.now : [];
+  if (adoptStatic(homeSignalsNode, nowItems.length, null)) return;
+  delete homeSignalsNode.dataset.adopted;
   homeSignalsNode.innerHTML = nowItems
     .map((item) => {
       const project = projectBySlug.get(item.slug);
@@ -1185,6 +1217,13 @@ const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(
 const renderHomeDemos = () => {
   if (!homeDemosNode) return;
   const demos = siteData.projects.filter((project) => project.demoUrl && project.preview);
+  if (adoptStatic(homeDemosNode, demos.length, ".demo-card")) {
+    homeDemosNode.querySelectorAll(".demo-card img").forEach((img, index) => {
+      if (demos[index]) img.alt = `${demos[index].title} — ${t("demo.shotAlt")}`;
+    });
+    return;
+  }
+  delete homeDemosNode.dataset.adopted;
   homeDemosNode.innerHTML = demos
     .map(
       (project) => `<a class="demo-card" href="${project.demoUrl}" target="_blank" rel="noreferrer">
@@ -1230,7 +1269,7 @@ function setupFilter(container, items, onFilter) {
   const sharedLabels = [...labelCounts.entries()]
     .filter(([, count]) => count >= 2)
     .map(([label]) => label)
-    .sort((a, b) => a.localeCompare(b));
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
   if (sharedLabels.length < 1) return;
 
@@ -1445,8 +1484,12 @@ const renderProjectDetail = (instant = false) => {
           <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" decoding="async" />
         </a>`
       : "";
-    projectDetailNode.setAttribute("aria-busy", "true");
-    projectDetailNode.innerHTML = `
+    if (adoptStatic(projectDetailNode, projectDetailNode.children.length, ".page-hero, .section-head, .track-card")) {
+      projectDetailNode.setAttribute("aria-busy", "false");
+    } else {
+      delete projectDetailNode.dataset.adopted;
+      projectDetailNode.setAttribute("aria-busy", "true");
+      projectDetailNode.innerHTML = `
       <section class="page-hero reveal${hasPreview ? " has-preview" : ""}">
         ${hasPreview ? `<div class="detail-hero-copy">${heroCopyMarkup}</div>${previewStageMarkup}` : heroCopyMarkup}
       </section>
@@ -1489,8 +1532,9 @@ const renderProjectDetail = (instant = false) => {
         previousHref: projectDetailHref,
         nextHref: projectDetailHref
        })}
-    `;
-    projectDetailNode.setAttribute("aria-busy", "false");
+      `;
+      projectDetailNode.setAttribute("aria-busy", "false");
+    }
     syncLangSeo();
   }
   updateLangToggleUI();
@@ -1559,8 +1603,12 @@ const renderNoteDetail = (instant = false) => {
         ])
       ]
     });
-    noteDetailNode.setAttribute("aria-busy", "true");
-    const essayFacts = [
+    if (adoptStatic(noteDetailNode, noteDetailNode.children.length, ".page-hero, .note-detail-meta, .essay-lens, .essay-lede-text, .essay-h2, .essay-point, .essay-build, .essay-rail, .pager-card")) {
+      noteDetailNode.setAttribute("aria-busy", "false");
+    } else {
+      delete noteDetailNode.dataset.adopted;
+      noteDetailNode.setAttribute("aria-busy", "true");
+      const essayFacts = [
       note.label ? [t("essays.topics"), note.label] : null,
       note.status ? [t("essays.status"), note.status] : null,
       note.timeframe ? [t("essays.timeframe"), note.timeframe] : null
@@ -1647,8 +1695,9 @@ const renderNoteDetail = (instant = false) => {
         </aside>
       </div>
       </article>
-    `;
-    noteDetailNode.setAttribute("aria-busy", "false");
+      `;
+      noteDetailNode.setAttribute("aria-busy", "false");
+    }
     syncLangSeo();
   }
   updateLangToggleUI();
@@ -1661,12 +1710,18 @@ renderNoteDetail();
 const renderProjectSurfaces = (instant = false) => {
   if (homeProjectsNode) {
     const featuredProjects = siteData.projects.filter((project) => project.featured);
-    homeProjectsNode.innerHTML = featuredProjects.map((project) => projectCardMarkup(project, "home")).join("");
+    if (!adoptStatic(homeProjectsNode, featuredProjects.length, ".work-card")) {
+      delete homeProjectsNode.dataset.adopted;
+      homeProjectsNode.innerHTML = featuredProjects.map((project) => projectCardMarkup(project, "home")).join("");
+    }
   }
   renderHomeSignals();
   renderHomeDemos();
   if (projectLibraryNode) {
-    projectLibraryNode.innerHTML = siteData.projects.map((project) => projectCardMarkup(project, "library")).join("");
+    if (!adoptStatic(projectLibraryNode, siteData.projects.length, ".repo-card")) {
+      delete projectLibraryNode.dataset.adopted;
+      projectLibraryNode.innerHTML = siteData.projects.map((project) => projectCardMarkup(project, "library")).join("");
+    }
   }
   if (showcaseNode) {
     const demoProjects = siteData.projects.filter((project) => project.demoUrl);
@@ -1682,7 +1737,9 @@ const renderProjectSurfaces = (instant = false) => {
         name: project.title
       }))
     });
-    showcaseNode.innerHTML = demoProjects.map((project) => {
+    if (!adoptStatic(showcaseNode, demoProjects.length, ".showcase-card")) {
+      delete showcaseNode.dataset.adopted;
+      showcaseNode.innerHTML = demoProjects.map((project) => {
       const previewMarkup = project.preview
         ? `<a class="showcase-preview" href="${project.demoUrl}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
           <span class="demo-bar"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
@@ -1707,13 +1764,16 @@ const renderProjectSurfaces = (instant = false) => {
           <a class="card-inline-link" href="${projectDetailHref(project)}">${t("cta.openDetail")}</a>
         </div>
       </article>
-    `;
-    }).join("");
+      `;
+      }).join("");
+    }
   }
   if (nowBuildingNode) {
     const nowItems = Array.isArray(siteData.profile && siteData.profile.now) ? siteData.profile.now : [];
-    nowBuildingNode.innerHTML = nowItems
-      .map((item, index) => {
+    if (!adoptStatic(nowBuildingNode, nowItems.length, ".about-now-row")) {
+      delete nowBuildingNode.dataset.adopted;
+      nowBuildingNode.innerHTML = nowItems
+        .map((item, index) => {
         const project = projectBySlug.get(item.slug);
         const href = project ? projectDetailHref(project) : "./projects.html";
         const demoHref = (project && project.demoUrl) || "";
@@ -1745,14 +1805,17 @@ const renderProjectSurfaces = (instant = false) => {
             </div>
           </div>
         </article>
-      `;
-      })
-      .join("");
+        `;
+        })
+        .join("");
+    }
   }
   if (projectLibraryNode) applyStoredFilter(projectLibraryNode);
   if (profileFocusNodes.length > 0) {
     const focusItems = Array.isArray(siteData.profile && siteData.profile.focus) ? siteData.profile.focus : [];
     profileFocusNodes.forEach((node) => {
+      if (adoptStatic(node, focusItems.length, null, false)) return;
+      delete node.dataset.adopted;
       node.innerHTML = focusItems.map((item) => `<span>${escapeHtml(item)}</span>`).join("");
     });
   }
@@ -2350,7 +2413,9 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
   const frameInterval = 1000 / 24; // cap at 24fps
   let isLight = document.documentElement.getAttribute("data-theme") === "light";
 
+  let particlesStarted = false;
   function wakeParticles() {
+    if (!particlesStarted) return;
     lastActivity = performance.now();
     if (!animId && !document.hidden) {
       lastFrame = 0;
@@ -2516,12 +2581,27 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
     }
   }
 
-  resizeCanvas();
-  createParticles();
-  animId = requestAnimationFrame(drawParticles);
+  /* Start after the page is usable: allocating the DPR-scaled canvas and
+     drawing the first frames during boot cost ~70 ms of main-thread time at
+     4x CPU on the home page, competing with LCP. Idle after load, or the
+     first pointer/scroll, starts it — whichever comes first. */
+  function startParticles() {
+    if (particlesStarted) return;
+    particlesStarted = true;
+    resizeCanvas();
+    createParticles();
+    lastActivity = performance.now();
+    animId = requestAnimationFrame(drawParticles);
+  }
+  function scheduleParticles() {
+    if ("requestIdleCallback" in window) requestIdleCallback(startParticles, { timeout: 1200 });
+    else setTimeout(startParticles, 200);
+  }
+  if (document.readyState === "complete") scheduleParticles();
+  else window.addEventListener("load", scheduleParticles, { once: true });
 
-  window.addEventListener("pointermove", wakeParticles, { passive: true });
-  window.addEventListener("scroll", wakeParticles, { passive: true });
+  window.addEventListener("pointermove", () => { startParticles(); wakeParticles(); }, { passive: true });
+  window.addEventListener("scroll", () => { startParticles(); wakeParticles(); }, { passive: true });
 
   /* Pause while the tab is hidden. Coming back counts as activity. */
   document.addEventListener("visibilitychange", () => {
@@ -2536,6 +2616,7 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
   /* Debounced resize */
   let resizeTimer;
   window.addEventListener("resize", () => {
+    if (!particlesStarted) return;
     cancelAnimationFrame(animId);
     animId = 0;
     clearTimeout(resizeTimer);
