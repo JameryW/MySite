@@ -377,6 +377,7 @@ const I18N = {
     "aria.breadcrumb": "面包屑导航",
     "aria.palette": "搜索面板",
     "aria.paletteResults": "搜索结果",
+    "aria.paletteInput": "搜索项目、随笔或页面",
     "aria.footerNav": "页脚导航",
     "footer.archive": "站点索引",
     "aria.theme": "切换主题",
@@ -553,6 +554,7 @@ const I18N = {
     "aria.breadcrumb": "Breadcrumb",
     "aria.palette": "Search dialog",
     "aria.paletteResults": "Search results",
+    "aria.paletteInput": "Search projects, essays and pages",
     "aria.footerNav": "Footer navigation",
     "footer.archive": "Archive",
     "aria.theme": "Toggle theme",
@@ -2024,18 +2026,11 @@ if (yearNodes.length > 0) {
    no-background-work budget. */
 if (clockNodes.length > 0) {
   const formatClock = () => {
-    let value;
-    try {
-      value = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Shanghai",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).format(new Date());
-    } catch (clockErr) {
-      const now = new Date();
-      value = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-    }
+    /* Asia/Shanghai is UTC+8 year-round (no DST), so shift the epoch and read
+       the HH:mm off the ISO string. Intl.DateTimeFormat would be the obvious
+       tool, but its first call pays an ICU init (~70 ms at 4x CPU) for the
+       same two digits. */
+    const value = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
     clockNodes.forEach((node) => {
       node.textContent = value;
     });
@@ -2061,10 +2056,17 @@ const updateScrollUI = () => {
 };
 
 let scrollTicking = false;
-/* At the top of the page there is nothing to update; reading scrollHeight here
-   would force a layout before first paint (browser scroll restoration can land
-   us mid-page, so only skip when we really are at the top). */
-if (window.scrollY > 0) updateScrollUI();
+/* Nothing to update at boot, and reading window.scrollY here (like scrollHeight)
+   flushes the first layout inside the JS task — even the guard's own read cost
+   80–140 ms at 4x CPU on the home page. Browser scroll restoration can land us
+   mid-page, so refresh the scroll UI once after load (layout exists by then)
+   and on bfcache restores; the first scroll covers everything else. */
+window.addEventListener("load", () => {
+  if (window.scrollY > 0) updateScrollUI();
+}, { once: true });
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) updateScrollUI();
+});
 window.addEventListener("scroll", () => {
   if (!scrollTicking) {
     scrollTicking = true;
