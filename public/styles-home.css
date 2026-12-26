@@ -316,11 +316,12 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1 / -1;
     grid-row: 2;
     gap: 0.1em;
-    /* The masthead line ("Jamery's Wild Agents") can carry a larger
-       size; the caps keep the English line under the 1200px frame until
-       1600px widens it to 1320px, with the 1600px step below allowing a
-       little more. Re-measure line counts before raising. */
-    font-size: clamp(3.2rem, 6.6vw, 5.8rem);
+    /* The masthead line ("Jamery's Wild Agents") is longer than the old
+       two-word title, so the desktop size is capped lower and row 3 gets
+       a clear gap: the old 6.6vw / 5.8rem scale put the title descenders
+       against the top of the demo reel on 1440–1600px screens. Re-measure
+       line counts and the title-to-preview gap before raising. */
+    font-size: clamp(2.8rem, 5vw, 4.6rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
   }
@@ -344,6 +345,7 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1;
     grid-row: 3;
     align-self: center;
+    margin-top: 20px;
     min-width: 0;
   }
   body[data-page="home"] .hero-tagline {
@@ -356,11 +358,6 @@ body[data-page="home"] .hero-actions .button.primary {
   }
   body[data-page="home"] .hero-actions {
     margin-top: 22px;
-  }
-}
-@media (min-width: 1600px) {
-  body[data-page="home"] .hero-copy h1 {
-    font-size: clamp(5.2rem, 6.6vw, 6.4rem);
   }
 }
 
@@ -696,6 +693,7 @@ body[data-page="home"] .hero-preview {
   body[data-page="home"] .hero-preview {
     grid-column: 2;
     grid-row: 3;
+    margin-top: 20px;
     align-self: start;
     width: auto;
     max-width: none;
