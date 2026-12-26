@@ -67,8 +67,10 @@ window.siteData = {
       "summary": "代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。",
       "summaryEn": "A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.",
       "demoUrl": "https://quant.jameryw.dev",
-      "preview": "./shots/quant-agent-v4.webp",
-      "previewLight": "./shots/quant-agent-light-v2.webp",
+      "preview": "./shots/quant-agent-zh-v1.webp",
+      "previewLight": "./shots/quant-agent-zh-light-v1.webp",
+      "previewEn": "./shots/quant-agent-en-v1.webp",
+      "previewLightEn": "./shots/quant-agent-en-light-v1.webp",
       "status": "Active research",
       "stack": [
         "Python",

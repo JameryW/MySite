@@ -135,7 +135,7 @@ body[data-page="home"] .hero-copy h1 {
   /* Cap in rem is tuned for the 18px root type scale: 3.1rem = 55.8px,
      the size the one-line hero title was designed at. At 3.5rem the title
      wrapped to two lines and the measured 60px shift came back. */
-  font-size: clamp(2.3rem, 4.1vw, 3.1rem);
+  font-size: var(--type-display);
   letter-spacing: -0.02em;
   text-shadow: none;
   display: flex;
@@ -316,12 +316,8 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1 / -1;
     grid-row: 2;
     gap: 0.1em;
-    /* The masthead line ("Jamery's Wild Agents") is longer than the old
-       two-word title, so the desktop size is capped lower and row 3 gets
-       a clear gap: the old 6.6vw / 5.8rem scale put the title descenders
-       against the top of the demo reel on 1440–1600px screens. Re-measure
-       line counts and the title-to-preview gap before raising. */
-    font-size: clamp(2.8rem, 5vw, 4.6rem);
+    /* One shared page-title scale (--type-display on :root); row 3 keeps
+       its 20px gap so the title descenders never touch the demo reel. */
     line-height: 1.04;
     letter-spacing: -0.03em;
   }
@@ -1415,7 +1411,6 @@ body[data-page="home"] .home-principles-compact > div p {
     padding: 16px 0 4px;
   }
   body[data-page="home"] .hero-copy h1 {
-    font-size: clamp(1.8rem, 4.3vw, 2.4rem);
     line-height: 1.1;
   }
   body[data-page="home"] .hero-actions {
@@ -1440,7 +1435,6 @@ body[data-page="home"] .home-principles-compact > div p {
   }
   body[data-page="home"] .hero-copy h1 {
     max-width: none;
-    font-size: clamp(1.85rem, 8.2vw, 2.6rem);
   }
   body[data-page="home"] .hero-tagline {
     margin-top: 10px;

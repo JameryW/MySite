@@ -659,9 +659,6 @@ body[data-page="about"] .about-now-row {
 /* Ease density before the hamburger takes over */
 @media (max-width: 1180px) and (min-width: 981px){
 /* Keep the About title + outline subtitle inside the narrower copy column. */
-  body[data-page="about"] .about-hero .page-title {
-    font-size: clamp(3rem, 6vw, 4.4rem);
-  }
 body[data-page="about"] .about-id-card {
     padding: 20px;
   }
@@ -723,7 +720,6 @@ body[data-page="about"] .about-page-actions .button {
      line at common widths. */
   body[data-page="about"] .about-hero .page-title {
     white-space: normal;
-    font-size: clamp(2.1rem, 9.6vw, 2.85rem);
   }
   body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
     font-size: 0.68em;

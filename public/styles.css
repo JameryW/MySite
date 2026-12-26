@@ -133,8 +133,11 @@ html[data-lang="en"] [data-lang-zh] {
   --font-mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
   /* Type scale — one value per role; the Type system block at the end of this
      file applies them. Keep new rules on these roles instead of new sizes. */
-  --type-display: clamp(3rem, 7.2vw, 5.2rem);
-  --type-hero: clamp(2.55rem, 5.4vw, 4.4rem);
+  /* One page-title scale for every H1 (home, listings, about, detail, 404):
+     72px at 1440, 33.3px at 390, capped at 4.6rem. --type-hero is kept as an
+     alias so existing detail rules resolve to the same size. */
+  --type-display: clamp(1.85rem, 5vw, 4.6rem);
+  --type-hero: clamp(1.85rem, 5vw, 4.6rem);
   --type-h2: clamp(2.2rem, 4.6vw, 3.4rem);
   --type-h3: clamp(1.45rem, 2.6vw, 1.95rem);
   --type-lead: 1.14rem;
@@ -2107,7 +2110,6 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
 [data-project-detail] .page-title,
 [data-note-detail] .page-title {
   max-width: 100%;
-  font-size: clamp(2.55rem, 5.4vw, 4.4rem);
   letter-spacing: -0.02em;
   line-height: 1.02;
   overflow-wrap: normal;
@@ -2115,11 +2117,7 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
   hyphens: none;
   text-wrap: balance;
 }
-[data-project-detail] .page-title.is-medium {
-  font-size: clamp(2.35rem, 4.8vw, 3.85rem);
-}
 [data-project-detail] .page-title.is-long {
-  font-size: clamp(1.95rem, 3.8vw, 2.95rem);
   letter-spacing: -0.025em;
 }
 [data-project-detail] .page-title > span:not([data-lang-zh]):not([data-lang-en]),
@@ -3015,7 +3013,7 @@ body[data-page="archive"] {
 }
 .archive-head h1 {
   max-width: none;
-  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-size: var(--type-display);
 }
 .archive-head .page-lead {
   margin-top: 12px;
@@ -5544,7 +5542,6 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero {
 
 body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-title {
   max-width: none;
-  font-size: clamp(2.9rem, 6.4vw, 4.6rem);
   letter-spacing: -0.02em;
 }
 
@@ -5975,7 +5972,6 @@ body[data-page="home"] .hero-console::after,
    identical at 1440/1024/390. Do not reintroduce a `ch` cap here. */
 [data-note-detail] .essay-title {
   max-width: none;
-  font-size: clamp(2.15rem, 4.4vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -6519,10 +6515,6 @@ body[data-page="home"] .hero-console::after,
     padding: 30px 0 14px;
   }
 
-  body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-title {
-    font-size: clamp(2.6rem, 12vw, 3.4rem);
-  }
-
   .essay-lead {
     padding: 24px 22px 24px;
     border-radius: 22px;
@@ -6588,10 +6580,6 @@ body[data-page="home"] .hero-console::after,
 
   [data-note-detail] .essay-hero {
     padding: 26px 0 18px;
-  }
-
-  [data-note-detail] .essay-title {
-    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
   }
 
   [data-note-detail] .essay-title > span:not([data-lang-zh]):not([data-lang-en]) {
