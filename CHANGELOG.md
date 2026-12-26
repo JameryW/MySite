@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Homepage first glance: the hero becomes a full-width masthead.** From 1081px the h1 spans the whole frame (`clamp(3rem, 5.2vw, 4.5rem)`, 4.85rem cap from 1600px) with the brand line above and a white→cyan→lime gradient on the title (ink→teal→olive in light), while the lower stage pairs the tagline + CTAs with the signal console. `.hero-copy` dissolves into the grid (`display: contents`); a new `.hero-lower` wrapper in `index.html` keeps the ≤1080px flex stage pixel-identical via `display: contents` there. The title cap is bounded by the English one-line fit: measured loaded/fallback hero, h1, title, console and work-top geometry are identical at 1081/1280/1440/1500/1560/1599/1600/1700/1800/1920/2560 and 390 zh+en (title ink widths differ by 6–23px only; no line-count flips). The hero radar moved from `.home-hero::before` to a fixed `.hero-radar` wrapper whose `::before` rotates slowly (36s, transform-only, paused under `prefers-reduced-motion`, touch and hidden tabs; wrapper `overflow: hidden` keeps the rotated layer out of scrollWidth), with stronger rings/wedge. Bumps home v30 and SW cache `mysite-v272`
+
+### Changed
+
 - **Visual follow-up: data-driven detail polish.** About timeline rows now carry the project's ghost code (`A1` / `E5`, from `staticAboutNowRow` and the `app.js` renderer), filling the empty right column the same way the project cards do. Project detail's five highlight cards now lead with a two-column "内核分层" card instead of widening the last orphan (2 + 3 editorial grid). The preview stage gets a hover/focus ↗ chip and owns `view-transition-name: project-preview`, so a Showcase card's screenshot morphs into the detail preview (the click handler assigns it to `.showcase-preview` and clears it on `pageshow`). A faint lit top edge is applied to the main card family, and mobile footer links get a 40px tap height. Bumps styles v197, about v15, app v136 and SW cache `mysite-v271`
 
 ### Changed
