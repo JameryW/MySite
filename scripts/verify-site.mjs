@@ -810,9 +810,10 @@ const activeReelSlides = (homeReelBlock.match(/class="hero-reel-slide is-active"
 if (activeReelSlides !== 1) {
   homeProblem.push(`index.html: home-reel ships ${activeReelSlides} active slides, expected 1`);
 }
-const reelImages = (homeReelBlock.match(/<img src="\.\/shots\/[^"]+"[^>]*width="800" height="500"/g) || []).length;
-if (reelImages !== demoProjectsWithPreview.length) {
-  homeProblem.push(`index.html: home-reel ships ${reelImages} real screenshot images, expected ${demoProjectsWithPreview.length}`);
+const expectedReelImages = demoProjectsWithPreview.length + demoProjectsWithPreview.filter((project) => project.previewLight).length;
+const reelImages = (homeReelBlock.match(/<img class="theme-shot/g) || []).length;
+if (reelImages !== expectedReelImages) {
+  homeProblem.push(`index.html: home-reel ships ${reelImages} real screenshot images, expected ${expectedReelImages}`);
 }
 if (/hero-reel-scene/.test(homeReelBlock)) {
   homeProblem.push("index.html: home-reel still ships a scene overlay instead of the demo screenshot");
@@ -912,6 +913,10 @@ const previewProjects = (siteData.projects || []).filter((project) => project.pr
 for (const project of previewProjects) {
   const rel = String(project.preview).replace(/^\.\//, "");
   if (!existsSync(join(PUBLIC, rel))) previewProblems.push(`${project.slug}: missing ${project.preview}`);
+  if (project.previewLight) {
+    const lightRel = String(project.previewLight).replace(/^\.\//, "");
+    if (!existsSync(join(PUBLIC, lightRel))) previewProblems.push(`${project.slug}: missing ${project.previewLight}`);
+  }
   if (!project.demoUrl) previewProblems.push(`${project.slug}: has preview but no demoUrl`);
 }
 for (const project of siteData.projects || []) {
@@ -920,7 +925,8 @@ for (const project of siteData.projects || []) {
 if (previewProblems.length > 0) {
   fail(`demo previews: ${previewProblems.join("; ")}`);
 } else {
-  pass(`demo previews: ${previewProjects.length} screenshot(s) shipped and paired with a demo URL`);
+  const lightShots = previewProjects.filter((project) => project.previewLight).length;
+  pass(`demo previews: ${previewProjects.length} dark screenshot(s) + ${lightShots} light variant(s) shipped and paired with demo URLs`);
 }
 
 /* 17. Social previews: every page advertises its own 1200x630 JPEG and the

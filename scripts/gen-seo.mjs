@@ -527,7 +527,7 @@ const projectHero = (project) => {
     ? [
         `  <a class="detail-preview-stage" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}">`,
         `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
-        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" decoding="async" fetchpriority="high" />`,
+        ...previewShotLines(project, { alt: `${project.title} — ${I18N.zh["demo.shotAlt"]}`, priority: true }).map((line) => `    ${line}`),
         '  </a>'
       ]
     : [];
@@ -728,6 +728,14 @@ const showcaseIndexEnd = "<!-- gen:showcase-index end -->";
 const showcaseIndexIndent = " ".repeat(12);
 const demoProjects = projects.filter((project) => project.demoUrl);
 const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+const previewShotLines = (project, { alt = "", priority = false } = {}) => {
+  const loadingAttrs = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  const altAttr = alt ? ` alt="${esc(alt)}"` : ' alt=""';
+  const make = (kind, src) =>
+    `<img class="theme-shot${kind ? ` theme-shot-${kind}` : ""}" src="${esc(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`;
+  if (!project.previewLight) return [make("", project.preview)];
+  return [make("dark", project.preview), make("light", project.previewLight)];
+};
 
 const staticShowcaseCard = (project) => {
   const summary = oneLine(project.summary);
@@ -736,7 +744,7 @@ const staticShowcaseCard = (project) => {
     ? [
         `  <a class="showcase-preview" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">`,
         `    <span class="demo-bar"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
-        `    <img src="${esc(project.preview)}" alt="" width="800" height="500" loading="lazy" decoding="async" />`,
+        ...previewShotLines(project).map((line) => `    ${line}`),
         `  </a>`
       ].join("\n")
     : null;
@@ -844,8 +852,7 @@ const staticHeroReel = () => {
   const first = demos[0];
   const slides = demos
     .map((project, index) => {
-      const priority = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
-      const visual = `<img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" ${priority} decoding="async" />`;
+      const visual = previewShotLines(project, { alt: `${project.title} — ${I18N.zh["demo.shotAlt"]}`, priority: index === 0 }).join("\n");
       return [
         `<a class="hero-reel-slide${index === 0 ? " is-active" : ""}" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — live demo" data-title="${esc(project.title)}" data-host="${esc(demoHost(project.demoUrl))}"${
           index === 0 ? "" : ' aria-hidden="true" tabindex="-1"'
@@ -927,7 +934,7 @@ const staticHomeDemo = (project) => [
   `<a class="demo-card" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer">`,
   `  <span class="demo-frame">`,
   `    <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${esc(demoHost(project.demoUrl))}</span></span>`,
-  `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`,
+  ...previewShotLines(project, { alt: `${project.title} — ${I18N.zh["demo.shotAlt"]}` }).map((line) => `    ${line}`),
   `  </span>`,
   `  <span class="demo-meta">`,
   `    <span class="demo-title">${esc(project.title)}</span>`,
@@ -1364,7 +1371,7 @@ const projectHeadMeta = (project) => {
     title: project.title,
     description,
     ogImage: `${SITE}/og/project-${project.slug}.jpg`,
-    preloadImage: project.preview && project.demoUrl ? project.preview : null,
+    preloadImages: project.preview && project.demoUrl ? [project.preview, ...(project.previewLight ? [project.previewLight] : [])] : [],
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -1455,7 +1462,7 @@ const withDetailHead = (html, meta) => {
       /(<link rel="canonical" href=")[^"]*(" \/>)/,
       (m, a, b) =>
         `${a}${meta.canonical}${b}\n${alternates}${
-          meta.preloadImage ? `\n    <link rel="preload" as="image" href="${esc(meta.preloadImage)}" />` : ""
+          (meta.preloadImages || []).map((src) => `\n    <link rel="preload" as="image" href="${esc(src)}" />`).join("")
         }`
     ],
     [

@@ -1293,13 +1293,24 @@ const renderHomeSignals = () => {
    Images are 800x500 WebP (~25 KB each), lazy and dimension-declared so they
    cannot shift the layout. */
 const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+const previewShotMarkup = (project, { alt = "", priority = false } = {}) => {
+  const loadingAttrs = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  const altAttr = alt ? ` alt="${escapeHtml(alt)}"` : ' alt=""';
+  const make = (kind, src) =>
+    `<img class="theme-shot${kind ? ` theme-shot-${kind}` : ""}" src="${escapeHtml(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`;
+  if (!project.previewLight) return make("", project.preview);
+  return [make("dark", project.preview), make("light", project.previewLight)].join("\n");
+};
 
 const renderHomeDemos = () => {
   if (!homeDemosNode) return;
   const demos = siteData.projects.filter((project) => project.demoUrl && project.preview);
   if (adoptStatic(homeDemosNode, demos.length, ".demo-card")) {
-    homeDemosNode.querySelectorAll(".demo-card img").forEach((img, index) => {
-      if (demos[index]) img.alt = `${demos[index].title} — ${t("demo.shotAlt")}`;
+    homeDemosNode.querySelectorAll(".demo-card").forEach((card, index) => {
+      if (!demos[index]) return;
+      card.querySelectorAll("img").forEach((img) => {
+        img.alt = `${demos[index].title} — ${t("demo.shotAlt")}`;
+      });
     });
     return;
   }
@@ -1309,7 +1320,7 @@ const renderHomeDemos = () => {
       (project) => `<a class="demo-card" href="${project.demoUrl}" target="_blank" rel="noreferrer">
         <span class="demo-frame">
           <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
-          <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" loading="lazy" decoding="async" />
+          ${previewShotMarkup(project, { alt: project.title + " — " + t("demo.shotAlt") })}
         </span>
         <span class="demo-meta">
           <span class="demo-title">${escapeHtml(project.title)}</span>
@@ -1568,7 +1579,7 @@ const renderProjectDetail = (instant = false) => {
     const previewStageMarkup = hasPreview
       ? `<a class="detail-preview-stage" href="${project.demoUrl}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} — ${t("demo.shotAlt")}">
           <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
-          <img src="${project.preview}" alt="${escapeHtml(project.title)} — ${t("demo.shotAlt")}" width="800" height="500" decoding="async" fetchpriority="high" />
+          ${previewShotMarkup(project, { alt: project.title + " — " + t("demo.shotAlt"), priority: true })}
         </a>`
       : "";
     if (adoptStatic(projectDetailNode, projectDetailNode.children.length, ".page-hero, .section-head, .track-card")) {
@@ -1830,7 +1841,7 @@ const renderProjectSurfaces = (instant = false) => {
       const previewMarkup = project.preview
         ? `<a class="showcase-preview" href="${project.demoUrl}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
           <span class="demo-bar"><i></i><i></i><i></i><span class="demo-host">${escapeHtml(demoHost(project.demoUrl))}</span></span>
-          <img src="${project.preview}" alt="" width="800" height="500" loading="lazy" decoding="async" />
+          ${previewShotMarkup(project)}
         </a>`
         : "";
       return `

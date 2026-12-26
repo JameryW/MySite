@@ -126,7 +126,7 @@ html[data-lang="en"] [data-lang-zh] {
   --line: rgba(162, 176, 255, 0.18);
   --cyan: #6cf2ff;
   --pink: #ff4fd8;
-  --lime: #d8ff62;
+  --lime: #9ff5d5;
   --shadow: 0 22px 64px rgba(2, 5, 16, 0.46);
   --font-sans: "Space Grotesk", "Space Grotesk Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-display: "Syne", "Syne Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
@@ -156,18 +156,18 @@ html[data-lang="en"] [data-lang-zh] {
   --line: rgba(15, 23, 42, 0.1);
   --cyan: #0891b2;
   --pink: #c026a0;
-  --lime: #5a8a00;
+  --lime: #0d9488;
   --shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
-  --lime-text: #3f6b00;
+  --lime-text: #0f6b5c;
   --cyan-text: #0b6f8c;
 }
 [data-theme="light"] body {
   background:
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(14, 116, 144, 0.08), transparent 62%),
-    radial-gradient(circle at 12% 16%, rgba(79, 70, 229, 0.055), transparent 28%),
-    radial-gradient(circle at 88% 10%, rgba(8, 145, 178, 0.055), transparent 26%),
-    radial-gradient(circle at 50% 92%, rgba(37, 99, 235, 0.03), transparent 32%),
-    linear-gradient(180deg, #f1f4fa 0%, #e8edf6 45%, #f0f3f9 100%);
+    radial-gradient(ellipse 82% 48% at 50% -12%, rgba(45, 212, 191, 0.14), transparent 64%),
+    radial-gradient(circle at 10% 18%, rgba(251, 146, 60, 0.10), transparent 30%),
+    radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 28%),
+    radial-gradient(circle at 55% 92%, rgba(16, 185, 129, 0.06), transparent 34%),
+    linear-gradient(180deg, #f3f5fa 0%, #eaf1f6 48%, #f4f2ee 100%);
 }
 [data-theme="light"] .noise { opacity: 0.03; }
 [data-theme="light"] .topbar::before {
@@ -238,9 +238,9 @@ html[data-lang="en"] [data-lang-zh] {
 [data-theme="light"] .page-loader {
   background: var(--bg);
 }
-[data-theme="light"] .orb-a { background: rgba(79, 91, 224, 0.06); }
-[data-theme="light"] .orb-b { background: rgba(8, 145, 178, 0.055); }
-[data-theme="light"] .orb-c { background: rgba(37, 99, 235, 0.03); }
+[data-theme="light"] .orb-a { background: rgba(251, 146, 60, 0.07); }
+[data-theme="light"] .orb-b { background: rgba(8, 145, 178, 0.06); }
+[data-theme="light"] .orb-c { background: rgba(16, 185, 129, 0.045); }
 [data-theme="light"] h1 > span {
   -webkit-text-stroke: 2px rgba(10, 14, 26, 0.72);
   text-shadow: 0 0 18px rgba(8, 145, 178, 0.1);
@@ -379,9 +379,9 @@ html[data-lang="en"] [data-lang-zh] {
   box-shadow: 0 16px 42px rgba(15, 23, 42, 0.09), 0 0 16px rgba(8, 145, 178, 0.08);
 }
 [data-theme="light"] .showcase-demo-badge {
-  border-color: rgba(90, 138, 0, 0.25);
-  background: rgba(90, 138, 0, 0.08);
-  /* --lime (#5a8a00) is 3.75:1 on the light card — below AA for 11.5px text.
+  border-color: rgba(13, 148, 136, 0.25);
+  background: rgba(13, 148, 136, 0.08);
+  /* --lime (#0d9488) is 3.75:1 on the light card — below AA for 11.5px text.
      The shared light-theme rule above already sets --lime-text; this later
      duplicate was silently overriding it. */
   color: var(--lime-text);
@@ -501,7 +501,7 @@ html[data-lang="en"] [data-lang-zh] {
 :where(a, button, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
-  box-shadow: 0 0 18px rgba(216, 255, 98, 0.35);
+  box-shadow: 0 0 18px rgba(159, 245, 213, 0.35);
   border-radius: 4px;
 }
 #main-content:focus {
@@ -534,11 +534,11 @@ body {
   font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(ellipse 90% 52% at 50% -12%, rgba(86, 172, 255, 0.18), transparent 64%),
-    radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.12), transparent 29%),
-    radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.11), transparent 27%),
-    radial-gradient(circle at 50% 90%, rgba(72, 144, 255, 0.06), transparent 33%),
-    linear-gradient(180deg, #050816 0%, #070c1b 46%, #03060f 100%);
+    radial-gradient(ellipse 86% 48% at 50% -12%, rgba(86, 172, 255, 0.10), transparent 62%),
+    radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.07), transparent 28%),
+    radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.065), transparent 26%),
+    radial-gradient(circle at 50% 90%, rgba(72, 144, 255, 0.035), transparent 32%),
+    linear-gradient(180deg, #050810 0%, #070b15 48%, #03060d 100%);
 }
 ::selection {
   background: rgba(108, 242, 255, 0.3);
@@ -748,21 +748,21 @@ so the decor survives that regime change. */
   left: -8vw;
   width: 280px;
   height: 280px;
-  background: rgba(82, 118, 255, 0.16);
+  background: rgba(82, 118, 255, 0.11);
 }
 .orb-b {
   right: -6vw;
   top: 35vh;
   width: 340px;
   height: 340px;
-  background: rgba(64, 204, 220, 0.11);
+  background: rgba(64, 204, 220, 0.075);
 }
 .orb-c {
   right: 12vw;
   bottom: -10vh;
   width: 260px;
   height: 260px;
-  background: rgba(72, 140, 255, 0.065);
+  background: rgba(72, 140, 255, 0.04);
 }
 /* Default orb intensity is quiet; home boosts in styles-home.css. */
 .orb-a,
@@ -908,10 +908,10 @@ a {
   content: "";
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 8px rgba(216, 255, 98, 0.55);
+  box-shadow: 0 0 8px rgba(159, 245, 213, 0.55);
 }
 [data-theme="light"] .topbar-status::before {
-  box-shadow: 0 0 6px rgba(90, 138, 0, 0.35);
+  box-shadow: 0 0 6px rgba(13, 148, 136, 0.35);
 }
 .topbar-link {
   color: var(--text);
@@ -1122,8 +1122,8 @@ body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { conte
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-shadow:
-    0 0 8px rgba(216, 255, 98, 0.18),
-    0 0 16px rgba(216, 255, 98, 0.08);
+    0 0 8px rgba(159, 245, 213, 0.18),
+    0 0 16px rgba(159, 245, 213, 0.08);
 }
 /* Page-hero eyebrow pill (same treatment as the home hero eyebrow) */
 .page-hero .eyebrow {
@@ -1132,15 +1132,15 @@ body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { conte
   justify-self: start;
   max-width: 100%;
   padding: 9px 16px;
-  border: 1px solid rgba(216, 255, 98, 0.32);
+  border: 1px solid rgba(159, 245, 213, 0.32);
   border-radius: 999px;
-  background: rgba(216, 255, 98, 0.07);
+  background: rgba(159, 245, 213, 0.07);
   font-size: 0.74rem;
   letter-spacing: 0.18em;
 }
 [data-theme="light"] .page-hero .eyebrow {
-  border-color: rgba(90, 138, 0, 0.38);
-  background: rgba(90, 138, 0, 0.08);
+  border-color: rgba(13, 148, 136, 0.38);
+  background: rgba(13, 148, 136, 0.08);
 }
 h1,
 h2,
@@ -1362,7 +1362,7 @@ h3 {
 }
 .button.primary {
   color: #031018;
-  background: linear-gradient(120deg, #7df3ff 0%, #b6f7dd 48%, #d8ff62 100%);
+  background: linear-gradient(120deg, #7df3ff 0%, #b6f7dd 48%, #9ff5d5 100%);
   box-shadow:
     0 12px 30px rgba(108, 242, 255, 0.22),
     0 2px 10px rgba(2, 5, 16, 0.25),
@@ -1388,7 +1388,7 @@ h3 {
 }
 [data-theme="light"] .button.primary {
   color: #061018;
-  background: linear-gradient(135deg, #8fe8ff 0%, #b8f36b 55%, #d8ff62 100%);
+  background: linear-gradient(135deg, #8fe8ff 0%, #b8f5e8 55%, #9ff5d5 100%);
   box-shadow:
     0 12px 28px rgba(8, 145, 178, 0.18),
     0 0 16px rgba(8, 145, 178, 0.1),
@@ -1398,7 +1398,7 @@ h3 {
   box-shadow:
     0 14px 34px rgba(8, 145, 178, 0.22),
     0 0 24px rgba(8, 145, 178, 0.14),
-    0 0 36px rgba(90, 138, 0, 0.08),
+    0 0 36px rgba(13, 148, 136, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 [data-theme="light"] .button.secondary {
@@ -1489,7 +1489,7 @@ main {
   height: auto;
   padding-right: 10px;
   content: counter(section, decimal-leading-zero);
-  border-right: 1px solid rgba(216, 255, 98, 0.42);
+  border-right: 1px solid rgba(159, 245, 213, 0.42);
   border-radius: 0;
   background: none;
   color: var(--cyan);
@@ -1502,7 +1502,7 @@ main {
 }
 [data-theme="light"] .section-head .section-kicker::before,
 [data-theme="light"] .about-contact .section-kicker::before {
-  border-right-color: rgba(90, 138, 0, 0.4);
+  border-right-color: rgba(13, 148, 136, 0.4);
   color: var(--cyan-text);
 }
 /* Detail sections have no kicker, so the index prefixes the heading. */
@@ -1598,7 +1598,7 @@ main {
 }
 .section-view-all:hover {
   color: var(--lime);
-  text-shadow: 0 0 14px rgba(216, 255, 98, 0.35);
+  text-shadow: 0 0 14px rgba(159, 245, 213, 0.35);
 }
 .section-view-all > span[aria-hidden="true"] {
   display: inline-block;
@@ -1744,7 +1744,7 @@ main {
   background: rgba(162, 176, 255, 0.3);
 }
 .demo-bar i:nth-child(1) { background: rgba(255, 79, 216, 0.55); }
-.demo-bar i:nth-child(2) { background: rgba(216, 255, 98, 0.55); }
+.demo-bar i:nth-child(2) { background: rgba(159, 245, 213, 0.55); }
 .demo-bar i:nth-child(3) { background: rgba(108, 242, 255, 0.55); }
 .demo-host {
   display: inline-flex;
@@ -1766,7 +1766,7 @@ main {
   content: "";
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 6px rgba(216, 255, 98, 0.55);
+  box-shadow: 0 0 6px rgba(159, 245, 213, 0.55);
 }
 [data-theme="light"] .demo-host::before {
   background: var(--lime-text);
@@ -1885,9 +1885,9 @@ main {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid rgba(216, 255, 98, 0.25);
+  border: 1px solid rgba(159, 245, 213, 0.25);
   border-radius: 999px;
-  background: rgba(216, 255, 98, 0.08);
+  background: rgba(159, 245, 213, 0.08);
   color: var(--lime);
   font-size: 0.8rem;
   font-weight: 700;
@@ -2345,8 +2345,8 @@ but let unbroken Latin tokens wrap and
 .note-card:focus-visible,
 .track-card:focus-visible {
   box-shadow:
-    0 0 0 2px rgba(216, 255, 98, 0.6),
-    0 0 24px rgba(216, 255, 98, 0.2);
+    0 0 0 2px rgba(159, 245, 213, 0.6),
+    0 0 24px rgba(159, 245, 213, 0.2);
 }
 .work-index {
   font-family: var(--font-display);
@@ -2434,7 +2434,7 @@ but let unbroken Latin tokens wrap and
 }
 .card-status-dot.live {
   background: var(--lime);
-  box-shadow: 0 0 8px rgba(216, 255, 98, 0.6);
+  box-shadow: 0 0 8px rgba(159, 245, 213, 0.6);
 }
 .card-status-dot.dev {
   background: var(--cyan);
@@ -2447,7 +2447,7 @@ but let unbroken Latin tokens wrap and
 /* Neon glow values are dark-theme only; light theme uses the darkened
    --lime/--cyan tokens so status dots stay readable on pale panels. */
 [data-theme="light"] .card-status-dot.live {
-  box-shadow: 0 0 8px rgba(90, 138, 0, 0.35);
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.35);
 }
 [data-theme="light"] .card-status-dot.dev {
   box-shadow: 0 0 6px rgba(8, 145, 178, 0.3);
@@ -5620,9 +5620,9 @@ body[data-page="home"] .hero-console::after,
   display: inline-flex;
   align-items: center;
   padding: 5px 11px;
-  border: 1px solid rgba(216, 255, 98, 0.35);
+  border: 1px solid rgba(159, 245, 213, 0.35);
   border-radius: 999px;
-  background: rgba(216, 255, 98, 0.08);
+  background: rgba(159, 245, 213, 0.08);
   color: var(--lime);
   font-size: var(--type-micro);
   font-weight: 700;
@@ -6082,10 +6082,10 @@ body[data-page="home"] .hero-console::after,
   flex: 0 0 22px;
   content: "";
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), rgba(216, 255, 98, 0.55));
+  background: linear-gradient(90deg, var(--cyan), rgba(159, 245, 213, 0.55));
 }
 [data-theme="light"] .essay-h2::before {
-  background: linear-gradient(90deg, var(--cyan-text), rgba(90, 138, 0, 0.5));
+  background: linear-gradient(90deg, var(--cyan-text), rgba(13, 148, 136, 0.5));
 }
 
 .essay-points {
@@ -6685,4 +6685,13 @@ body[data-page="home"] .hero-console::after,
     background: transparent !important;
     box-shadow: none !important;
   }
+}
+
+/* Theme-aware demo previews. data.js can pair the default dark shot (`preview`)
+   with a light shot (`previewLight`); CSS shows exactly one for the active
+   site theme, so the toggle switches screenshots without JS. A project with
+   only one shot renders a plain `.theme-shot` and stays visible in both. */
+html[data-theme="light"] .theme-shot-dark,
+html:not([data-theme="light"]) .theme-shot-light {
+  display: none !important;
 }

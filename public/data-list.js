@@ -46,6 +46,7 @@ window.siteData = {
       "summaryEn": "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
       "demoUrl": "https://xhs.jameryw.dev",
       "preview": "./shots/xhs-growth-agent-v3.webp",
+      "previewLight": "./shots/xhs-growth-agent-light-v1.webp",
       "status": "Active",
       "stack": [
         "LangGraph",

@@ -40,6 +40,7 @@ window.siteData = {
       href: "https://github.com/JameryW/XhsGrowthAgent",
       demoUrl: "https://xhs.jameryw.dev",
       preview: "./shots/xhs-growth-agent-v3.webp",
+      previewLight: "./shots/xhs-growth-agent-light-v1.webp",
       status: "Active",
       stack: ["LangGraph", "Kernel Runtime", "Python", "Vue 3", "hy-memory"],
       timeframe: "2026–now",
