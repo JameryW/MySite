@@ -353,6 +353,47 @@ body[data-page="about"] .about-now-row:hover::after {
 [data-theme="light"] body[data-page="about"] .about-now-row::after {
   color: var(--cyan-text);
 }
+/* Ghost project code on the right of each timeline row: fills the empty
+   column with the same A1/E5 language the work cards use. */
+body[data-page="about"] .about-now-code {
+  position: absolute;
+  top: 50%;
+  right: 42px;
+  z-index: 0;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.4vw, 3.8rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.16);
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+  transition: -webkit-text-stroke-color 200ms ease, text-shadow 200ms ease;
+}
+body[data-page="about"] .about-now-row:hover .about-now-code {
+  -webkit-text-stroke-color: rgba(108, 242, 255, 0.5);
+  text-shadow: 0 0 24px rgba(108, 242, 255, 0.14);
+}
+[data-theme="light"] body[data-page="about"] .about-now-code {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
+}
+[data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.58);
+  text-shadow: none;
+}
+body[data-page="about"] .about-now-row > .about-now-row-meta,
+body[data-page="about"] .about-now-row > .about-now-row-body {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1099px) {
+  body[data-page="about"] .about-now-code {
+    display: none;
+  }
+}
 [data-theme="light"] body[data-page="about"] .about-now-row:hover {
   background: linear-gradient(90deg, rgba(8, 145, 178, 0.05), transparent 72%);
 }
@@ -756,6 +797,13 @@ body[data-page="about"] .about-now-row:hover,
 body[data-page="about"] .about-now-row:hover::after {
     opacity: 0;
     transform: translate(-6px, -50%);
+  }
+body[data-page="about"] .about-now-row:hover .about-now-code {
+    -webkit-text-stroke-color: rgba(108, 242, 255, 0.16);
+    text-shadow: none;
+  }
+[data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
+    -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
   }
 body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);

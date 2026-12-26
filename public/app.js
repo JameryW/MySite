@@ -169,12 +169,18 @@ document.addEventListener("click", (e) => {
    detail (pager/related cards) clears the page's own heading first so the
    name stays unique; pageshow resets inline overrides after bfcache restores. */
 let vtActive = null;
+let vtPreview = null;
 const vtOwnSelector = "[data-note-detail] .essay-title, [data-project-detail] .page-title";
+const vtOwnPreviewSelector = "[data-project-detail] .detail-preview-stage";
 const clearVtNames = () => {
   if (vtActive) vtActive.style.viewTransitionName = "";
   vtActive = null;
   const own = document.querySelector(vtOwnSelector);
   if (own) own.style.viewTransitionName = "";
+  if (vtPreview) vtPreview.style.viewTransitionName = "";
+  vtPreview = null;
+  const ownPreview = document.querySelector(vtOwnPreviewSelector);
+  if (ownPreview) ownPreview.style.viewTransitionName = "";
 };
 document.addEventListener("click", (e) => {
   if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -192,6 +198,20 @@ document.addEventListener("click", (e) => {
   if (own && own !== title) own.style.viewTransitionName = "none";
   title.style.viewTransitionName = name;
   vtActive = title;
+  /* Showcase card → project detail: the screenshot itself flies into the
+     detail preview stage. The new page owns project-preview statically; the
+     clicked card's preview takes the name for the old snapshot. */
+  if (href.indexOf("project.html?slug=") !== -1) {
+    const card = link.closest(".showcase-card");
+    const preview = card ? card.querySelector(".showcase-preview") : null;
+    if (preview) {
+      if (vtPreview && vtPreview !== preview) vtPreview.style.viewTransitionName = "";
+      const ownPreview = document.querySelector(vtOwnPreviewSelector);
+      if (ownPreview && ownPreview !== preview) ownPreview.style.viewTransitionName = "none";
+      preview.style.viewTransitionName = "project-preview";
+      vtPreview = preview;
+    }
+  }
 });
 window.addEventListener("pageshow", clearVtNames);
 
@@ -1826,9 +1846,11 @@ const renderProjectSurfaces = (instant = false) => {
         const demoHref = (project && project.demoUrl) || "";
         const order = String(index + 1).padStart(2, "0");
         const label = (project && project.label) || item.code || "Now";
+        const projectCode = (project && project.code) || "";
         const beat = siteLang === "en" ? item.beatEn || item.beat : item.beat;
         return `
         <article class="about-now-row reveal">
+          ${projectCode ? `<span class="about-now-code" aria-hidden="true">${escapeHtml(projectCode)}</span>` : ""}
           <div class="about-now-row-meta">
             <span class="about-now-index">${order}</span>
             ${item.when ? `<span class="about-now-when">${escapeHtml(item.when)}</span>` : ""}

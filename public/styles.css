@@ -21,8 +21,12 @@
 [data-project-detail] .page-title {
   view-transition-name: project-title;
 }
+[data-project-detail] .detail-preview-stage {
+  view-transition-name: project-preview;
+}
 ::view-transition-group(essay-title),
-::view-transition-group(project-title) {
+::view-transition-group(project-title),
+::view-transition-group(project-preview) {
   animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1668,6 +1672,26 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+/* A faint lit top edge keeps the card family legible against the dark
+   canvas; each card's hover rule still owns the full border. */
+.work-card,
+.repo-card,
+.note-card,
+.track-card,
+.showcase-card,
+.demo-card,
+.essay-lead {
+  border-top-color: rgba(108, 242, 255, 0.26);
+}
+[data-theme="light"] .work-card,
+[data-theme="light"] .repo-card,
+[data-theme="light"] .note-card,
+[data-theme="light"] .track-card,
+[data-theme="light"] .showcase-card,
+[data-theme="light"] .demo-card,
+[data-theme="light"] .essay-lead {
+  border-top-color: rgba(8, 145, 178, 0.24);
+}
 .showcase-card {
   position: relative;
   display: flex;
@@ -1873,13 +1897,14 @@ main {
   align-items: stretch;
   gap: 18px;
 }
-/* Exactly five highlight cards: three columns so the last card spans two,
-instead of a lone orphan card and a dead half-row. */
+/* Exactly five highlight cards: three columns, with the lead card spanning
+two so the row reads as one featured point + supporting points, and the
+remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
 @media (min-width: 981px) {
 .build-track-grid:has(> .track-card:nth-child(5):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-.build-track-grid:has(> .track-card:nth-child(5):last-child) > .track-card:last-child {
+.build-track-grid:has(> .track-card:nth-child(5):last-child) > .track-card:first-child {
     grid-column: span 2;
   }
 }
@@ -1958,6 +1983,7 @@ instead of a lone orphan card and a dead half-row. */
   color: var(--cyan-text);
 }
 .detail-preview-stage {
+  position: relative;
   display: block;
   overflow: hidden;
   border: 1px solid rgba(108, 242, 255, 0.22);
@@ -1967,6 +1993,37 @@ instead of a lone orphan card and a dead half-row. */
     0 24px 64px rgba(2, 5, 16, 0.52),
     0 0 36px rgba(108, 242, 255, 0.09);
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.detail-preview-stage::after {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  content: "↗" / "";
+  border: 1px solid rgba(108, 242, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(5, 8, 22, 0.78);
+  color: var(--cyan);
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+.detail-preview-stage:hover::after,
+.detail-preview-stage:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+[data-theme="light"] .detail-preview-stage::after {
+  border-color: rgba(8, 145, 178, 0.38);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--cyan-text);
 }
 .detail-preview-stage:hover {
   transform: translateY(-3px);
@@ -4005,6 +4062,9 @@ html {
   body[data-page="about"] .about-contact-links a:hover {
     transform: none;
   }
+  .detail-preview-stage::after {
+    transition: none;
+  }
 }
 /* ── Animated Status Indicators ── */
 
@@ -4610,6 +4670,9 @@ h2 {
     justify-content: flex-start;
     gap: 4px 18px;
   }
+.footer-links a {
+    min-height: 40px;
+  }
 /* The home footer holds two groups (nav + socials); side by side they read as
    unrelated pairs (项目 next to 小红书), so stack them and rule them apart. */
 .footer-links--grouped {
@@ -4823,6 +4886,10 @@ html.page-hidden *::after {
     box-shadow:
       0 24px 64px rgba(2, 5, 16, 0.52),
       0 0 36px rgba(108, 242, 255, 0.09);
+  }
+.detail-preview-stage:hover::after {
+    opacity: 0;
+    transform: translateY(6px);
   }
 [data-theme="light"] .detail-preview-stage:hover {
     border-color: rgba(15, 23, 42, 0.12);

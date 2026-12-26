@@ -935,10 +935,12 @@ const staticAboutNowRow = (item, index) => {
   const demoHref = (project && project.demoUrl) || "";
   const order = String(index + 1).padStart(2, "0");
   const label = (project && project.label) || item.code || "Now";
+  const projectCode = (project && project.code) || "";
   const beat = item.beat || "";
   const beatEn = item.beatEn || beat;
   return [
     `<article class="about-now-row">`,
+    projectCode ? `  <span class="about-now-code" aria-hidden="true">${esc(projectCode)}</span>` : null,
     `  <div class="about-now-row-meta">`,
     `    <span class="about-now-index">${order}</span>`,
     item.when ? `    <span class="about-now-when">${esc(item.when)}</span>` : null,
