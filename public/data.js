@@ -79,7 +79,7 @@ window.siteData = {
       href: "https://github.com/JameryW/QuantAgent",
       sourcePrivate: true,
       demoUrl: "https://quant.jameryw.dev",
-      preview: "./shots/quant-agent.webp",
+      preview: "./shots/quant-agent-v2.webp",
       status: "Active research",
       stack: ["Python", "LLM", "Code-as-Policy", "SQLite", "Bandit"],
       timeframe: "2026–now",
