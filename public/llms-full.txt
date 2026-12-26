@@ -30,7 +30,7 @@ Canonical: https://www.jameryw.dev · Languages: zh (primary) + en · Generated 
 
 URL: https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 Status: Active · Timeframe: 2026–now · Role: Architect / Builder
-Published: 2026-05-31 · Updated: 2026-12-26
+Published: 2026-05-31 · Updated: 2026-12-27
 Stack: LangGraph, Kernel Runtime, Python, Vue 3, hy-memory
 
 Summary: 小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。
@@ -65,7 +65,7 @@ Outputs:
 
 URL: https://www.jameryw.dev/project.html?slug=quant-agent
 Status: Active research · Timeframe: 2026–now · Role: Architect / Builder
-Published: 2026-05-31 · Updated: 2026-12-26
+Published: 2026-05-31 · Updated: 2026-12-27
 Stack: Python, LLM, Code-as-Policy, SQLite, Bandit
 
 Summary: 代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。
@@ -161,7 +161,7 @@ Outputs:
 
 URL: https://www.jameryw.dev/project.html?slug=ultimate-coders
 Status: Active · Timeframe: 2026–now · Role: Architect / Builder
-Published: 2026-06-11 · Updated: 2026-12-26
+Published: 2026-06-11 · Updated: 2026-12-27
 Stack: Rust, Python, DAG, NATS, gRPC, Qdrant, WebRTC
 
 Summary: 通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。
