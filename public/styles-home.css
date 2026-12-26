@@ -308,7 +308,7 @@ body[data-page="home"] .hero-actions .button.primary {
     column-gap: clamp(28px, 3vw, 48px);
     row-gap: 0;
     align-items: start;
-    padding: 40px 0 28px;
+    padding: 28px 0 28px;
   }
   body[data-page="home"] .hero-copy {
     display: contents;

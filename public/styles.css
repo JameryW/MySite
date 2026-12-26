@@ -6695,3 +6695,20 @@ html[data-theme="light"] .theme-shot-dark,
 html:not([data-theme="light"]) .theme-shot-light {
   display: none !important;
 }
+
+/* Desktop page-head spacing (2026-12 feedback: the blank band under the
+   topbar felt too tall on PC). Trim the top padding of every page hero to
+   28px from 981px; mobile/tablet paddings above stay untouched. The notes
+   listing, note detail and project detail rules are listed explicitly so
+   their higher-specificity padding shorthands do not win. */
+@media (min-width: 981px) {
+  .page-hero,
+  body[data-page="projects"]:not(:has([data-project-detail])) .page-hero,
+  body[data-page="showcase"] .page-hero,
+  body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero,
+  [data-project-detail] .page-hero,
+  [data-note-detail] .essay-hero,
+  .note-detail-hero {
+    padding-top: 28px;
+  }
+}

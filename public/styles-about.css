@@ -824,3 +824,11 @@ body[data-page="about"] .about-now-row h3 a:hover,
     color: inherit;
   }
 }
+
+/* Desktop: match the other page heroes' trimmed top padding (see styles.css). */
+@media (min-width: 981px) {
+  body[data-page="about"] .page-hero,
+  body[data-page="about"] .about-hero {
+    padding-top: 28px;
+  }
+}
