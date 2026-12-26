@@ -38,7 +38,7 @@ body[data-page="home"] .hero-radar::before {
   border-radius: 50%;
   background:
     repeating-radial-gradient(circle at center, rgba(108, 242, 255, 0.22) 0 1px, transparent 1px 42px),
-    conic-gradient(from 200deg at 50% 50%, rgba(108, 242, 255, 0.28), transparent 21%, transparent 79%, rgba(255, 79, 216, 0.16));
+    conic-gradient(from 200deg at 50% 50%, rgba(108, 242, 255, 0.28), transparent 21%, transparent 79%, rgba(82, 126, 255, 0.16));
   -webkit-mask-image: radial-gradient(circle at center, black 16%, transparent 54%);
   mask-image: radial-gradient(circle at center, black 16%, transparent 54%);
   opacity: 0.9;
@@ -58,7 +58,7 @@ body[data-page="home"] .home-hero + .section {
 [data-theme="light"] body[data-page="home"] .hero-radar::before {
   background:
     repeating-radial-gradient(circle at center, rgba(8, 145, 178, 0.22) 0 1px, transparent 1px 42px),
-    conic-gradient(from 200deg at 50% 50%, rgba(8, 145, 178, 0.22), transparent 21%, transparent 79%, rgba(192, 38, 160, 0.08));
+    conic-gradient(from 200deg at 50% 50%, rgba(8, 145, 178, 0.22), transparent 21%, transparent 79%, rgba(59, 130, 246, 0.08));
   opacity: 0.5;
 }
 body[data-page="home"] .home-hero::after {

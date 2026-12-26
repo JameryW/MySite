@@ -163,11 +163,11 @@ html[data-lang="en"] [data-lang-zh] {
 }
 [data-theme="light"] body {
   background:
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(8, 145, 178, 0.1), transparent 62%),
-    radial-gradient(circle at 12% 16%, rgba(192, 38, 160, 0.07), transparent 27%),
-    radial-gradient(circle at 88% 10%, rgba(8, 145, 178, 0.08), transparent 25%),
-    radial-gradient(circle at 50% 92%, rgba(90, 138, 0, 0.05), transparent 32%),
-    linear-gradient(180deg, #f0f2f8 0%, #e8ecf5 45%, #f0f2f8 100%);
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(14, 116, 144, 0.08), transparent 62%),
+    radial-gradient(circle at 12% 16%, rgba(79, 70, 229, 0.055), transparent 28%),
+    radial-gradient(circle at 88% 10%, rgba(8, 145, 178, 0.055), transparent 26%),
+    radial-gradient(circle at 50% 92%, rgba(37, 99, 235, 0.03), transparent 32%),
+    linear-gradient(180deg, #f1f4fa 0%, #e8edf6 45%, #f0f3f9 100%);
 }
 [data-theme="light"] .noise { opacity: 0.03; }
 [data-theme="light"] .topbar::before {
@@ -238,9 +238,9 @@ html[data-lang="en"] [data-lang-zh] {
 [data-theme="light"] .page-loader {
   background: var(--bg);
 }
-[data-theme="light"] .orb-a { background: rgba(192, 38, 160, 0.08); }
-[data-theme="light"] .orb-b { background: rgba(8, 145, 178, 0.06); }
-[data-theme="light"] .orb-c { background: rgba(90, 138, 0, 0.05); }
+[data-theme="light"] .orb-a { background: rgba(79, 91, 224, 0.06); }
+[data-theme="light"] .orb-b { background: rgba(8, 145, 178, 0.055); }
+[data-theme="light"] .orb-c { background: rgba(37, 99, 235, 0.03); }
 [data-theme="light"] h1 > span {
   -webkit-text-stroke: 2px rgba(10, 14, 26, 0.72);
   text-shadow: 0 0 18px rgba(8, 145, 178, 0.1);
@@ -534,11 +534,11 @@ body {
   font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(ellipse 90% 52% at 50% -12%, rgba(108, 242, 255, 0.16), transparent 62%),
-    radial-gradient(circle at 13% 16%, rgba(255, 79, 216, 0.14), transparent 27%),
-    radial-gradient(circle at 87% 10%, rgba(108, 242, 255, 0.12), transparent 25%),
-    radial-gradient(circle at 50% 90%, rgba(216, 255, 98, 0.07), transparent 32%),
-    linear-gradient(180deg, #050816 0%, #070b1b 45%, #04060f 100%);
+    radial-gradient(ellipse 90% 52% at 50% -12%, rgba(86, 172, 255, 0.18), transparent 64%),
+    radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.12), transparent 29%),
+    radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.11), transparent 27%),
+    radial-gradient(circle at 50% 90%, rgba(72, 144, 255, 0.06), transparent 33%),
+    linear-gradient(180deg, #050816 0%, #070c1b 46%, #03060f 100%);
 }
 ::selection {
   background: rgba(108, 242, 255, 0.3);
@@ -689,7 +689,7 @@ body::after {
   width: 1.5px;
   height: 140px;
   border-radius: 2px;
-  background: linear-gradient(180deg, transparent, rgba(108, 242, 255, 0.22), rgba(255, 79, 216, 0.1), transparent);
+  background: linear-gradient(180deg, transparent, rgba(108, 242, 255, 0.22), rgba(82, 126, 255, 0.1), transparent);
   animation: stream-fall linear infinite;
 }
 .data-streams span:nth-child(1) { left: 8%; animation-duration: 10s; animation-delay: 0s; }
@@ -748,21 +748,21 @@ so the decor survives that regime change. */
   left: -8vw;
   width: 280px;
   height: 280px;
-  background: rgba(255, 79, 216, 0.16);
+  background: rgba(82, 118, 255, 0.16);
 }
 .orb-b {
   right: -6vw;
   top: 35vh;
   width: 340px;
   height: 340px;
-  background: rgba(108, 242, 255, 0.12);
+  background: rgba(64, 204, 220, 0.11);
 }
 .orb-c {
   right: 12vw;
   bottom: -10vh;
   width: 260px;
   height: 260px;
-  background: rgba(216, 255, 98, 0.08);
+  background: rgba(72, 140, 255, 0.065);
 }
 /* Default orb intensity is quiet; home boosts in styles-home.css. */
 .orb-a,
@@ -3200,7 +3200,7 @@ not inline prose: give them a real target. */
   border-radius: 50%;
   background:
     repeating-radial-gradient(circle at center, rgba(108, 242, 255, 0.11) 0 1px, transparent 1px 44px),
-    conic-gradient(from 210deg at 50% 50%, rgba(108, 242, 255, 0.12), transparent 22%, transparent 78%, rgba(255, 79, 216, 0.06));
+    conic-gradient(from 210deg at 50% 50%, rgba(108, 242, 255, 0.12), transparent 22%, transparent 78%, rgba(82, 126, 255, 0.06));
   -webkit-mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
   mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
   transform: translate(-50%, -50%);
@@ -5566,7 +5566,7 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   border: 1px solid rgba(108, 242, 255, 0.22);
   border-radius: 20px;
   background:
-    radial-gradient(circle at 96% 6%, rgba(255, 79, 216, 0.14), transparent 38%),
+    radial-gradient(circle at 96% 6%, rgba(74, 111, 255, 0.12), transparent 40%),
     radial-gradient(circle at 6% 92%, rgba(108, 242, 255, 0.12), transparent 46%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.82), rgba(7, 11, 27, 0.92));
   box-shadow:
