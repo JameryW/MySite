@@ -12,6 +12,20 @@
 ::view-transition-new(root) {
   animation: 200ms ease both vt-fade-in;
 }
+/* Shared-element title morph: the clicked card title on an index flies into
+   the detail hero's heading. app.js tags the clicked title with the same
+   name; the detail heading owns it statically. */
+[data-note-detail] .essay-title {
+  view-transition-name: essay-title;
+}
+[data-project-detail] .page-title {
+  view-transition-name: project-title;
+}
+::view-transition-group(essay-title),
+::view-transition-group(project-title) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
 @keyframes vt-fade-out {
   to {
     opacity: 0;
@@ -24,7 +38,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
 ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }
@@ -142,15 +159,22 @@ html[data-lang="en"] [data-lang-zh] {
 }
 [data-theme="light"] body {
   background:
-    radial-gradient(circle at 20% 20%, rgba(192, 38, 160, 0.08), transparent 20%),
-    radial-gradient(circle at 80% 15%, rgba(8, 145, 178, 0.08), transparent 18%),
-    radial-gradient(circle at 50% 75%, rgba(90, 138, 0, 0.05), transparent 20%),
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(8, 145, 178, 0.1), transparent 62%),
+    radial-gradient(circle at 12% 16%, rgba(192, 38, 160, 0.07), transparent 27%),
+    radial-gradient(circle at 88% 10%, rgba(8, 145, 178, 0.08), transparent 25%),
+    radial-gradient(circle at 50% 92%, rgba(90, 138, 0, 0.05), transparent 32%),
     linear-gradient(180deg, #f0f2f8 0%, #e8ecf5 45%, #f0f2f8 100%);
 }
 [data-theme="light"] .noise { opacity: 0.03; }
 [data-theme="light"] .topbar {
-  background: linear-gradient(180deg, rgba(240, 242, 248, 0.97) 0%, rgba(240, 242, 248, 0.88) 58%, rgba(240, 242, 248, 0) 100%);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(240, 242, 248, 0.97) 0%, rgba(240, 242, 248, 0.88) 58%, rgba(240, 242, 248, 0) 100%);
   border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .topbar.scrolled {
+  background-color: rgba(240, 242, 248, 0.9);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 18px 38px -30px rgba(15, 23, 42, 0.28);
 }
 [data-theme="light"] .hero-copy,
 [data-theme="light"] .work-card,
@@ -159,10 +183,14 @@ html[data-lang="en"] [data-lang-zh] {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
-[data-theme="light"] .footer,
 [data-theme="light"] .track-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 247, 254, 0.96));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme="light"] .footer {
+  border-top-color: rgba(15, 23, 42, 0.1);
+  background: radial-gradient(ellipse 55% 140% at 88% 0%, rgba(8, 145, 178, 0.06), transparent 70%);
+  box-shadow: none;
 }
 [data-theme="light"] .brand-mark {
   box-shadow: 0 0 24px rgba(8, 145, 178, 0.5);
@@ -284,13 +312,15 @@ html[data-lang="en"] [data-lang-zh] {
 }
 [data-theme="light"] body::before {
   background:
-    linear-gradient(rgba(80, 90, 140, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80, 90, 140, 0.06) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(rgba(80, 90, 140, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 90, 140, 0.065) 1px, transparent 1px),
+    linear-gradient(rgba(8, 145, 178, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 145, 178, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px, 360px 360px, 360px 360px;
   /* Safari needs the prefixed form before 15.4; without it the grid renders
      edge-to-edge instead of fading out. */
-  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
-  mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 36%, black 24%, transparent 82%);
+  mask-image: radial-gradient(ellipse 92% 78% at 50% 36%, black 24%, transparent 82%);
 }
 [data-theme="light"] body::after {
   background:
@@ -500,10 +530,19 @@ body {
   font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 79, 216, 0.18), transparent 20%),
-    radial-gradient(circle at 80% 15%, rgba(108, 242, 255, 0.16), transparent 18%),
-    radial-gradient(circle at 50% 75%, rgba(216, 255, 98, 0.1), transparent 20%),
+    radial-gradient(ellipse 90% 52% at 50% -12%, rgba(108, 242, 255, 0.16), transparent 62%),
+    radial-gradient(circle at 13% 16%, rgba(255, 79, 216, 0.14), transparent 27%),
+    radial-gradient(circle at 87% 10%, rgba(108, 242, 255, 0.12), transparent 25%),
+    radial-gradient(circle at 50% 90%, rgba(216, 255, 98, 0.07), transparent 32%),
     linear-gradient(180deg, #050816 0%, #070b1b 45%, #04060f 100%);
+}
+::selection {
+  background: rgba(108, 242, 255, 0.3);
+  color: #ffffff;
+}
+[data-theme="light"] ::selection {
+  background: rgba(8, 145, 178, 0.2);
+  color: #0a0e1a;
 }
 /* NEVER add filter,
 transform,
@@ -595,13 +634,15 @@ body::before {
   content: "";
   contain: strict;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(108, 242, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 242, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px, 360px 360px, 360px 360px;
   /* Safari needs the prefixed form before 15.4; without it the grid renders
      edge-to-edge instead of fading out. */
-  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
-  mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 36%, black 24%, transparent 82%);
+  mask-image: radial-gradient(ellipse 92% 78% at 50% 36%, black 24%, transparent 82%);
 }
 body::after {
   position: fixed;
@@ -759,9 +800,16 @@ a {
   gap: 18px;
   padding: 18px 0 16px;
   border-bottom: 1px solid rgba(162, 176, 255, 0.08);
-  background: linear-gradient(180deg, rgba(5, 8, 22, 0.97) 0%, rgba(5, 8, 22, 0.88) 58%, rgba(5, 8, 22, 0) 100%);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(5, 8, 22, 0.97) 0%, rgba(5, 8, 22, 0.88) 58%, rgba(5, 8, 22, 0) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.topbar.scrolled {
+  background-color: rgba(5, 8, 22, 0.86);
+  border-bottom-color: rgba(162, 176, 255, 0.14);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
 }
 .topbar:not(:has(.topbar-meta)) .topbar-end {
   margin-left: auto;
@@ -799,7 +847,9 @@ a {
   height: 12px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--cyan), var(--pink));
-  box-shadow: 0 0 24px rgba(108, 242, 255, 0.85);
+  box-shadow:
+    0 0 0 3px rgba(108, 242, 255, 0.08),
+    0 0 24px rgba(108, 242, 255, 0.85);
 }
 .nav {
   display: flex;
@@ -867,7 +917,15 @@ a {
   justify-content: center;
   padding: 8px;
   gap: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
   transition: border-color 180ms ease, transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+[data-theme="light"] .topbar-link.platform-icon-only {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
 }
 .topbar-link.platform-icon-only .platform-icon {
   width: 1.3em;
@@ -879,6 +937,7 @@ a {
   transform: translateY(-3px) scale(1.04);
   border-color: rgba(108, 242, 255, 0.52);
   background: rgba(108, 242, 255, 0.1);
+  color: var(--text);
   box-shadow: 0 8px 24px rgba(108, 242, 255, 0.16), 0 0 18px rgba(108, 242, 255, 0.1);
 }
 .topbar-link.platform-icon-only:hover .platform-icon,
@@ -987,6 +1046,49 @@ body[data-page="about"] .nav a[href="./about.html"]::after {
   background: linear-gradient(90deg, var(--cyan), var(--lime) 24%, rgba(162, 176, 255, 0.18) 52%, transparent 100%);
   border-radius: 2px;
   pointer-events: none;
+}
+/* ── Listing folio: an outlined page number anchors the hero's right side.
+      Index pages are 01 projects / 02 showcase / 03 essays; the pseudo is
+      purely decorative and sits behind the copy in its own stacking context. */
+body[data-page="projects"]:not(:has([data-project-detail])) .page-hero,
+body[data-page="notes"]:not(:has([data-note-detail])) .page-hero,
+body[data-page="showcase"] .page-hero {
+  isolation: isolate;
+}
+body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before,
+body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before,
+body[data-page="showcase"] .page-hero::before {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  z-index: -1;
+  padding-right: 18px;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 12vw, 11rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.17);
+  background: linear-gradient(180deg, rgba(108, 242, 255, 0.42), rgba(108, 242, 255, 0.04)) right top / 1px 100% no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before { content: "01" / ""; }
+body[data-page="showcase"] .page-hero::before { content: "02" / ""; }
+body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { content: "03" / ""; }
+[data-theme="light"] body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before,
+[data-theme="light"] body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before,
+[data-theme="light"] body[data-page="showcase"] .page-hero::before {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
+  background-image: linear-gradient(180deg, rgba(8, 145, 178, 0.34), rgba(8, 145, 178, 0.04));
+}
+@media (max-width: 760px) {
+  body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before,
+  body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before,
+  body[data-page="showcase"] .page-hero::before {
+    display: none;
+  }
 }
 .page-actions {
   display: flex;
@@ -1207,7 +1309,9 @@ h3 {
   min-width: 152px;
   padding: 15px 22px;
   border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   overflow: hidden;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
@@ -1241,19 +1345,18 @@ h3 {
   transition-duration: 80ms;
 }
 .button.primary {
-  color: #02040d;
-  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  color: #031018;
+  background: linear-gradient(120deg, #7df3ff 0%, #b6f7dd 48%, #d8ff62 100%);
   box-shadow:
-    0 12px 30px rgba(108, 242, 255, 0.24),
-    0 0 20px rgba(108, 242, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 12px 30px rgba(108, 242, 255, 0.22),
+    0 2px 10px rgba(2, 5, 16, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .button.primary:hover {
   box-shadow:
-    0 16px 40px rgba(108, 242, 255, 0.32),
-    0 0 36px rgba(108, 242, 255, 0.28),
-    0 0 56px rgba(216, 255, 98, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 16px 38px rgba(108, 242, 255, 0.28),
+    0 0 30px rgba(108, 242, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 .button.secondary {
   border: 1px solid var(--line);
@@ -1306,9 +1409,16 @@ h3 {
 /* ── Global Spacing System (Desktop) ── */
 .section { padding: 48px 0; }
 .section + .section {
-  margin-top: 32px;
+  margin-top: 36px;
   padding-top: 48px;
-  border-top: 1px solid rgba(162, 176, 255, 0.06);
+  border-top: 0;
+  background-image: linear-gradient(90deg, rgba(108, 242, 255, 0.3), rgba(162, 176, 255, 0.12) 34%, rgba(162, 176, 255, 0) 82%);
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 1px;
+}
+[data-theme="light"] .section + .section {
+  background-image: linear-gradient(90deg, rgba(8, 145, 178, 0.3), rgba(80, 90, 140, 0.12) 34%, rgba(80, 90, 140, 0) 82%);
 }
 .hero { gap: 20px; }
 .work-list { gap: 16px; }
@@ -1348,6 +1458,51 @@ h3 {
   background: linear-gradient(90deg, var(--lime), var(--cyan));
   pointer-events: none;
 }
+/* Editorial section index: each numbered band opens with "01 / KICKER".
+   The counter lives on <main> so home and about share one sequence. */
+main {
+  counter-reset: section;
+}
+.section-head,
+.about-contact {
+  counter-increment: section;
+}
+.section-head .section-kicker::before,
+.about-contact .section-kicker::before {
+  width: auto;
+  height: auto;
+  padding-right: 10px;
+  content: counter(section, decimal-leading-zero);
+  border-right: 1px solid rgba(216, 255, 98, 0.42);
+  border-radius: 0;
+  background: none;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: none;
+}
+[data-theme="light"] .section-head .section-kicker::before,
+[data-theme="light"] .about-contact .section-kicker::before {
+  border-right-color: rgba(90, 138, 0, 0.4);
+  color: var(--cyan-text);
+}
+/* Detail sections have no kicker, so the index prefixes the heading. */
+.section-head:not(:has(.section-kicker)) > h2::before {
+  margin-right: 0.55em;
+  content: counter(section, decimal-leading-zero);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.32em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+[data-theme="light"] .section-head:not(:has(.section-kicker)) > h2::before {
+  color: var(--cyan-text);
+}
 .section-head-top {
   display: flex;
   flex-wrap: wrap;
@@ -1358,6 +1513,56 @@ h3 {
 .section-head-titles {
   flex: 1 1 auto;
   min-width: 0;
+}
+/* Desktop: the section head becomes a two-column editorial block — index +
+   title left, CTA top-right and summary bottom-right. `.section-head-top`
+   dissolves so its children can take grid cells; below 981px the stacked
+   flex layout above is kept. */
+@media (min-width: 981px) {
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: end;
+    column-gap: clamp(28px, 4vw, 64px);
+    row-gap: 12px;
+  }
+  .section-head-top {
+    display: contents;
+  }
+  .section-head-titles {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+  .section-head-top > .section-view-all,
+  .section-head-top > .section-head-side {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    padding-bottom: 0;
+  }
+  .section-head > .section-summary {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 32rem;
+    margin: 0;
+    align-self: end;
+  }
+  .section-head:not(:has(.section-head-top)) > .section-kicker {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+    align-self: end;
+  }
+  .section-head:not(:has(.section-head-top)) > h2 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .section-head:not(:has(.section-head-top)) > .section-summary {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 .section-view-all {
   display: inline-flex;
@@ -1423,11 +1628,35 @@ h3 {
 .footer {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.58), rgba(7, 11, 27, 0.88));
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(108, 242, 255, 0.14);
+  border: 0;
+  border-top: 1px solid rgba(162, 176, 255, 0.14);
+  border-radius: 0;
+  background: radial-gradient(ellipse 55% 140% at 88% 0%, rgba(108, 242, 255, 0.07), transparent 70%);
+  box-shadow: none;
   contain: content;
+}
+.footer::before {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  z-index: 0;
+  content: "JW" / "";
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.09);
+  pointer-events: none;
+  user-select: none;
+}
+.footer > * {
+  position: relative;
+  z-index: 1;
+}
+[data-theme="light"] .footer::before {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.12);
 }
 .project-page-grid {
   display: grid;
@@ -1482,6 +1711,9 @@ h3 {
 .demo-bar i:nth-child(2) { background: rgba(216, 255, 98, 0.55); }
 .demo-bar i:nth-child(3) { background: rgba(108, 242, 255, 0.55); }
 .demo-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
   overflow: hidden;
   color: var(--muted);
@@ -1490,6 +1722,19 @@ h3 {
   letter-spacing: 0.04em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.demo-host::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  content: "";
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 6px rgba(216, 255, 98, 0.55);
+}
+[data-theme="light"] .demo-host::before {
+  background: var(--lime-text);
+  box-shadow: none;
 }
 .showcase-preview img {
   display: block;
@@ -1893,6 +2138,40 @@ instead of a lone orphan card and a dead half-row. */
   background:
     linear-gradient(135deg, rgba(108, 242, 255, 0.04), transparent 50%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
+}
+/* Ghost index code in the action row: fills the empty right corner of the
+   library cards with the same A1/B2 language the home work cards use. */
+.project-entry-code {
+  position: absolute;
+  right: 24px;
+  bottom: 8px;
+  z-index: 0;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5vw, 4.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.2);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 220ms ease, text-shadow 220ms ease;
+}
+.project-page-grid .project-entry-card:hover .project-entry-code {
+  -webkit-text-stroke-color: rgba(108, 242, 255, 0.55);
+  text-shadow: 0 0 28px rgba(108, 242, 255, 0.16);
+}
+[data-theme="light"] .project-entry-code {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.24);
+}
+[data-theme="light"] .project-page-grid .project-entry-card:hover .project-entry-code {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.6);
+  text-shadow: none;
+}
+@media (max-width: 760px) {
+  .project-entry-code {
+    display: none;
+  }
 }
 /* ── Projects page: long repo-name titles (e.g. QuantStrategyPrototypes) ──
    Keep desktop 2-col / mobile 1-col,
@@ -2838,6 +3117,32 @@ not inline prose: give them a real target. */
   grid-template-columns: 1fr;
   justify-items: center;
   padding: 40px 0 36px;
+  isolation: isolate;
+}
+/* A quiet radar behind "signal lost" ties the 404 to the home hero motif. */
+.notfound-hero::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(560px, 90vw);
+  aspect-ratio: 1;
+  content: "";
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, rgba(108, 242, 255, 0.11) 0 1px, transparent 1px 44px),
+    conic-gradient(from 210deg at 50% 50%, rgba(108, 242, 255, 0.12), transparent 22%, transparent 78%, rgba(255, 79, 216, 0.06));
+  -webkit-mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
+  mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+[data-theme="light"] .notfound-hero::before {
+  background:
+    repeating-radial-gradient(circle at center, rgba(8, 145, 178, 0.12) 0 1px, transparent 1px 44px),
+    conic-gradient(from 210deg at 50% 50%, rgba(8, 145, 178, 0.1), transparent 22%, transparent 78%, rgba(192, 38, 160, 0.05));
+  opacity: 0.55;
 }
 .notfound-hero::after {
   left: 50%;
@@ -2910,8 +3215,8 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   }
 }
 .footer {
-  margin-top: 32px;
-  padding: 24px 28px;
+  margin-top: 56px;
+  padding: 30px 0 10px;
 }
 .footer-grid,
 .footer-meta {
@@ -2926,11 +3231,23 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   max-width: 440px;
 }
 .footer-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   color: var(--lime);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+.footer-kicker::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  content: "";
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  box-shadow: 0 0 10px rgba(108, 242, 255, 0.55);
 }
 /* Nav and socials sit in one row on desktop: as two vertical stacks they
    forced a 182px column and left ~120px of dead space under the blurb, so
@@ -2956,6 +3273,9 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   align-items: center;
   min-height: 30px;
   color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: color 180ms ease, transform 180ms ease;
 }
 .footer-links a::after {
@@ -2981,6 +3301,24 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   margin-top: 18px;
   padding-top: 16px;
   border-top: 1px solid rgba(162, 176, 255, 0.14);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.footer .footer-meta p {
+  font-size: inherit;
+  line-height: 1.6;
+}
+[data-theme="light"] .footer-meta {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+@media (max-width: 980px) {
+  .footer::before {
+    display: none;
+  }
 }
 .footer p {
   margin: 0;
@@ -3719,6 +4057,7 @@ body[data-page="about"] .about-hero-meta > span:not(.about-hero-meta-sep) + span
 .menu-toggle {
     display: flex;
     flex: 0 0 40px;
+    order: 3;
   }
 .topbar-end {
     order: 2;
@@ -4251,8 +4590,11 @@ h2 {
     flex-direction: column;
   }
 .footer {
-    padding: 14px 16px;
-    border-radius: 20px;
+    padding: 24px 0 8px;
+    border-radius: 0;
+  }
+.footer::before {
+    display: none;
   }
 .footer-kicker {
     font-size: 0.72rem;
@@ -4404,8 +4746,8 @@ html.page-hidden *::after {
   .topbar-link.platform-icon-only[href*="xhslink"]:hover,
   .topbar-link.platform-icon-only[href*="xhslink"]:focus-visible {
     transform: none;
-    border-color: rgba(162, 176, 255, 0.16);
-    background: rgba(255, 255, 255, 0.03);
+    border-color: transparent;
+    background: transparent;
     box-shadow: none;
   }
 .topbar-link.platform-icon-only:hover .platform-icon,
@@ -4423,8 +4765,8 @@ html.page-hidden *::after {
   [data-theme="light"] .topbar-link.platform-icon-only[href*="x.com"]:focus-visible,
   [data-theme="light"] .topbar-link.platform-icon-only[href*="xhslink"]:hover,
   [data-theme="light"] .topbar-link.platform-icon-only[href*="xhslink"]:focus-visible {
-    border-color: rgba(80, 90, 140, 0.18);
-    background: rgba(255, 255, 255, 0.55);
+    border-color: transparent;
+    background: transparent;
     box-shadow: none;
   }
 /* ── Touch hover resets ── */
@@ -4464,6 +4806,17 @@ html.page-hidden *::after {
   [data-theme="light"] .essay-build:hover {
     background: none;
     box-shadow: none;
+  }
+.essay-lead:hover {
+    transform: none;
+    border-color: rgba(108, 242, 255, 0.22);
+  }
+.project-page-grid .project-entry-card:hover .project-entry-code {
+    -webkit-text-stroke-color: rgba(108, 242, 255, 0.2);
+    text-shadow: none;
+  }
+[data-theme="light"] .project-page-grid .project-entry-card:hover .project-entry-code {
+    -webkit-text-stroke-color: rgba(8, 145, 178, 0.24);
   }
 .detail-preview-stage:hover {
     border-color: rgba(108, 242, 255, 0.22);
@@ -5148,6 +5501,33 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   border-color: rgba(108, 242, 255, 0.45);
   transform: translateY(-2px);
 }
+/* Corner ticks on the two "signal" surfaces (home console, featured essay):
+   tiny L-brackets that frame the panel without another border. */
+body[data-page="home"] .hero-console,
+.essay-lead {
+  isolation: isolate;
+}
+body[data-page="home"] .hero-console::after,
+.essay-lead::after {
+  position: absolute;
+  inset: 11px;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(108, 242, 255, 0.55), rgba(108, 242, 255, 0.55)) left top / 11px 1px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.55), rgba(108, 242, 255, 0.55)) left top / 1px 11px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.32), rgba(108, 242, 255, 0.32)) right bottom / 11px 1px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.32), rgba(108, 242, 255, 0.32)) right bottom / 1px 11px no-repeat;
+}
+[data-theme="light"] body[data-page="home"] .hero-console::after,
+[data-theme="light"] .essay-lead::after {
+  background:
+    linear-gradient(rgba(8, 145, 178, 0.5), rgba(8, 145, 178, 0.5)) left top / 11px 1px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.5), rgba(8, 145, 178, 0.5)) left top / 1px 11px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.3), rgba(8, 145, 178, 0.3)) right bottom / 11px 1px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.3), rgba(8, 145, 178, 0.3)) right bottom / 1px 11px no-repeat;
+}
 
 .essay-lead-top {
   display: flex;
@@ -5446,6 +5826,37 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
 /* ── Reading page ── */
 [data-note-detail] .essay-hero {
   padding: 34px 0 24px;
+  isolation: isolate;
+}
+/* Ghost essay code (N13…) anchors the empty right side of the reading hero,
+   echoing the listing folios. Sourced from data-folio so it stays in sync
+   with the prerendered and JS-rendered hero. */
+[data-note-detail] .essay-hero::before {
+  position: absolute;
+  top: 22px;
+  right: 0;
+  z-index: -1;
+  padding-right: 18px;
+  content: attr(data-folio) / "";
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 10vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.16);
+  background: linear-gradient(180deg, rgba(108, 242, 255, 0.4), rgba(108, 242, 255, 0.04)) right top / 1px 100% no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+[data-theme="light"] [data-note-detail] .essay-hero::before {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
+  background-image: linear-gradient(180deg, rgba(8, 145, 178, 0.34), rgba(8, 145, 178, 0.04));
+}
+@media (max-width: 760px) {
+  [data-note-detail] .essay-hero::before {
+    display: none;
+  }
 }
 
 /* The hero is deliberately uncapped: a width cap on the title/standfirst puts
@@ -5501,14 +5912,39 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
 
 /* Lens: the sentence the essay turns on, set as a pull quote. */
 .essay-lens {
+  position: relative;
+  overflow: hidden;
   margin: 0 0 38px;
-  padding: 14px 18px 14px 22px;
+  padding: 20px 22px 20px 26px;
   border-left: 2px solid rgba(108, 242, 255, 0.6);
-  border-radius: 0 12px 12px 0;
-  background: linear-gradient(90deg, rgba(108, 242, 255, 0.07), transparent 78%);
+  border-radius: 0 16px 16px 0;
+  background:
+    linear-gradient(90deg, rgba(108, 242, 255, 0.09), transparent 82%),
+    linear-gradient(180deg, rgba(18, 26, 52, 0.42), rgba(7, 11, 27, 0.18));
+}
+.essay-lens::before {
+  position: absolute;
+  top: -0.18em;
+  right: 14px;
+  content: "\201C" / "";
+  color: rgba(108, 242, 255, 0.14);
+  font-family: var(--font-display);
+  font-size: 5.6rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.essay-lens > * {
+  position: relative;
+  z-index: 1;
 }
 [data-theme="light"] .essay-lens {
-  background: linear-gradient(90deg, rgba(8, 145, 178, 0.06), transparent 78%);
+  background:
+    linear-gradient(90deg, rgba(8, 145, 178, 0.08), transparent 82%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(244, 247, 254, 0.4));
+}
+[data-theme="light"] .essay-lens::before {
+  color: rgba(8, 145, 178, 0.16);
 }
 
 .essay-lens .note-lens-label {
@@ -5549,7 +5985,7 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
 
 .essay-h2 {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
   max-width: none;
   margin: 0 0 26px;
@@ -5561,8 +5997,20 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   line-height: 1.2;
   letter-spacing: 0.01em;
 }
+.essay-h2::before {
+  width: 22px;
+  height: 2px;
+  flex: 0 0 22px;
+  content: "";
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), rgba(216, 255, 98, 0.55));
+}
+[data-theme="light"] .essay-h2::before {
+  background: linear-gradient(90deg, var(--cyan-text), rgba(90, 138, 0, 0.5));
+}
 
 .essay-points {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -5570,8 +6018,23 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   padding: 0;
   list-style: none;
 }
+.essay-points::before {
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  left: calc(3rem + 9px);
+  width: 1px;
+  content: "";
+  background: linear-gradient(180deg, rgba(108, 242, 255, 0.28), rgba(162, 176, 255, 0.08) 78%, transparent);
+  pointer-events: none;
+}
+[data-theme="light"] .essay-points::before {
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.26), rgba(80, 90, 140, 0.1) 78%, transparent);
+}
 
 .essay-point {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
   gap: 18px;
@@ -6064,6 +6527,9 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   .essay-point {
     grid-template-columns: 2.2rem minmax(0, 1fr);
     gap: 12px;
+  }
+  .essay-points::before {
+    left: calc(2.2rem + 6px);
   }
 
   .essay-point p {

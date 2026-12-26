@@ -675,6 +675,7 @@ const staticProjectCard = (project) => {
   const summaryEn = oneLine(project.summaryEn) || summary;
   return [
     `<a class="repo-card project-entry-card" href="${projectIndexHref(project)}">`,
+    `  <span class="project-entry-code" aria-hidden="true">${esc(project.code)}</span>`,
     `  <div class="project-entry-head">`,
     `    <p class="stack-label">${esc(project.label)}</p>`,
     project.demoUrl ? `    <span class="showcase-demo-badge">${pairKey("showcase.badge")}</span>` : null,
@@ -1254,7 +1255,7 @@ const noteHero = (note) => {
     relatedCount ? `<span>${relatedCount} ${pairKey("meta.builds")}</span>` : null
   ].filter(Boolean);
   return [
-    '<section class="page-hero note-detail-hero essay-hero">',
+    `<section class="page-hero note-detail-hero essay-hero" data-folio="${esc(note.code || "")}">`,
     `  <nav class="detail-breadcrumb" aria-label="${esc(I18N.zh["aria.breadcrumb"])}">`,
     `    <a href="./index.html">${pairKey("nav.home")}</a><span aria-hidden="true">/</span>`,
     `    <a href="./notes.html">${pairKey("nav.notes")}</a><span aria-hidden="true">/</span>`,

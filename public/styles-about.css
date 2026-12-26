@@ -81,6 +81,10 @@ body[data-page="about"] .about-id-card {
   border: 1px solid rgba(108, 242, 255, 0.18);
   border-radius: 20px;
   background:
+    linear-gradient(rgba(108, 242, 255, 0.5), rgba(108, 242, 255, 0.5)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.5), rgba(108, 242, 255, 0.5)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.3), rgba(108, 242, 255, 0.3)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(108, 242, 255, 0.3), rgba(108, 242, 255, 0.3)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
     linear-gradient(150deg, rgba(108, 242, 255, 0.09), transparent 46%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.66), rgba(7, 11, 27, 0.92));
   box-shadow:
@@ -246,6 +250,10 @@ body[data-page="about"] .about-id-tz {
 [data-theme="light"] body[data-page="about"] .about-id-card {
   border-color: rgba(15, 23, 42, 0.11);
   background:
+    linear-gradient(rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.45)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.45)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.28), rgba(8, 145, 178, 0.28)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(8, 145, 178, 0.28), rgba(8, 145, 178, 0.28)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
     linear-gradient(150deg, rgba(8, 145, 178, 0.06), transparent 46%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.94));
   box-shadow:
@@ -324,6 +332,26 @@ body[data-page="about"] .about-now-row {
 }
 body[data-page="about"] .about-now-row:hover {
   background: linear-gradient(90deg, rgba(108, 242, 255, 0.045), transparent 72%);
+}
+body[data-page="about"] .about-now-row::after {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  content: "→" / "";
+  color: var(--cyan);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-6px, -50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+body[data-page="about"] .about-now-row:hover::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+[data-theme="light"] body[data-page="about"] .about-now-row::after {
+  color: var(--cyan-text);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover {
   background: linear-gradient(90deg, rgba(8, 145, 178, 0.05), transparent 72%);
@@ -501,6 +529,19 @@ body[data-page="about"] .about-contact-links a:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 30px -22px rgba(108, 242, 255, 0.6);
 }
+body[data-page="about"] .about-contact-links a::after {
+  margin-left: auto;
+  content: "↗" / "";
+  color: currentColor;
+  font-size: 0.86rem;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+body[data-page="about"] .about-contact-links a:hover::after {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
 body[data-page="about"] .about-contact-links .platform-icon {
   width: 18px;
   height: 18px;
@@ -659,6 +700,9 @@ body[data-page="about"] .about-now-row {
     gap: 8px;
     padding: 16px 0;
   }
+body[data-page="about"] .about-now-row::after {
+    display: none;
+  }
 body[data-page="about"] .about-now-row::before {
     top: 21px;
     left: -20px;
@@ -701,9 +745,17 @@ body[data-page="about"] .about-contact-links a:hover {
     background: rgba(255, 255, 255, 0.92);
     color: var(--muted);
   }
+body[data-page="about"] .about-contact-links a:hover::after {
+    opacity: 0.5;
+    transform: none;
+  }
 body[data-page="about"] .about-now-row:hover,
 [data-theme="light"] body[data-page="about"] .about-now-row:hover {
     background: transparent;
+  }
+body[data-page="about"] .about-now-row:hover::after {
+    opacity: 0;
+    transform: translate(-6px, -50%);
   }
 body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);

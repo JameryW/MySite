@@ -19,6 +19,7 @@ if (!orbC && !reduceMotion && isHomePage) {
 const yearNodes = document.querySelectorAll("[data-year]");
 const scrollProgressNode = document.querySelector("[data-scroll-progress]");
 const backToTopButton = document.querySelector("[data-back-to-top]");
+const topbarNode = document.querySelector(".topbar");
 const homeProjectsNode = document.querySelector("[data-home-projects]");
 const homeSignalsNode = document.querySelector("[data-home-signals]");
 const homeNotesNode = document.querySelector("[data-home-notes]");
@@ -161,6 +162,38 @@ document.addEventListener("click", (e) => {
   button.appendChild(ripple);
   setTimeout(() => ripple.remove(), 600);
 });
+
+/* ── View-transition title morph (Chrome 126+) ──
+   Tag the clicked card's title with the same view-transition-name the detail
+   heading owns, so index → detail reads as one continuous title. Detail →
+   detail (pager/related cards) clears the page's own heading first so the
+   name stays unique; pageshow resets inline overrides after bfcache restores. */
+let vtActive = null;
+const vtOwnSelector = "[data-note-detail] .essay-title, [data-project-detail] .page-title";
+const clearVtNames = () => {
+  if (vtActive) vtActive.style.viewTransitionName = "";
+  vtActive = null;
+  const own = document.querySelector(vtOwnSelector);
+  if (own) own.style.viewTransitionName = "";
+};
+document.addEventListener("click", (e) => {
+  if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target && e.target.closest
+    ? e.target.closest('a[href*="note.html?slug="], a[href*="project.html?slug="]')
+    : null;
+  if (!link) return;
+  const href = link.getAttribute("href") || "";
+  const name = href.indexOf("note.html?slug=") !== -1 ? "essay-title" : "project-title";
+  const scope = link.closest(".essay-lead, .essay-row, .note-card, .work-card, .repo-card, .track-card, .showcase-card, .about-now-row") || link;
+  const title = link.querySelector("h3, .essay-lead-title") || scope.querySelector("h3");
+  if (!title) return;
+  const own = document.querySelector(vtOwnSelector);
+  if (vtActive && vtActive !== title) vtActive.style.viewTransitionName = "";
+  if (own && own !== title) own.style.viewTransitionName = "none";
+  title.style.viewTransitionName = name;
+  vtActive = title;
+});
+window.addEventListener("pageshow", clearVtNames);
 
 /* ── Mobile Menu Toggle ── */
 const menuToggle = document.querySelector(".menu-toggle");
@@ -430,6 +463,9 @@ const I18N = {
     "home.focus1Title": "执行优于解释",
     "home.focus2Title": "内核优于技巧",
     "home.focus3Title": "信号优于声明",
+    "home.focus1Desc": "跑通的构建、公开的演示，比任何自我描述都更有说服力。",
+    "home.focus2Desc": "状态、调度和决策留在确定性内核里，模型只负责它擅长的那一层。",
+    "home.focus3Desc": "在线演示、Replay 和可复现实验，是判断系统有没有真的在跑的最短路径。",
     "about.lead": "终端是第二个大脑，LLM 是第三个。现在把精力放在内核、记忆和可观测执行面上——先跑通，再谈结构。",
     "about.viewBuilds": "公开构建",
     "about.nowSummary": "两条主线并行：增长 Agent 内核化，编程系统可观测化。",
@@ -607,6 +643,9 @@ const I18N = {
     "home.focus1Title": "Execution Over Explanation",
     "home.focus2Title": "Kernel Over Tricks",
     "home.focus3Title": "Signal Over Claims",
+    "home.focus1Desc": "Running builds and public demos make the case better than any self-description.",
+    "home.focus2Desc": "State, scheduling, and decisions stay in a deterministic kernel; models handle only their layer.",
+    "home.focus3Desc": "Live demos, replays, and reproducible experiments are the shortest path to whether a system really runs.",
     "about.lead": "The terminal is the second brain, the LLM the third. Focus now sits on Kernel, memory, and observable execution — ship the loop, then refine structure.",
     "about.viewBuilds": "Open builds",
     "about.nowSummary": "Two tracks in parallel: Kernel-izing the growth Agent, and making the coding system observable.",
@@ -1058,6 +1097,7 @@ const projectCardMarkup = (project, variant) => {
 
   return `
     <a class="repo-card reveal project-entry-card" href="${projectDetailHref(project)}">
+      <span class="project-entry-code" aria-hidden="true">${escapeHtml(project.code)}</span>
       <div class="project-entry-head">
         <p class="stack-label">${escapeHtml(project.label)}</p>
         ${project.demoUrl ? `<span class="showcase-demo-badge">${t("showcase.badge")}</span>` : ""}
@@ -1622,7 +1662,7 @@ const renderNoteDetail = (instant = false) => {
     ].filter(Boolean);
     noteDetailNode.innerHTML = `
       <article class="essay-page">
-      <header class="page-hero note-detail-hero essay-hero reveal">${detailBreadcrumbMarkup(t("nav.notes"), "./notes.html", noteTitle(note))}
+      <header class="page-hero note-detail-hero essay-hero reveal" data-folio="${escapeHtml(String(note.code || ""))}">${detailBreadcrumbMarkup(t("nav.notes"), "./notes.html", noteTitle(note))}
         <p class="eyebrow">${note.code ? `${note.code} / ` : ""}${note.label}</p>
         <h1 class="page-title essay-title">
           ${noteTitle(note)}
@@ -2052,6 +2092,10 @@ const updateScrollUI = () => {
 
   if (backToTopButton) {
     backToTopButton.classList.toggle("visible", scrollTop > 480);
+  }
+
+  if (topbarNode) {
+    topbarNode.classList.toggle("scrolled", scrollTop > 12);
   }
 };
 

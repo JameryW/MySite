@@ -14,6 +14,38 @@ body[data-page="home"] .home-hero {
   align-items: start;
   padding: 46px 0 24px;
 }
+/* A faint radar sweep behind the console: concentric rings + one soft wedge,
+   masked to a disc so it fills the empty lower-right of the stage without
+   becoming a panel. Purely decorative; the copy/console sit above it. */
+body[data-page="home"] .home-hero::before {
+  position: absolute;
+  top: -120px;
+  right: 0;
+  z-index: 0;
+  width: clamp(520px, 56vw, 760px);
+  height: clamp(520px, 56vw, 760px);
+  content: "";
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, rgba(108, 242, 255, 0.16) 0 1px, transparent 1px 42px),
+    conic-gradient(from 200deg at 50% 50%, rgba(108, 242, 255, 0.2), transparent 22%, transparent 78%, rgba(255, 79, 216, 0.1));
+  -webkit-mask-image: radial-gradient(circle at center, black 16%, transparent 52%);
+  mask-image: radial-gradient(circle at center, black 16%, transparent 52%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+/* The radar fades into the top of the work band; lift that band above the
+   decorative layer so the section head and cards never sit under it. */
+body[data-page="home"] .home-hero + .section {
+  position: relative;
+  z-index: 1;
+}
+[data-theme="light"] body[data-page="home"] .home-hero::before {
+  background:
+    repeating-radial-gradient(circle at center, rgba(8, 145, 178, 0.16) 0 1px, transparent 1px 42px),
+    conic-gradient(from 200deg at 50% 50%, rgba(8, 145, 178, 0.16), transparent 22%, transparent 78%, rgba(192, 38, 160, 0.06));
+  opacity: 0.5;
+}
 body[data-page="home"] .home-hero::after {
   position: absolute;
   bottom: 0;
@@ -705,10 +737,11 @@ body[data-page="home"] .note-card:hover .card-inline-link > span[aria-hidden="tr
    featured row had one. */
 
 /* ── Lens band ──────────────────────────────────────────────────────────
-   Three glass-tech pillars with top cyan accent rules so the band reads
-   with clear weight instead of looking like a bare table header. */
+   An editorial triptych instead of three more glass boxes: one continuous
+   band with hairline rules, oversized outlined numerals and the principle
+   set as the title. It reads quieter than the card sections above. */
 body[data-page="home"] .home-principles {
-  padding: 36px 0 8px;
+  padding: 44px 0 12px;
 }
 body[data-page="home"] .home-principles .section-head h2 {
   font-size: clamp(1.7rem, 3vw, 2.35rem);
@@ -716,93 +749,104 @@ body[data-page="home"] .home-principles .section-head h2 {
 body[data-page="home"] .home-principles-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 10px;
-  border-top: 0;
+  gap: 0;
+  margin-top: 12px;
+  border-top: 1px solid rgba(162, 176, 255, 0.14);
+  border-bottom: 1px solid rgba(162, 176, 255, 0.1);
+  background: linear-gradient(90deg, rgba(108, 242, 255, 0.04), transparent 42%);
 }
 body[data-page="home"] .home-principles-compact > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-top: 2px solid rgba(108, 242, 255, 0.45);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.62), rgba(7, 11, 27, 0.84));
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 26px 28px 28px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 body[data-page="home"] .home-principles-compact > div + div {
-  padding-left: 22px;
-  border-left: 1px solid var(--line);
-}
-body[data-page="home"] .home-principles-compact > div:nth-child(2) {
-  border-top-color: rgba(216, 255, 98, 0.45);
-}
-body[data-page="home"] .home-principles-compact > div:nth-child(3) {
-  border-top-color: rgba(255, 79, 216, 0.45);
+  padding-left: 28px;
+  border-left: 1px solid rgba(162, 176, 255, 0.12);
 }
 body[data-page="home"] .home-principles-compact > div:hover {
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.62), rgba(7, 11, 27, 0.84));
-  border-color: var(--line);
-  border-top-color: rgba(108, 242, 255, 0.45);
-}
-body[data-page="home"] .home-principles-compact > div:nth-child(2):hover {
-  border-top-color: rgba(216, 255, 98, 0.45);
-}
-body[data-page="home"] .home-principles-compact > div:nth-child(3):hover {
-  border-top-color: rgba(255, 79, 216, 0.45);
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div {
-  border-color: rgba(15, 23, 42, 0.1);
-  border-top: 2px solid rgba(8, 145, 178, 0.4);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(245, 248, 255, 0.92));
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(2) {
-  border-top-color: rgba(90, 138, 0, 0.4);
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3) {
-  border-top-color: rgba(192, 38, 160, 0.38);
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover {
-  border-color: rgba(15, 23, 42, 0.1);
-  border-top-color: rgba(8, 145, 178, 0.4);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(245, 248, 255, 0.92));
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(2):hover {
-  border-top-color: rgba(90, 138, 0, 0.4);
-}
-[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3):hover {
-  border-top-color: rgba(192, 38, 160, 0.38);
+  background: linear-gradient(180deg, rgba(108, 242, 255, 0.05), transparent 72%);
+  border-color: rgba(162, 176, 255, 0.12);
+  border-top-color: transparent;
 }
 body[data-page="home"] .home-principles-compact > div > span:first-child {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.78rem;
-  font-weight: 700;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 4vw, 3.5rem);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.14em;
-  color: var(--cyan);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(108, 242, 255, 0.55);
+  transition: -webkit-text-stroke-color 200ms ease, text-shadow 200ms ease;
 }
 body[data-page="home"] .home-principles-compact > div:nth-child(2) > span:first-child {
-  color: var(--lime);
+  -webkit-text-stroke-color: rgba(216, 255, 98, 0.55);
 }
 body[data-page="home"] .home-principles-compact > div:nth-child(3) > span:first-child {
-  color: var(--pink);
+  -webkit-text-stroke-color: rgba(255, 79, 216, 0.55);
+}
+body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
+  -webkit-text-stroke-color: rgba(108, 242, 255, 0.95);
+  text-shadow: 0 0 34px rgba(108, 242, 255, 0.22);
+}
+body[data-page="home"] .home-principles-compact > div:nth-child(2):hover > span:first-child {
+  -webkit-text-stroke-color: rgba(216, 255, 98, 0.95);
+}
+body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
+  -webkit-text-stroke-color: rgba(255, 79, 216, 0.95);
 }
 body[data-page="home"] .home-principles-compact > div strong {
-  font-size: 1.05rem;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+body[data-page="home"] .home-principles-compact > div p {
+  max-width: 23rem;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+[data-theme="light"] body[data-page="home"] .home-principles-list {
+  border-top-color: rgba(15, 23, 42, 0.12);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.045), transparent 42%);
+}
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div + div {
+  border-left-color: rgba(15, 23, 42, 0.1);
+}
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover {
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.055), transparent 72%);
+  border-color: rgba(15, 23, 42, 0.1);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div > span:first-child {
-  color: var(--cyan-text);
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.6);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(2) > span:first-child {
-  color: var(--lime-text);
+  -webkit-text-stroke-color: rgba(90, 138, 0, 0.6);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3) > span:first-child {
-  color: #a21c8a;
+  -webkit-text-stroke-color: rgba(162, 28, 138, 0.55);
+}
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
+  -webkit-text-stroke-color: rgba(8, 145, 178, 0.95);
+  text-shadow: none;
+}
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(2):hover > span:first-child {
+  -webkit-text-stroke-color: rgba(90, 138, 0, 0.95);
+}
+[data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
+  -webkit-text-stroke-color: rgba(162, 28, 138, 0.95);
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────────*/
@@ -817,14 +861,36 @@ body[data-page="home"] .home-principles-compact > div strong {
 @media (max-width: 980px) {
   body[data-page="home"] .home-principles-list {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 0;
+  }
+  body[data-page="home"] .home-principles-compact > div {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 18px 0;
   }
   body[data-page="home"] .home-principles-compact > div + div {
-    padding-left: 22px;
-    border-left: 1px solid var(--line);
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(162, 176, 255, 0.12);
   }
   [data-theme="light"] body[data-page="home"] .home-principles-compact > div + div {
-    border-left-color: rgba(15, 23, 42, 0.1);
+    border-top-color: rgba(15, 23, 42, 0.1);
+  }
+  body[data-page="home"] .home-principles-compact > div > span:first-child {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    margin-bottom: 0;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  body[data-page="home"] .home-principles-compact > div strong {
+    grid-column: 2;
+  }
+  body[data-page="home"] .home-principles-compact > div p {
+    grid-column: 2;
+    margin-top: 4px;
   }
   body[data-page="home"] .work-list {
     grid-template-columns: minmax(0, 1fr);
@@ -920,6 +986,9 @@ body[data-page="home"] .home-principles-compact > div strong {
   body[data-page="home"] .home-hero {
     row-gap: 22px;
     padding: 26px 0 24px;
+  }
+  body[data-page="home"] .home-hero::before {
+    display: none;
   }
   body[data-page="home"] .hero-copy {
     padding: 0;
@@ -1123,6 +1192,32 @@ body[data-page="home"] .home-principles-compact > div strong {
   [data-theme="light"] body[data-page="home"] .section-view-all:hover {
     border-color: rgba(8, 145, 178, 0.26);
     background: transparent;
+  }
+  /* Lens triptych: reset the background wash and numeral stroke on tap. */
+  body[data-page="home"] .home-principles-compact > div:hover {
+    background: none;
+  }
+  [data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover {
+    background: none;
+  }
+  body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
+    -webkit-text-stroke-color: rgba(108, 242, 255, 0.55);
+    text-shadow: none;
+  }
+  body[data-page="home"] .home-principles-compact > div:nth-child(2):hover > span:first-child {
+    -webkit-text-stroke-color: rgba(216, 255, 98, 0.55);
+  }
+  body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
+    -webkit-text-stroke-color: rgba(255, 79, 216, 0.55);
+  }
+  [data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
+    -webkit-text-stroke-color: rgba(8, 145, 178, 0.6);
+  }
+  [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(2):hover > span:first-child {
+    -webkit-text-stroke-color: rgba(90, 138, 0, 0.6);
+  }
+  [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
+    -webkit-text-stroke-color: rgba(162, 28, 138, 0.55);
   }
 }
 
