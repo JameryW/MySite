@@ -32,6 +32,7 @@ const profileFocusNodes = document.querySelectorAll("[data-profile-focus]");
 const clockNodes = document.querySelectorAll("[data-local-clock]");
 const projectCountNodes = document.querySelectorAll("[data-project-count]");
 const noteCountNodes = document.querySelectorAll("[data-note-count]");
+const demoCountNodes = document.querySelectorAll("[data-demo-count]");
 const projectDetailNode = document.querySelector("[data-project-detail]");
 const noteDetailNode = document.querySelector("[data-note-detail]");
 const siteData = window.siteData || { profile: {}, projects: [], notes: [] };
@@ -469,6 +470,9 @@ const I18N = {
     "home.tagline": "先看构建与演示，再读判断。",
     "home.signalsAria": "当前信号",
     "home.signalLive": "Live",
+    "home.statBuilds": "构建",
+    "home.statEssays": "随笔",
+    "home.statDemos": "演示",
     "home.workSummary": "当前主线上的增长 Agent、分布式编程与量化系统。",
     "home.demosSummary": "三个正在跑的系统——点进去是真实界面，不是渲染图。",
     "section.demosKicker": "Live Demos",
@@ -649,6 +653,9 @@ const I18N = {
     "home.tagline": "Builds and demos first — judgment after.",
     "home.signalsAria": "Live signals",
     "home.signalLive": "Live",
+    "home.statBuilds": "Builds",
+    "home.statEssays": "Essays",
+    "home.statDemos": "Demos",
     "home.workSummary": "Growth Agents, distributed coding systems, and quant builds on the current main line.",
     "home.demosSummary": "Three systems running in production — real interfaces, not mockups.",
     "section.demosKicker": "Live Demos",
@@ -1319,6 +1326,13 @@ if (projectCountNodes.length > 0) {
 if (noteCountNodes.length > 0) {
   noteCountNodes.forEach((node) => {
     node.textContent = siteData.notes.length;
+  });
+}
+
+if (demoCountNodes.length > 0) {
+  const demoCount = siteData.projects.filter((project) => project.demoUrl && project.preview).length;
+  demoCountNodes.forEach((node) => {
+    node.textContent = demoCount;
   });
 }
 

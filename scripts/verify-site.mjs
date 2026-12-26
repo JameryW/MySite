@@ -772,6 +772,7 @@ const featuredNotes = [...(siteData.notes || [])]
   .slice(0, 4);
 const homeRegions = [
   ["home-signals", (siteData.profile && siteData.profile.now) || [], "home-signal-row"],
+  ["home-stats", [1, 2, 3], "hero-stat"],
   ["home-projects", featuredProjects, "work-card"],
   ["home-demos", demoProjectsWithPreview, "demo-card"],
   ["home-notes", featuredNotes, "note-card"]
@@ -788,6 +789,17 @@ for (const [name, entries, className] of homeRegions) {
     homeProblem.push(`index.html: ${name} must not carry .reveal (no-JS visitors would see nothing)`);
   }
 }
+const homeStatsBlock = homeBlock("home-stats");
+for (const [attr, expected] of [
+  ["data-project-count", (siteData.projects || []).length],
+  ["data-note-count", (siteData.notes || []).length],
+  ["data-demo-count", demoProjectsWithPreview.length]
+]) {
+  const found = homeStatsBlock.match(new RegExp(`<strong ${attr}>([^<]*)</strong>`));
+  if (!found || Number(found[1]) !== expected) {
+    homeProblem.push(`index.html: home-stats ${attr} is ${found ? found[1] : "missing"}, expected ${expected}`);
+  }
+}
 for (const project of featuredProjects) {
   if (!indexPageHtml.includes(`project.html?slug=${project.slug}`)) homeProblem.push(`index.html: missing featured project ${project.slug}`);
 }
@@ -797,7 +809,7 @@ for (const note of featuredNotes) {
 if (homeProblem.length) fail(`home prerender: ${homeProblem.slice(0, 3).join(" | ")}`);
 else {
   pass(
-    `home prerender: ${(siteData.profile.now || []).length} signal rows + ${featuredProjects.length} work cards + ${
+    `home prerender: ${(siteData.profile.now || []).length} signal rows + 3 stat cells + ${featuredProjects.length} work cards + ${
       demoProjectsWithPreview.length
     } demo cards + ${featuredNotes.length} note cards in index.html`
   );

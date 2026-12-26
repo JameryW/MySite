@@ -788,7 +788,7 @@ const applyShowcasePrerender = (html) => {
    removes the JS dependency (no-JS visitors get the whole page) and the
    reservations: the markup is identical apart from bilingual pairs and the
    missing `.reveal`, and app.js re-renders the same thing on boot. */
-const homeRegionIndent = { "home-signals": 14, "home-projects": 12, "home-demos": 12, "home-notes": 12 };
+const homeRegionIndent = { "home-signals": 14, "home-stats": 16, "home-projects": 12, "home-demos": 12, "home-notes": 12 };
 
 const staticHomeSignal = (item) => {
   const project = projects.find((entry) => entry.slug === item.slug);
@@ -814,6 +814,22 @@ const staticHomeSignals = () =>
   (profile.now || [])
     .map(staticHomeSignal)
     .join("\n");
+
+const staticHomeStat = (href, attr, value, key) => [
+  `<a class="hero-stat" href="${href}">`,
+  `  <strong ${attr}>${value}</strong>`,
+  `  <span data-i18n="${key}">${pairKey(key)}</span>`,
+  `</a>`
+].join("\n");
+
+const staticHomeStats = () => {
+  const demos = projects.filter((project) => project.demoUrl && project.preview).length;
+  return [
+    staticHomeStat("#work", "data-project-count", projects.length, "home.statBuilds"),
+    staticHomeStat("#notes", "data-note-count", notes.length, "home.statEssays"),
+    staticHomeStat("#demos", "data-demo-count", demos, "home.statDemos")
+  ].join("\n");
+};
 
 const staticHomeWorkCard = (project) => {
   const summary = oneLine(project.summary);
@@ -898,6 +914,7 @@ const staticHomeNotes = () =>
 
 const homeRegions = {
   "home-signals": staticHomeSignals,
+  "home-stats": staticHomeStats,
   "home-projects": staticHomeProjects,
   "home-demos": staticHomeDemos,
   "home-notes": staticHomeNotes

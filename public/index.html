@@ -44,9 +44,9 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=197" />
-    <link rel="stylesheet" href="./styles-home.css?v=31" />
+    <link rel="stylesheet" href="./styles-home.css?v=32" />
     <link rel="preload" href="./data-list.js?v=18" as="script" />
-    <link rel="preload" href="./app.js?v=138" as="script" />
+    <link rel="preload" href="./app.js?v=139" as="script" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -184,8 +184,35 @@
                 <a class="button primary" href="#work" data-i18n="cta.work"><span data-lang-zh>核心项目</span><span data-lang-en>Core builds</span></a>
                 <a class="button secondary" href="./showcase.html" data-i18n="cta.showcase"><span data-lang-zh>在线作品</span><span data-lang-en>Live work</span></a>
               </div>
+              <div class="hero-stats">
+                <!-- gen:home-stats start -->
+                <a class="hero-stat" href="#work">
+                  <strong data-project-count>6</strong>
+                  <span data-i18n="home.statBuilds"><span data-lang-zh>构建</span><span data-lang-en>Builds</span></span>
+                </a>
+                <a class="hero-stat" href="#notes">
+                  <strong data-note-count>13</strong>
+                  <span data-i18n="home.statEssays"><span data-lang-zh>随笔</span><span data-lang-en>Essays</span></span>
+                </a>
+                <a class="hero-stat" href="#demos">
+                  <strong data-demo-count>3</strong>
+                  <span data-i18n="home.statDemos"><span data-lang-zh>演示</span><span data-lang-en>Demos</span></span>
+                </a>
+                <!-- gen:home-stats end -->
+              </div>
             </div>
           </div>
+          <a class="hero-preview" href="https://quant.jameryw.dev" target="_blank" rel="noreferrer" aria-label="QuantAgent — live demo">
+            <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">quant.jameryw.dev</span></span>
+            <span class="hero-preview-frame">
+              <img src="./shots/quant-agent-v2.webp" alt="QuantAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="hero-preview-live" data-i18n="showcase.badge"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+            </span>
+            <span class="hero-preview-meta">
+              <span class="hero-preview-name">QuantAgent</span>
+              <span class="hero-preview-open"><span data-i18n="demo.open"><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
           <div class="hero-console reveal">
             <div class="console-top" aria-hidden="true">
               <span class="console-dots"><i></i><i></i><i></i></span>
@@ -454,7 +481,7 @@
 
     <script src="./data-list.js?v=18" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=138" defer fetchpriority="high"></script>
+    <script src="./app.js?v=139" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->
