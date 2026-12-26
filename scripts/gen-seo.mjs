@@ -788,7 +788,14 @@ const applyShowcasePrerender = (html) => {
    removes the JS dependency (no-JS visitors get the whole page) and the
    reservations: the markup is identical apart from bilingual pairs and the
    missing `.reveal`, and app.js re-renders the same thing on boot. */
-const homeRegionIndent = { "home-signals": 14, "home-stats": 16, "home-projects": 12, "home-demos": 12, "home-notes": 12 };
+const homeRegionIndent = {
+  "home-signals": 14,
+  "home-stats": 16,
+  "home-reel": 12,
+  "home-projects": 12,
+  "home-demos": 12,
+  "home-notes": 12
+};
 
 const staticHomeSignal = (item) => {
   const project = projects.find((entry) => entry.slug === item.slug);
@@ -828,6 +835,60 @@ const staticHomeStats = () => {
     staticHomeStat("#work", "data-project-count", projects.length, "home.statBuilds"),
     staticHomeStat("#notes", "data-note-count", notes.length, "home.statEssays"),
     staticHomeStat("#demos", "data-demo-count", demos, "home.statDemos")
+  ].join("\n");
+};
+
+const staticHeroReel = () => {
+  const demos = projects.filter((project) => project.demoUrl && project.preview);
+  if (!demos.length) return "";
+  const first = demos[0];
+  const slides = demos
+    .map((project, index) =>
+      [
+        `<a class="hero-reel-slide${index === 0 ? " is-active" : ""}" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" data-title="${esc(project.title)}" data-host="${esc(demoHost(project.demoUrl))}"${
+          index === 0 ? "" : ' aria-hidden="true" tabindex="-1"'
+        }>`,
+        `  <span class="hero-preview-frame">`,
+        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`,
+        `    <span class="hero-preview-live">${pairKey("showcase.badge")}</span>`,
+        `    <span class="hero-reel-progress" aria-hidden="true"><i></i></span>`,
+        `  </span>`,
+        `</a>`
+      ].join("\n")
+    )
+    .join("\n");
+  const dots = demos
+    .map(
+      (project, index) =>
+        `<button class="hero-reel-dot${index === 0 ? " is-active" : ""}" type="button" data-hero-reel-dot="${index}" aria-label="${esc(project.title)}"${
+          index === 0 ? ' aria-current="true"' : ""
+        }></button>`
+    )
+    .join("\n");
+  return [
+    `<span class="demo-bar">`,
+    `  <i></i><i></i><i></i>`,
+    `  <span class="demo-host" data-hero-reel-host>${esc(demoHost(first.demoUrl))}</span>`,
+    `  <span class="hero-reel-controls">`,
+    dots
+      .split("\n")
+      .map((line) => `    ${line}`)
+      .join("\n"),
+    `    <button class="hero-reel-toggle" type="button" aria-label="${esc(I18N.zh["home.reelPause"])}" data-i18n-aria="home.reelPause"><span class="hero-reel-toggle-icon" aria-hidden="true"></span></button>`,
+    `  </span>`,
+    `</span>`,
+    `<span class="hero-reel-viewport">`,
+    `  <span class="hero-reel-track">`,
+    slides
+      .split("\n")
+      .map((line) => `    ${line}`)
+      .join("\n"),
+    `  </span>`,
+    `</span>`,
+    `<span class="hero-preview-meta">`,
+    `  <span class="hero-preview-name" data-hero-reel-name>${esc(first.title)}</span>`,
+    `  <a class="hero-preview-open" data-hero-reel-open href="${esc(first.demoUrl)}" target="_blank" rel="noreferrer">${pairKey("demo.open")} <span aria-hidden="true">↗</span></a>`,
+    `</span>`
   ].join("\n");
 };
 
@@ -915,6 +976,7 @@ const staticHomeNotes = () =>
 const homeRegions = {
   "home-signals": staticHomeSignals,
   "home-stats": staticHomeStats,
+  "home-reel": staticHeroReel,
   "home-projects": staticHomeProjects,
   "home-demos": staticHomeDemos,
   "home-notes": staticHomeNotes

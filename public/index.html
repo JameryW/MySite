@@ -44,9 +44,9 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=197" />
-    <link rel="stylesheet" href="./styles-home.css?v=32" />
+    <link rel="stylesheet" href="./styles-home.css?v=33" />
     <link rel="preload" href="./data-list.js?v=18" as="script" />
-    <link rel="preload" href="./app.js?v=139" as="script" />
+    <link rel="preload" href="./app.js?v=140" as="script" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -202,17 +202,49 @@
               </div>
             </div>
           </div>
-          <a class="hero-preview" href="https://quant.jameryw.dev" target="_blank" rel="noreferrer" aria-label="QuantAgent — live demo">
-            <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">quant.jameryw.dev</span></span>
-            <span class="hero-preview-frame">
-              <img src="./shots/quant-agent-v2.webp" alt="QuantAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
-              <span class="hero-preview-live" data-i18n="showcase.badge"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+          <div class="hero-preview" data-hero-reel role="group" aria-label="作品演示" data-i18n-aria="home.reelLabel">
+            <!-- gen:home-reel start -->
+            <span class="demo-bar">
+              <i></i><i></i><i></i>
+              <span class="demo-host" data-hero-reel-host>xhs.jameryw.dev</span>
+              <span class="hero-reel-controls">
+                <button class="hero-reel-dot is-active" type="button" data-hero-reel-dot="0" aria-label="XhsGrowthAgent" aria-current="true"></button>
+                <button class="hero-reel-dot" type="button" data-hero-reel-dot="1" aria-label="QuantAgent"></button>
+                <button class="hero-reel-dot" type="button" data-hero-reel-dot="2" aria-label="UltimateCoders"></button>
+                <button class="hero-reel-toggle" type="button" aria-label="暂停轮播" data-i18n-aria="home.reelPause"><span class="hero-reel-toggle-icon" aria-hidden="true"></span></button>
+              </span>
+            </span>
+            <span class="hero-reel-viewport">
+              <span class="hero-reel-track">
+                <a class="hero-reel-slide is-active" href="https://xhs.jameryw.dev" target="_blank" rel="noreferrer" data-title="XhsGrowthAgent" data-host="xhs.jameryw.dev">
+                  <span class="hero-preview-frame">
+                    <img src="./shots/xhs-growth-agent-dark.webp" alt="XhsGrowthAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+                    <span class="hero-preview-live"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                    <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
+                  </span>
+                </a>
+                <a class="hero-reel-slide" href="https://quant.jameryw.dev" target="_blank" rel="noreferrer" data-title="QuantAgent" data-host="quant.jameryw.dev" aria-hidden="true" tabindex="-1">
+                  <span class="hero-preview-frame">
+                    <img src="./shots/quant-agent-v2.webp" alt="QuantAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+                    <span class="hero-preview-live"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                    <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
+                  </span>
+                </a>
+                <a class="hero-reel-slide" href="https://uc.jameryw.dev" target="_blank" rel="noreferrer" data-title="UltimateCoders" data-host="uc.jameryw.dev" aria-hidden="true" tabindex="-1">
+                  <span class="hero-preview-frame">
+                    <img src="./shots/ultimate-coders.webp" alt="UltimateCoders — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+                    <span class="hero-preview-live"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
+                    <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
+                  </span>
+                </a>
+              </span>
             </span>
             <span class="hero-preview-meta">
-              <span class="hero-preview-name">QuantAgent</span>
-              <span class="hero-preview-open"><span data-i18n="demo.open"><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">↗</span></span>
+              <span class="hero-preview-name" data-hero-reel-name>XhsGrowthAgent</span>
+              <a class="hero-preview-open" data-hero-reel-open href="https://xhs.jameryw.dev" target="_blank" rel="noreferrer"><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span> <span aria-hidden="true">↗</span></a>
             </span>
-          </a>
+            <!-- gen:home-reel end -->
+          </div>
           <div class="hero-console reveal">
             <div class="console-top" aria-hidden="true">
               <span class="console-dots"><i></i><i></i><i></i></span>
@@ -481,7 +513,7 @@
 
     <script src="./data-list.js?v=18" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=139" defer fetchpriority="high"></script>
+    <script src="./app.js?v=140" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->

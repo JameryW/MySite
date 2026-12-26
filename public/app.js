@@ -473,6 +473,9 @@ const I18N = {
     "home.statBuilds": "构建",
     "home.statEssays": "随笔",
     "home.statDemos": "演示",
+    "home.reelLabel": "作品演示",
+    "home.reelPause": "暂停轮播",
+    "home.reelPlay": "继续轮播",
     "home.workSummary": "当前主线上的增长 Agent、分布式编程与量化系统。",
     "home.demosSummary": "三个正在跑的系统——点进去是真实界面，不是渲染图。",
     "section.demosKicker": "Live Demos",
@@ -656,6 +659,9 @@ const I18N = {
     "home.statBuilds": "Builds",
     "home.statEssays": "Essays",
     "home.statDemos": "Demos",
+    "home.reelLabel": "Live work showcase",
+    "home.reelPause": "Pause showcase",
+    "home.reelPlay": "Resume showcase",
     "home.workSummary": "Growth Agents, distributed coding systems, and quant builds on the current main line.",
     "home.demosSummary": "Three systems running in production — real interfaces, not mockups.",
     "section.demosKicker": "Live Demos",
@@ -2007,10 +2013,97 @@ document.addEventListener("click", (event) => {
   setSiteLang(lang, true);
 });
 
+/* ── Home hero work reel ────────────────────────────────────────────────
+   The three live demos sit on one track. The active slide's progress bar
+   runs for --hero-reel-ms (CSS) and its animationend advances the track;
+   that gives us autoplay without an interval timer or layout reads.
+   Hover, the pause button and a hidden tab all freeze the same animation
+   (CSS animation-play-state), so nothing advances while paused. Without
+   JS the first slide stays put and the dots/pause are inert. */
+const setupHeroReel = () => {
+  const reel = document.querySelector("[data-hero-reel]");
+  if (!reel) return;
+  const track = reel.querySelector(".hero-reel-track");
+  const slides = [...reel.querySelectorAll(".hero-reel-slide")];
+  if (!track || slides.length < 2) return;
+  const dots = [...reel.querySelectorAll("[data-hero-reel-dot]")];
+  const nameNode = reel.querySelector("[data-hero-reel-name]");
+  const hostNode = reel.querySelector("[data-hero-reel-host]");
+  const openNode = reel.querySelector("[data-hero-reel-open]");
+  const toggle = reel.querySelector(".hero-reel-toggle");
+  let current = Math.max(
+    0,
+    slides.findIndex((slide) => slide.classList.contains("is-active"))
+  );
+  let paused = reduceMotion;
+  const activate = (next) => {
+    current = ((next % slides.length) + slides.length) % slides.length;
+    slides.forEach((slide, index) => {
+      const active = index === current;
+      slide.classList.toggle("is-active", active);
+      if (active) {
+        slide.removeAttribute("aria-hidden");
+        slide.removeAttribute("tabindex");
+      } else {
+        slide.setAttribute("aria-hidden", "true");
+        slide.setAttribute("tabindex", "-1");
+      }
+    });
+    dots.forEach((dot, index) => {
+      const active = index === current;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    const activeSlide = slides[current];
+    if (nameNode) nameNode.textContent = activeSlide.getAttribute("data-title") || "";
+    if (hostNode) hostNode.textContent = activeSlide.getAttribute("data-host") || "";
+    if (openNode) openNode.href = activeSlide.getAttribute("href") || "#";
+    track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+  };
+  const setPaused = (next) => {
+    paused = next;
+    reel.classList.toggle("is-paused", paused);
+    /* If the visitor resumes while the pointer is still on the card, let
+       the hover-pause rule stand aside until the pointer leaves; otherwise
+       "play" would look dead until mouse-out. */
+    reel.classList.toggle("is-forced-playing", !paused && reel.matches(":hover"));
+    if (!toggle) return;
+    const key = paused ? "home.reelPlay" : "home.reelPause";
+    const label = t(key);
+    toggle.setAttribute("data-i18n-aria", key);
+    if (label) toggle.setAttribute("aria-label", label);
+  };
+  reel.classList.add("is-reel");
+  activate(current);
+  if (toggle) {
+    if (reduceMotion) {
+      toggle.disabled = true;
+      toggle.removeAttribute("data-i18n-aria");
+    } else {
+      toggle.addEventListener("click", () => setPaused(!paused));
+    }
+  }
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => activate(index));
+  });
+  reel.addEventListener("pointerleave", () => {
+    reel.classList.remove("is-forced-playing");
+  });
+  reel.addEventListener("animationend", (event) => {
+    if (event.animationName !== "heroReelProgress" || paused) return;
+    if (!event.target || !event.target.closest(".hero-reel-slide")) return;
+    const active = slides[current];
+    if (!active || !active.contains(event.target)) return;
+    activate(current + 1);
+  });
+};
+
 applyChromeI18n();
 updateLangToggleUI();
 syncLangSeo();
 renderProjectSurfaces();
+setupHeroReel();
 
 /* Static chrome ships `.reveal` (hidden until revealed); adopted cards ship
    `[data-reveal]` and are visible from the HTML — they only get `.reveal` once

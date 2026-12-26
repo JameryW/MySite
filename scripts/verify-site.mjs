@@ -773,6 +773,7 @@ const featuredNotes = [...(siteData.notes || [])]
 const homeRegions = [
   ["home-signals", (siteData.profile && siteData.profile.now) || [], "home-signal-row"],
   ["home-stats", [1, 2, 3], "hero-stat"],
+  ["home-reel", demoProjectsWithPreview, "hero-reel-slide"],
   ["home-projects", featuredProjects, "work-card"],
   ["home-demos", demoProjectsWithPreview, "demo-card"],
   ["home-notes", featuredNotes, "note-card"]
@@ -800,6 +801,15 @@ for (const [attr, expected] of [
     homeProblem.push(`index.html: home-stats ${attr} is ${found ? found[1] : "missing"}, expected ${expected}`);
   }
 }
+const homeReelBlock = homeBlock("home-reel");
+const reelDots = (homeReelBlock.match(/class="hero-reel-dot(?: |")/g) || []).length;
+if (reelDots !== demoProjectsWithPreview.length) {
+  homeProblem.push(`index.html: home-reel ships ${reelDots} dots, expected ${demoProjectsWithPreview.length}`);
+}
+const activeReelSlides = (homeReelBlock.match(/class="hero-reel-slide is-active"/g) || []).length;
+if (activeReelSlides !== 1) {
+  homeProblem.push(`index.html: home-reel ships ${activeReelSlides} active slides, expected 1`);
+}
 for (const project of featuredProjects) {
   if (!indexPageHtml.includes(`project.html?slug=${project.slug}`)) homeProblem.push(`index.html: missing featured project ${project.slug}`);
 }
@@ -809,7 +819,7 @@ for (const note of featuredNotes) {
 if (homeProblem.length) fail(`home prerender: ${homeProblem.slice(0, 3).join(" | ")}`);
 else {
   pass(
-    `home prerender: ${(siteData.profile.now || []).length} signal rows + 3 stat cells + ${featuredProjects.length} work cards + ${
+    `home prerender: ${(siteData.profile.now || []).length} signal rows + 3 stat cells + ${demoProjectsWithPreview.length} reel slides + ${featuredProjects.length} work cards + ${
       demoProjectsWithPreview.length
     } demo cards + ${featuredNotes.length} note cards in index.html`
   );
