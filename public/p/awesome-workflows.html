@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jamery Wang | AwesomeWorkflows</title>
-    <meta name="description" content="一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。" />
+    <meta name="description" content="以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
     <meta property="og:title" content="Jamery Wang | AwesomeWorkflows" />
-    <meta property="og:description" content="一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。" />
+    <meta property="og:description" content="以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。" />
     <meta property="og:type" content="article" />
     <link rel="canonical" href="https://www.jameryw.dev/project.html?slug=awesome-workflows" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/project.html?slug=awesome-workflows" />
@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://www.jameryw.dev/og/project-awesome-workflows.jpg" />
     <meta name="twitter:image:alt" content="Jamery Wang | AwesomeWorkflows" />
     <meta name="twitter:title" content="Jamery Wang | AwesomeWorkflows" />
-    <meta name="twitter:description" content="一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。" />
+    <meta name="twitter:description" content="以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。" />
     <meta name="theme-color" content="#050816" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=203" />
-    <link rel="preload" href="./data.js?v=66" as="script" />
+    <link rel="preload" href="./data.js?v=67" as="script" />
     <link rel="preload" href="./app.js?v=146" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
 {
@@ -53,7 +53,7 @@
       "@id": "https://www.jameryw.dev/project.html?slug=awesome-workflows#work",
       "name": "AwesomeWorkflows",
       "headline": "Reusable Issue-Driven Delivery Workflow for AI Agents",
-      "description": "一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。",
+      "description": "以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。",
       "image": "https://www.jameryw.dev/og/project-awesome-workflows.jpg",
       "url": "https://www.jameryw.dev/project.html?slug=awesome-workflows",
       "author": {
@@ -179,7 +179,7 @@
         </nav>
         <p class="eyebrow">Agent Workflows / Lab</p>
         <h1 class="page-title is-medium">Awesome<wbr>Workflows<span>Reusable Issue-Driven Delivery Workflow for AI Agents</span></h1>
-        <p class="page-lead"><span data-lang-zh>一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。</span><span data-lang-en>An Issue-centered delivery workflow that combines Matt Pocock&#39;s engineering skills with the Trellis task lifecycle: clarify (grill-with-docs/wayfinder), prototype and spec (prototype/to-spec), vertically sliced tickets with blocking edges (to-tickets), then isolated implement / verify / commit. Codex, Claude Code, Grok Build, and DeepSeek Harness share one delivery contract through their skills directories. GitHub Issues are preferred; without auth it falls back to local Markdown tickets under .scratch/.</span></p>
+        <p class="page-lead"><span data-lang-zh>以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。</span><span data-lang-en>An Issue-centered delivery workflow for AI agents: from clarification, prototype, and spec to vertically sliced tickets, then implement, verify, and commit — shared across Codex, Claude Code, Grok Build, and DeepSeek Harness.</span></p>
         <p class="listing-hero-meta detail-hero-meta" aria-label="项目信号">
           <span>Architect / Builder</span>
           <span><span data-lang-zh>更新 2026-09-03</span><span data-lang-en>Updated 2026-09-03</span></span>
@@ -196,27 +196,27 @@
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
       <h3><span data-lang-zh>完整交付链</span><span data-lang-en>Full delivery chain</span></h3>
-      <p><span data-lang-zh>Idea <wbr>→ grill-with-docs/<wbr>wayfinder <wbr>→ prototype <wbr>→ to-spec <wbr>→ to-tickets（带 blocking edges）<wbr>→ tdd <wbr>→ 实现 <wbr>→ Trellis check + code-review <wbr>→ commit gate。</span><span data-lang-en>Idea <wbr>→ grill-with-docs/<wbr>wayfinder <wbr>→ prototype <wbr>→ to-spec <wbr>→ to-tickets (with blocking edges) <wbr>→ tdd <wbr>→ implement <wbr>→ Trellis check + code-review <wbr>→ commit gate.</span></p>
+      <p><span data-lang-zh>Idea <wbr>→ 规格 <wbr>→ Tickets <wbr>→ TDD <wbr>→ 实现 <wbr>→ code-review <wbr>→ commit。</span><span data-lang-en>Idea <wbr>→ spec <wbr>→ tickets <wbr>→ TDD <wbr>→ implement <wbr>→ code-review <wbr>→ commit.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
-      <h3><span data-lang-zh>多平台同一套约定</span><span data-lang-en>One contract across platforms</span></h3>
-      <p><span data-lang-zh>Codex `$codex-issue-flow`、Claude Code `/<wbr>issue-delivery-flow`、Grok Build 与 DeepSeek Harness 各自入口，共享 .agents/<wbr>skills/<wbr> 技能主体。</span><span data-lang-en>Codex `$codex-issue-flow`, Claude Code `/<wbr>issue-delivery-flow`, plus Grok Build and DeepSeek Harness entrypoints sharing `.agents/<wbr>skills/<wbr>`.</span></p>
+      <h3><span data-lang-zh>多平台共享</span><span data-lang-en>Shared across platforms</span></h3>
+      <p><span data-lang-zh>四个平台通过各自入口共用 .agents/<wbr>skills/<wbr> 技能主体。</span><span data-lang-en>Four tools use their own entrypoints over one .agents/<wbr>skills/<wbr> skill core.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
-      <h3><span data-lang-zh>Matt Pocock 技能集</span><span data-lang-en>Matt Pocock skill set (14+)</span></h3>
-      <p><span data-lang-zh>内置 14+ 个（grilling、grill-with-docs、wayfinder、prototype、to-spec、to-tickets、tdd、implement、code-review、triage、domain-modeling 等），MIT 许可并附来源与许可文件。</span><span data-lang-en>Grilling, grill-with-docs, wayfinder, prototype, to-spec, to-tickets, tdd, implement, code-review, triage, domain-modeling, and more — MIT with attribution.</span></p>
+      <h3><span data-lang-zh>Matt Pocock 技能集</span><span data-lang-en>Matt Pocock skill set</span></h3>
+      <p><span data-lang-zh>内置 14+ 个工程技能，MIT 许可并附来源。</span><span data-lang-en>14+ engineering skills, MIT-licensed with attribution.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
       <h3><span data-lang-zh>Trellis 集成</span><span data-lang-en>Trellis integration</span></h3>
-      <p><span data-lang-zh>Docs/<wbr>agents/<wbr>trellis.md 明确初始化前置条件，一张实现 ticket 对应一个新 Codex task + Trellis task；Trellis 运行时不在仓库内复制。</span><span data-lang-en>Docs/<wbr>agents/<wbr>trellis.md states the init prerequisites; one implement ticket maps to one new Codex task + Trellis task without vendoring the Trellis runtime.</span></p>
+      <p><span data-lang-zh>一张实现 ticket 对应一个新的 Codex task 与 Trellis task。</span><span data-lang-en>One implement ticket maps to a new Codex task plus Trellis task.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 05</p>
       <h3><span data-lang-zh>Issue Tracker</span><span data-lang-en>Issue tracker</span></h3>
-      <p><span data-lang-zh>优先 GitHub Issues，gh 未认证自动降级为 .scratch/<wbr> 本地 Markdown ticket，远程修改需显式授权；附自检脚本 scripts/<wbr>check-codex-issue-flow.py 验证接线完整性。</span><span data-lang-en>Prefers GitHub Issues; without `gh` auth it falls back to `.scratch/<wbr>` Markdown tickets, and remote edits need explicit approval — plus `scripts/<wbr>check-codex-issue-flow.py` for wiring checks.</span></p>
+      <p><span data-lang-zh>优先 GitHub Issues，未认证时降级为 .scratch/<wbr> 本地 Markdown。</span><span data-lang-en>Prefers GitHub Issues; without auth it falls back to local Markdown tickets under .scratch/<wbr>.</span></p>
     </article>
   </div>
 </section>
@@ -277,7 +277,7 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data.js?v=66" defer fetchpriority="high"></script>
+    <script src="./data.js?v=67" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
     <script src="./app.js?v=146" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>

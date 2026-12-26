@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jamery Wang | RealQuantEngine</title>
-    <meta name="description" content="基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。" />
+    <meta name="description" content="模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
     <meta property="og:title" content="Jamery Wang | RealQuantEngine" />
-    <meta property="og:description" content="基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。" />
+    <meta property="og:description" content="模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。" />
     <meta property="og:type" content="article" />
     <link rel="canonical" href="https://www.jameryw.dev/project.html?slug=real-quant-engine" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/project.html?slug=real-quant-engine" />
@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://www.jameryw.dev/og/project-real-quant-engine.jpg" />
     <meta name="twitter:image:alt" content="Jamery Wang | RealQuantEngine" />
     <meta name="twitter:title" content="Jamery Wang | RealQuantEngine" />
-    <meta name="twitter:description" content="基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。" />
+    <meta name="twitter:description" content="模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。" />
     <meta name="theme-color" content="#050816" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=203" />
-    <link rel="preload" href="./data.js?v=66" as="script" />
+    <link rel="preload" href="./data.js?v=67" as="script" />
     <link rel="preload" href="./app.js?v=146" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
 {
@@ -53,7 +53,7 @@
       "@id": "https://www.jameryw.dev/project.html?slug=real-quant-engine#work",
       "name": "RealQuantEngine",
       "headline": "Modular Quant Trading Engine",
-      "description": "基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。",
+      "description": "模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。",
       "image": "https://www.jameryw.dev/og/project-real-quant-engine.jpg",
       "url": "https://www.jameryw.dev/project.html?slug=real-quant-engine",
       "author": {
@@ -179,7 +179,7 @@
         </nav>
         <p class="eyebrow">Quant Engine / Active</p>
         <h1 class="page-title is-medium">Real<wbr>Quant<wbr>Engine<span>Modular Quant Trading Engine</span></h1>
-        <p class="page-lead"><span data-lang-zh>基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。</span><span data-lang-en>A modular quant trading library that combines primary strategies (MRP, Chan), auxiliary signals (MACD, DualMA), regime detectors (Bollinger, RSI), and filters. A broker adapter talks to Futu for live and dry-run modes, with risk control, state management, and a daemon path.</span></p>
+        <p class="page-lead"><span data-lang-zh>模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。</span><span data-lang-en>A modular quant trading engine combining primary strategies, auxiliary signals, regime detectors, and filters, with Futu live and dry-run broker adapters.</span></p>
         <p class="listing-hero-meta detail-hero-meta" aria-label="项目信号">
           <span>Architect / Builder</span>
           <span><span data-lang-zh>更新 2026-10-21</span><span data-lang-en>Updated 2026-10-21</span></span>
@@ -195,23 +195,23 @@
   <div class="build-track-grid">
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
-      <h3><span data-lang-zh>模块化策略架构</span><span data-lang-en>Modular strategy stack</span></h3>
-      <p><span data-lang-zh>Primary 主策略生成信号，Auxiliary 辅助策略提供参考，Regime 检测市场状态，Filter 决定执行。</span><span data-lang-en>Primary emits signals, Auxiliary adds context, Regime reads market state, Filter decides execution.</span></p>
+      <h3><span data-lang-zh>模块化架构</span><span data-lang-en>Modular stack</span></h3>
+      <p><span data-lang-zh>Primary 产生信号，Auxiliary 补充参考，Regime 判断状态，Filter 决定执行。</span><span data-lang-en>Primary emits signals, Auxiliary adds context, Regime reads state, Filter decides execution.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
-      <h3><span data-lang-zh>MRP v3 主策略</span><span data-lang-en>MRP v3 primary</span></h3>
-      <p><span data-lang-zh>含 Trend、MeanRevert、VolBreakout、Defensive 四个子策略，自适应参与系数。</span><span data-lang-en>Four sub-strategies — Trend, MeanRevert, VolBreakout, Defensive — plus adaptive participation.</span></p>
+      <h3><span data-lang-zh>MRP v3</span><span data-lang-en>MRP v3</span></h3>
+      <p><span data-lang-zh>Trend、MeanRevert、VolBreakout、Defensive 四个子策略自适应参与。</span><span data-lang-en>Four sub-strategies — Trend, MeanRevert, VolBreakout, Defensive — with adaptive participation.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
-      <h3><span data-lang-zh>券商适配器</span><span data-lang-en>Futu broker adapter</span></h3>
-      <p><span data-lang-zh>对接 Futu，支持 dry-run 和实盘双模式，含风控管理与守护进程。</span><span data-lang-en>Dry-run and live modes, risk controls, and daemon operation.</span></p>
+      <h3><span data-lang-zh>Futu 适配器</span><span data-lang-en>Futu adapter</span></h3>
+      <p><span data-lang-zh>支持 dry-run 与实盘，含风控管理和守护进程。</span><span data-lang-en>Dry-run and live modes with risk controls and daemon operation.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
-      <h3><span data-lang-zh>完整工具链</span><span data-lang-en>Full toolchain</span></h3>
-      <p><span data-lang-zh>交易安全检查、指标计算、凭证管理和服务监控。</span><span data-lang-en>Trade safety checks, indicator math, credential handling, and service monitoring.</span></p>
+      <h3><span data-lang-zh>完整工具链</span><span data-lang-en>Toolchain</span></h3>
+      <p><span data-lang-zh>交易安全检查、指标计算、凭证管理与服务监控。</span><span data-lang-en>Trade safety checks, indicator math, credential handling, and service monitoring.</span></p>
     </article>
   </div>
 </section>
@@ -276,7 +276,7 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data.js?v=66" defer fetchpriority="high"></script>
+    <script src="./data.js?v=67" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
     <script src="./app.js?v=146" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>

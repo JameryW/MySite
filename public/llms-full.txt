@@ -36,23 +36,23 @@ Stack: LangGraph, Kernel Runtime, Python, Vue 3, hy-memory
 Summary: 小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。
 Summary (EN): Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.
 
-Overview: 面向小红书的 AI 内容运营工作台。LangGraph 只负责执行任务图；状态、上下文、工具、调度和决策由下方确定性内核层承担。从趋势发现到可审核笔记包，证据链全程可见；发布前保留人工确认。公开部署提供 Showcase 与 Workflow Replay，登录后进入按账号隔离的创作与分析工作区。
+Overview: 面向小红书的 AI 内容运营工作台：LangGraph 跑任务图，确定性内核承载状态、上下文与调度；发布前保留人工确认。
 
-Overview (EN): An AI content-ops workbench for Xiaohongshu. LangGraph only executes the task graph; state, context, tools, scheduling, and decisions live in deterministic Kernel layers underneath. From trend discovery to a reviewable note package, the evidence chain stays visible, and publishing keeps a human confirmation boundary. The public deploy offers Showcase and Workflow Replay; after login you get account-scoped create and analytics workspaces.
+Overview (EN): An AI content-ops workbench for Xiaohongshu: LangGraph runs the task graph while a deterministic Kernel owns state, context, and scheduling, with human approval before publishing.
 
 Highlights:
-- 内核分层：RuntimeState / Artifact / Event、Context Compiler、Tool Runtime、Durable Scheduler、Decision/Action Gate。
-- 公开产品面：Showcase 浏览已授权案例；Workflow Replay 逐步回放从趋势发现到内容审核的证据链。
-- 登录工作区：趋势发现 / 商单 Brief / 自由创作三条路径，配套 analytics、草稿闭环与按账号隔离。
-- 可选记忆：hy-memory 默认关闭，把跨会话偏好与运营经验沉淀为可检索资产。
-- 多端复用：同一套工作流可从 Web UI、CLI、API 或终端扩展复用，支持断点续跑与安全 takeover。
+- 内核分层：RuntimeState、Context Compiler、Tool Runtime 与 Durable Scheduler 分工明确。
+- 公开产品面：Showcase 浏览案例，Workflow Replay 回放从趋势到审核的证据链。
+- 登录工作区：趋势发现、Brief 与自由创作三条路径，含 analytics 与账号隔离。
+- 可选记忆：hy-memory 默认关闭，可按需沉淀跨会话偏好。
+- 多端复用：同一工作流可在 Web UI、CLI、API 与终端扩展间复用。
 
 Highlights (EN):
-- Kernel layers: RuntimeState / Artifact / Event, Context Compiler, Tool Runtime, Durable Scheduler, Decision/Action Gate.
-- Public surface: Showcase browses approved cases; Workflow Replay steps through the evidence chain from trend discovery to review.
-- Signed-in workspace: trend discovery / brief / free-create paths, with analytics, draft loops, and account isolation.
-- Optional memory: hy-memory stays off by default and can retain cross-session preferences as searchable assets.
-- Multi-surface reuse: the same workflow runs from Web UI, CLI, API, or terminal extensions, with resume and safe takeover.
+- Kernel layers: RuntimeState, Context Compiler, Tool Runtime, and Durable Scheduler.
+- Public surface: Showcase browses cases; Workflow Replay steps through the evidence chain.
+- Signed-in workspace: trend discovery, brief, and free-create paths with analytics and account isolation.
+- Optional memory: hy-memory stays off by default and can retain cross-session preferences.
+- Multi-surface reuse: one workflow runs from Web UI, CLI, API, or terminal extensions.
 
 Outputs:
 - Kernel layers
@@ -71,21 +71,21 @@ Stack: Python, LLM, Code-as-Policy, SQLite, Bandit
 Summary: 代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。
 Summary (EN): A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.
 
-Overview: 传统强化学习用神经网络权重表达策略，本框架用可执行代码。策略是可读的、可验证的、可调试的。每次有效更新直接跳转到新策略，旧能力固化为回归测试防止遗忘，历史补丁折叠为简洁表示。
+Overview: 用可执行代码代替神经网络权重来表达策略：策略可读、可验证、可调试，每次有效更新直接跳到新策略。
 
-Overview (EN): Classic RL stores policy in neural weights. This framework stores policy as executable code: readable, checkable, and debuggable. Each valid update jumps straight to a new strategy; old capability hardens into regression tests so it isn't forgotten; historical patches fold into a compact representation.
+Overview (EN): A heuristic agent framework that stores policy as executable code instead of neural weights — readable, testable, and debuggable, with each valid update jumping straight to a new strategy.
 
 Highlights:
-- 代码即策略 — 策略是可读代码，不是黑盒权重，可解释、可验证、可调试。
-- 迭代即学习 — 一次有效更新直接跳转到新策略，无需梯度下降的漫长训练。
-- 测试即记忆 — 旧能力固化为回归测试，防止策略更新导致能力遗忘。
-- 三层策略生成管线：生成→验证→shadow 晋升，含 Bandit 臂统计和健康检查闭环。
+- 代码即策略：策略是可读代码，不是黑盒权重。
+- 迭代即学习：一次有效更新直接切换新策略。
+- 测试即记忆：旧能力固化为回归测试，防止遗忘。
+- 三层管线：生成 → 验证 → shadow 晋升，含 Bandit 统计与健康检查。
 
 Highlights (EN):
-- Code as policy — strategies are readable code, not black-box weights: explainable, verifiable, debuggable.
-- Iteration as learning — one valid update jumps to a new strategy without long gradient training.
-- Tests as memory — old capability hardens into regression tests so updates don't erase what already worked.
-- Three-stage policy pipeline: generate → validate → shadow promote, with Bandit arm stats and a health-check loop.
+- Code as policy: strategies are readable code, not black-box weights.
+- Iteration as learning: one valid update jumps straight to a new strategy.
+- Tests as memory: old capability hardens into regression tests so updates don't erase it.
+- Three-stage pipeline: generate → validate → shadow promote, with Bandit stats and health checks.
 
 Outputs:
 - Code-as-policy
@@ -103,21 +103,21 @@ Stack: Python, Trading, Futu, Risk Management, Modular Strategy
 Summary: 模块化量化策略库 — 多策略编排、券商适配和风控管理的交易引擎，支持 Futu 实盘与 dry-run。
 Summary (EN): A modular quant strategy library — multi-strategy orchestration, broker adapters, and risk controls, with Futu live trading and dry-run.
 
-Overview: 基于模块化架构的量化交易策略库，支持主策略（MRP、Chan）、辅助策略（MACD、DualMA）、市场状态检测（Bollinger、RSI）和过滤器的多层组合。通过券商适配器对接 Futu 实盘，含风控管理、状态管理和守护进程模式。
+Overview: 模块化量化交易引擎：主策略、辅助信号、市场状态与过滤器自由组合，通过券商适配器支持 Futu 实盘与 dry-run。
 
-Overview (EN): A modular quant trading library that combines primary strategies (MRP, Chan), auxiliary signals (MACD, DualMA), regime detectors (Bollinger, RSI), and filters. A broker adapter talks to Futu for live and dry-run modes, with risk control, state management, and a daemon path.
+Overview (EN): A modular quant trading engine combining primary strategies, auxiliary signals, regime detectors, and filters, with Futu live and dry-run broker adapters.
 
 Highlights:
-- 模块化策略架构 — Primary 主策略生成信号，Auxiliary 辅助策略提供参考，Regime 检测市场状态，Filter 决定执行。
-- MRP v3 主策略：含 Trend、MeanRevert、VolBreakout、Defensive 四个子策略，自适应参与系数。
-- 券商适配器：对接 Futu，支持 dry-run 和实盘双模式，含风控管理与守护进程。
-- 完整工具链：交易安全检查、指标计算、凭证管理和服务监控。
+- 模块化架构：Primary 产生信号，Auxiliary 补充参考，Regime 判断状态，Filter 决定执行。
+- MRP v3：Trend、MeanRevert、VolBreakout、Defensive 四个子策略自适应参与。
+- Futu 适配器：支持 dry-run 与实盘，含风控管理和守护进程。
+- 完整工具链：交易安全检查、指标计算、凭证管理与服务监控。
 
 Highlights (EN):
-- Modular strategy stack — Primary emits signals, Auxiliary adds context, Regime reads market state, Filter decides execution.
-- MRP v3 primary: four sub-strategies — Trend, MeanRevert, VolBreakout, Defensive — plus adaptive participation.
-- Futu broker adapter: dry-run and live modes, risk controls, and daemon operation.
-- Full toolchain: trade safety checks, indicator math, credential handling, and service monitoring.
+- Modular stack: Primary emits signals, Auxiliary adds context, Regime reads state, Filter decides execution.
+- MRP v3: four sub-strategies — Trend, MeanRevert, VolBreakout, Defensive — with adaptive participation.
+- Futu adapter: dry-run and live modes with risk controls and daemon operation.
+- Toolchain: trade safety checks, indicator math, credential handling, and service monitoring.
 
 Outputs:
 - Modular strategy stack
@@ -135,20 +135,20 @@ Stack: Python, Backtest, arXiv Research, CI/CD, Strategy Prototyping
 Summary: 受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。
 Summary (EN): Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.
 
-Overview: 受 arXiv 量化研究启发的策略原型集合，包含 10 个策略模块（Dual MA、Chan 缠论、VGRSI、Gap 缺口、Trend 强度、MRP 多因子等），配有完整回测引擎、测试套件和 CI Pipeline。
+Overview: 受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。
 
-Overview (EN): A research-to-code set of quant strategy prototypes inspired by arXiv papers: 10 modules (Dual MA, Chan, VGRSI, Gap, Trend strength, MRP multifactor, and more), a full backtest engine, test suite, and CI pipeline.
+Overview (EN): Ten arXiv-inspired quant strategy prototypes with a backtest engine, test suite, and CI pipeline.
 
 Highlights:
-- 10 个策略模块：Dual MA、Chan 缠论、VGRSI、Gap 缺口、Trend 强度、MRP 多因子等（从论文思路落地到可回测代码）。
-- 完整回测引擎：含 metrics、portfolio 和 data_fetcher 模块，支持港股和 A 股回测。
-- 测试与 CI：186 个测试用例，覆盖率约 91%；GitHub Actions 跟踪套件通过率约 60%。
-- 批量回测报告：按策略分组配置、按日期归档报告，支持参数化批量回测。
+- 10 个策略模块：Dual MA、Chan、VGRSI、Gap、Trend、MRP 等。
+- 回测引擎：含 metrics、portfolio 与 data_fetcher，支持港股和 A 股。
+- 测试与 CI：186 个用例、约 91% 覆盖率；GitHub Actions 跟踪套件通过率约 60%。
+- 批量报告：按策略分组配置，按日期归档，支持参数化批量回测。
 
 Highlights (EN):
-- 10 strategy modules: Dual MA, Chan, VGRSI, Gap, Trend strength, MRP multifactor, and more — paper ideas turned into backtestable code.
-- Backtest engine: metrics, portfolio, and data_fetcher modules for HK and A-share runs.
-- Tests & CI: 186 tests at ~91% coverage; GitHub Actions tracked suite ~60% pass rate.
+- 10 strategy modules: Dual MA, Chan, VGRSI, Gap, Trend, MRP, and more.
+- Backtest engine: metrics, portfolio, and data_fetcher for HK and A-share runs.
+- Tests & CI: 186 tests at ~91% coverage; GitHub Actions tracks a ~60% pass rate.
 - Batch reports: strategy-grouped configs and date-archived reports for parameterized runs.
 
 Outputs:
@@ -167,25 +167,23 @@ Stack: Rust, Python, DAG, NATS, gRPC, Qdrant, WebRTC
 Summary: 通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。
 Summary (EN): A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.
 
-Overview: 通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。
+Overview: 通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。
 
-Overview (EN): A general-purpose distributed agent runtime: one entry point connects the Gateway, Workers, retrieval, memory and realtime decisions, turning coding, personal assistance, research and automation tasks into schedulable, observable, recoverable execution chains. The default Docker app pairs Web Dashboard, Rust Gateway, NATS and Python Workers; tasks become DAG nodes that dispatch when dependencies clear and stream lifecycle events. Workers can run xAI Grok Build, Claude Code, Codex, OpenCode, oh-my-pi, MiMo Code or a local harness; the operations dashboard covers tasks, Workers, events, scheduling, retrieval and realtime decisions.
+Overview (EN): A general-purpose distributed agent runtime: one entry point connects Gateway, Workers, retrieval, memory, and realtime decisions, turning coding, research, assistant, and automation tasks into schedulable, recoverable DAG execution chains.
 
 Highlights:
-- 多智能体模式：coding / personal / research / automation 共享同一 Gateway、Worker、记忆与审计链；Agent kind 决定规划方式，执行适配器独立选择。
-- DAG 编排与运营面板：Rust Gateway 按依赖派发，Dashboard 展示任务、Worker、事件、调度与检索，gRPC / gRPC-Web 统一接口。
-- 实时媒体网关与决策模型：uc-media 协商 WebRTC（Opus / H.264 STIME / 有序 JSON 数据通道），Valen CUA 从画面定位点击目标；实时决策视图带截图 grounding overlay 与回退标签。
-- 跨仓库混合检索：一次查询组合 Text / Semantic / AST，覆盖多个已索引 Git 仓库；分层记忆落 TiKV、Qdrant、PostgreSQL，可回退内存。
-- 推理与部署：可选 MetaInfer 后端做模型移植、kernel/runtime 工具与 trace 分析；支持本机 OMP、Docker Gateway、Compose 或多 Worker 集群。
-- 公开部署：已上线 agents.jameryw.dev；产品首页、真实界面截图与功能展示可直接浏览，登录后进入运营面板。
+- 多智能体模式：coding、personal、research、automation 共享 Gateway、Worker 与记忆。
+- DAG 编排：Rust Gateway 按依赖派发，Dashboard 展示任务、Worker、事件与调度。
+- 实时媒体：uc-media 协商 WebRTC，Valen CUA 从画面定位点击目标。
+- 跨仓库混合检索：一次查询组合 Text、Semantic 与 AST，覆盖多个 Git 仓库。
+- 推理与部署：支持 MetaInfer、本机 OMP、Docker 或多 Worker 集群；已上线 agents.jameryw.dev。
 
 Highlights (EN):
-- Multiple agent modes: coding / personal / research / automation share the same Gateway, Workers, memory and audit trail; agent kind shapes planning while the execution adapter stays independent.
-- DAG orchestration and operations dashboard: the Rust Gateway dispatches ready nodes; Dashboard shows tasks, Workers, events, scheduling and retrieval over unified gRPC / gRPC-Web interfaces.
-- Realtime media gateway and decision model: uc-media negotiates WebRTC (Opus / H.264 STIME / ordered JSON data channel), while Valen CUA grounds click targets from frames; the realtime decision view adds screenshot grounding overlay and fallback labels.
-- Cross-repository hybrid retrieval: one query mixes Text / Semantic / AST across indexed Git repos; layered memory uses TiKV, Qdrant and PostgreSQL with an in-memory fallback.
-- Inference and deployment: an optional MetaInfer backend covers model porting, kernel/runtime tools and trace analysis; run local OMP, Docker Gateway, Compose or a multi-Worker cluster.
-- Public deployment: live at agents.jameryw.dev — browse the product home, real interface screenshots and feature sections; sign in for the operations dashboard.
+- Multiple agent modes: coding, personal, research, and automation share one Gateway, Worker pool, and memory.
+- DAG orchestration: the Rust Gateway dispatches ready nodes; Dashboard shows tasks, Workers, events, and scheduling.
+- Realtime media gateway: the uc-media gateway negotiates WebRTC; Valen CUA grounds click targets from frames.
+- Cross-repository hybrid retrieval: one query mixes Text, Semantic, and AST across indexed Git repos.
+- Inference & deployment: MetaInfer, local OMP, Docker, or multi-Worker clusters — live at agents.jameryw.dev.
 
 Outputs:
 - Agent modes
@@ -206,23 +204,23 @@ Stack: Agent Skills, Trellis, Codex, Claude Code, GitHub Issues
 Summary: 可在 Codex / Claude Code / Grok Build / DeepSeek Harness 复用的 Issue 驱动交付工作流 — 整合 Matt Pocock 工程技能与 Trellis 任务生命周期。
 Summary (EN): Issue-driven delivery workflows reusable across Codex / Claude Code / Grok Build / DeepSeek Harness — Matt Pocock engineering skills plus the Trellis task lifecycle.
 
-Overview: 一套以 Issue 为中心的交付工作流，把 Matt Pocock 的工程技能与 Trellis 任务生命周期组合起来：从澄清需求（grill-with-docs/wayfinder）、原型与规格（prototype/to-spec），到带阻塞依赖的垂直切片 Tickets（to-tickets），再到隔离的实现、验证与提交。Codex、Claude Code、Grok Build、DeepSeek Harness 四个平台通过各自的 skills 目录共享同一套交付约定；GitHub 是优先 Issue tracker，未认证时自动降级为 .scratch/ 本地 Markdown ticket。
+Overview: 以 Issue 为中心的 AI 交付工作流：从需求澄清、原型、规格到垂直切片 Tickets，再进入实现、验证与提交；Codex、Claude Code、Grok Build 与 DeepSeek Harness 共用一套约定。
 
-Overview (EN): An Issue-centered delivery workflow that combines Matt Pocock's engineering skills with the Trellis task lifecycle: clarify (grill-with-docs/wayfinder), prototype and spec (prototype/to-spec), vertically sliced tickets with blocking edges (to-tickets), then isolated implement / verify / commit. Codex, Claude Code, Grok Build, and DeepSeek Harness share one delivery contract through their skills directories. GitHub Issues are preferred; without auth it falls back to local Markdown tickets under .scratch/.
+Overview (EN): An Issue-centered delivery workflow for AI agents: from clarification, prototype, and spec to vertically sliced tickets, then implement, verify, and commit — shared across Codex, Claude Code, Grok Build, and DeepSeek Harness.
 
 Highlights:
-- 完整交付链：idea → grill-with-docs/wayfinder → prototype → to-spec → to-tickets（带 blocking edges）→ tdd → 实现 → Trellis check + code-review → commit gate。
-- 多平台同一套约定：Codex `$codex-issue-flow`、Claude Code `/issue-delivery-flow`、Grok Build 与 DeepSeek Harness 各自入口，共享 .agents/skills/ 技能主体。
-- Matt Pocock 技能集：内置 14+ 个（grilling、grill-with-docs、wayfinder、prototype、to-spec、to-tickets、tdd、implement、code-review、triage、domain-modeling 等），MIT 许可并附来源与许可文件。
-- Trellis 集成：docs/agents/trellis.md 明确初始化前置条件，一张实现 ticket 对应一个新 Codex task + Trellis task；Trellis 运行时不在仓库内复制。
-- Issue Tracker：优先 GitHub Issues，gh 未认证自动降级为 .scratch/ 本地 Markdown ticket，远程修改需显式授权；附自检脚本 scripts/check-codex-issue-flow.py 验证接线完整性。
+- 完整交付链：idea → 规格 → Tickets → TDD → 实现 → code-review → commit。
+- 多平台共享：四个平台通过各自入口共用 .agents/skills/ 技能主体。
+- Matt Pocock 技能集：内置 14+ 个工程技能，MIT 许可并附来源。
+- Trellis 集成：一张实现 ticket 对应一个新的 Codex task 与 Trellis task。
+- Issue Tracker：优先 GitHub Issues，未认证时降级为 .scratch/ 本地 Markdown。
 
 Highlights (EN):
-- Full delivery chain: idea → grill-with-docs/wayfinder → prototype → to-spec → to-tickets (with blocking edges) → tdd → implement → Trellis check + code-review → commit gate.
-- One contract across platforms: Codex `$codex-issue-flow`, Claude Code `/issue-delivery-flow`, plus Grok Build and DeepSeek Harness entrypoints sharing `.agents/skills/`.
-- Matt Pocock skill set (14+): grilling, grill-with-docs, wayfinder, prototype, to-spec, to-tickets, tdd, implement, code-review, triage, domain-modeling, and more — MIT with attribution.
-- Trellis integration: docs/agents/trellis.md states the init prerequisites; one implement ticket maps to one new Codex task + Trellis task without vendoring the Trellis runtime.
-- Issue tracker: prefers GitHub Issues; without `gh` auth it falls back to `.scratch/` Markdown tickets, and remote edits need explicit approval — plus `scripts/check-codex-issue-flow.py` for wiring checks.
+- Full delivery chain: idea → spec → tickets → TDD → implement → code-review → commit.
+- Shared across platforms: four tools use their own entrypoints over one .agents/skills/ skill core.
+- Matt Pocock skill set: 14+ engineering skills, MIT-licensed with attribution.
+- Trellis integration: one implement ticket maps to a new Codex task plus Trellis task.
+- Issue tracker: prefers GitHub Issues; without auth it falls back to local Markdown tickets under .scratch/.
 
 Outputs:
 - Delivery chain

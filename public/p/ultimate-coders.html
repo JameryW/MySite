@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jamery Wang | UltimateAgents</title>
-    <meta name="description" content="通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。" />
+    <meta name="description" content="通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
     <meta property="og:title" content="Jamery Wang | UltimateAgents" />
-    <meta property="og:description" content="通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。" />
+    <meta property="og:description" content="通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。" />
     <meta property="og:type" content="article" />
     <link rel="canonical" href="https://www.jameryw.dev/project.html?slug=ultimate-coders" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/project.html?slug=ultimate-coders" />
@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://www.jameryw.dev/og/project-ultimate-coders.jpg" />
     <meta name="twitter:image:alt" content="Jamery Wang | UltimateAgents" />
     <meta name="twitter:title" content="Jamery Wang | UltimateAgents" />
-    <meta name="twitter:description" content="通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。" />
+    <meta name="twitter:description" content="通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。" />
     <meta name="theme-color" content="#050816" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=203" />
-    <link rel="preload" href="./data.js?v=66" as="script" />
+    <link rel="preload" href="./data.js?v=67" as="script" />
     <link rel="preload" href="./app.js?v=146" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
 {
@@ -54,7 +54,7 @@
       "@id": "https://www.jameryw.dev/project.html?slug=ultimate-coders#work",
       "name": "UltimateAgents",
       "headline": "Observable Agent Runtime",
-      "description": "通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。",
+      "description": "通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。",
       "image": "https://www.jameryw.dev/og/project-ultimate-coders.jpg",
       "url": "https://www.jameryw.dev/project.html?slug=ultimate-coders",
       "author": {
@@ -181,7 +181,7 @@
           </nav>
           <p class="eyebrow">Agent Runtime / Active</p>
           <h1 class="page-title is-medium">Ultimate<wbr>Agents<span>Observable Agent Runtime</span></h1>
-          <p class="page-lead"><span data-lang-zh>通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。</span><span data-lang-en>A general-purpose distributed agent runtime: one entry point connects the Gateway, Workers, retrieval, memory and realtime decisions, turning coding, personal assistance, research and automation tasks into schedulable, observable, recoverable execution chains. The default Docker app pairs Web Dashboard, Rust Gateway, NATS and Python Workers; tasks become DAG nodes that dispatch when dependencies clear and stream lifecycle events. Workers can run xAI Grok Build, Claude Code, Codex, OpenCode, oh-my-pi, MiMo Code or a local harness; the operations dashboard covers tasks, Workers, events, scheduling, retrieval and realtime decisions.</span></p>
+          <p class="page-lead"><span data-lang-zh>通用分布式智能体运行时：一个入口连接 Gateway、Worker、检索、记忆与实时决策，把编码、研究、助理和自动化任务变成可调度、可恢复的 DAG 执行链。</span><span data-lang-en>A general-purpose distributed agent runtime: one entry point connects Gateway, Workers, retrieval, memory, and realtime decisions, turning coding, research, assistant, and automation tasks into schedulable, recoverable DAG execution chains.</span></p>
           <p class="listing-hero-meta detail-hero-meta" aria-label="项目信号">
             <span>Architect / Builder</span>
             <span><span data-lang-zh>更新 2026-12-26</span><span data-lang-en>Updated 2026-12-26</span></span>
@@ -205,32 +205,27 @@
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
       <h3><span data-lang-zh>多智能体模式</span><span data-lang-en>Multiple agent modes</span></h3>
-      <p><span data-lang-zh>Coding /<wbr> personal /<wbr> research /<wbr> automation 共享同一 Gateway、Worker、记忆与审计链；Agent kind 决定规划方式，执行适配器独立选择。</span><span data-lang-en>Coding /<wbr> personal /<wbr> research /<wbr> automation share the same Gateway, Workers, memory and audit trail; agent kind shapes planning while the execution adapter stays independent.</span></p>
+      <p><span data-lang-zh>Coding、personal、research、automation 共享 Gateway、Worker 与记忆。</span><span data-lang-en>Coding, personal, research, and automation share one Gateway, Worker pool, and memory.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
-      <h3><span data-lang-zh>DAG 编排与运营面板</span><span data-lang-en>DAG orchestration and operations dashboard</span></h3>
-      <p><span data-lang-zh>Rust Gateway 按依赖派发，Dashboard 展示任务、Worker、事件、调度与检索，gRPC /<wbr> gRPC-Web 统一接口。</span><span data-lang-en>The Rust Gateway dispatches ready nodes; Dashboard shows tasks, Workers, events, scheduling and retrieval over unified gRPC /<wbr> gRPC-Web interfaces.</span></p>
+      <h3><span data-lang-zh>DAG 编排</span><span data-lang-en>DAG orchestration</span></h3>
+      <p><span data-lang-zh>Rust Gateway 按依赖派发，Dashboard 展示任务、Worker、事件与调度。</span><span data-lang-en>The Rust Gateway dispatches ready nodes; Dashboard shows tasks, Workers, events, and scheduling.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
-      <h3><span data-lang-zh>实时媒体网关与决策模型</span><span data-lang-en>Realtime media gateway and decision model</span></h3>
-      <p><span data-lang-zh>Uc-media 协商 WebRTC（Opus /<wbr> H.264 STIME /<wbr> 有序 JSON 数据通道），Valen CUA 从画面定位点击目标；实时决策视图带截图 grounding overlay 与回退标签。</span><span data-lang-en>Uc-media negotiates WebRTC (Opus /<wbr> H.264 STIME /<wbr> ordered JSON data channel), while Valen CUA grounds click targets from frames; the realtime decision view adds screenshot grounding overlay and fallback labels.</span></p>
+      <h3><span data-lang-zh>实时媒体</span><span data-lang-en>Realtime media gateway</span></h3>
+      <p><span data-lang-zh>Uc-media 协商 WebRTC，Valen CUA 从画面定位点击目标。</span><span data-lang-en>The uc-media gateway negotiates WebRTC; Valen CUA grounds click targets from frames.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
       <h3><span data-lang-zh>跨仓库混合检索</span><span data-lang-en>Cross-repository hybrid retrieval</span></h3>
-      <p><span data-lang-zh>一次查询组合 Text /<wbr> Semantic /<wbr> AST，覆盖多个已索引 Git 仓库；分层记忆落 TiKV、Qdrant、PostgreSQL，可回退内存。</span><span data-lang-en>One query mixes Text /<wbr> Semantic /<wbr> AST across indexed Git repos; layered memory uses TiKV, Qdrant and PostgreSQL with an in-memory fallback.</span></p>
+      <p><span data-lang-zh>一次查询组合 Text、Semantic 与 AST，覆盖多个 Git 仓库。</span><span data-lang-en>One query mixes Text, Semantic, and AST across indexed Git repos.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 05</p>
-      <h3><span data-lang-zh>推理与部署</span><span data-lang-en>Inference and deployment</span></h3>
-      <p><span data-lang-zh>可选 MetaInfer 后端做模型移植、kernel/<wbr>runtime 工具与 trace 分析；支持本机 OMP、Docker Gateway、Compose 或多 Worker 集群。</span><span data-lang-en>An optional MetaInfer backend covers model porting, kernel/<wbr>runtime tools and trace analysis; run local OMP, Docker Gateway, Compose or a multi-Worker cluster.</span></p>
-    </article>
-    <article class="track-card">
-      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 06</p>
-      <h3><span data-lang-zh>公开部署</span><span data-lang-en>Public deployment</span></h3>
-      <p><span data-lang-zh>已上线 agents.jameryw.dev；产品首页、真实界面截图与功能展示可直接浏览，登录后进入运营面板。</span><span data-lang-en>Live at agents.jameryw.dev — browse the product home, real interface screenshots and feature sections; sign in for the operations dashboard.</span></p>
+      <h3><span data-lang-zh>推理与部署</span><span data-lang-en>Inference &amp; deployment</span></h3>
+      <p><span data-lang-zh>支持 MetaInfer、本机 OMP、Docker 或多 Worker 集群；已上线 agents.jameryw.dev。</span><span data-lang-en>MetaInfer, local OMP, Docker, or multi-Worker clusters — live at agents.jameryw.dev.</span></p>
     </article>
   </div>
 </section>
@@ -303,7 +298,7 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data.js?v=66" defer fetchpriority="high"></script>
+    <script src="./data.js?v=67" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
     <script src="./app.js?v=146" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
