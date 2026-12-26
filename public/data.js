@@ -19,10 +19,10 @@ window.siteData = {
       {
         slug: "ultimate-coders",
         code: "E5",
-        title: "UltimateCoders",
-        beat: "已公开部署在 uc.jameryw.dev；DAG 编排与 Dashboard 可观测。",
-        beatEn: "Publicly deployed at uc.jameryw.dev; DAG orchestration and an observable Dashboard.",
-        when: "2026-11"
+        title: "UltimateAgents",
+        beat: "已公开部署在 agents.jameryw.dev；通用智能体运行时，多种模式与实时决策可观测。",
+        beatEn: "Publicly deployed at agents.jameryw.dev; a general-purpose agent runtime with observable modes and realtime decisions.",
+        when: "2026-12"
       }
     ]
   },
@@ -30,7 +30,7 @@ window.siteData = {
     {
       slug: "xhs-growth-agent",
       date: "2026-05-31",
-      updated: "2026-10-21",
+      updated: "2026-12-26",
       code: "A1",
       label: "Growth Agent",
       title: "XhsGrowthAgent",
@@ -39,7 +39,7 @@ window.siteData = {
       summaryEn: "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
       href: "https://github.com/JameryW/XhsGrowthAgent",
       demoUrl: "https://xhs.jameryw.dev",
-      preview: "./shots/xhs-growth-agent-dark.webp",
+      preview: "./shots/xhs-growth-agent-v2.webp",
       status: "Active",
       stack: ["LangGraph", "Kernel Runtime", "Python", "Vue 3", "hy-memory"],
       timeframe: "2026–now",
@@ -177,42 +177,42 @@ window.siteData = {
     {
       slug: "ultimate-coders",
       date: "2026-06-11",
-      updated: "2026-11-14",
+      updated: "2026-12-26",
       code: "E5",
-      label: "Distributed AI",
-      title: "UltimateCoders",
+      label: "Agent Runtime",
+      title: "UltimateAgents",
       featured: true,
-      summary: "分布式 AI 编程平台：DAG 编排、可观测 Dashboard、多适配 Worker，共享分层记忆与混合检索。",
-      summaryEn: "Distributed AI coding platform: DAG orchestration, observable Dashboard, multi-adapter Workers, shared layered memory and hybrid retrieval.",
-      href: "https://github.com/JameryW/UltimateCoders",
-      demoUrl: "https://uc.jameryw.dev",
-      preview: "./shots/ultimate-coders.webp",
+      summary: "通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。",
+      summaryEn: "A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.",
+      href: "https://github.com/JameryW/UltimateAgents",
+      demoUrl: "https://agents.jameryw.dev",
+      preview: "./shots/ultimate-agents.webp",
       status: "Active",
-      stack: ["Rust", "Python", "DAG", "NATS", "gRPC", "Grok Build", "Qdrant"],
+      stack: ["Rust", "Python", "DAG", "NATS", "gRPC", "Qdrant", "WebRTC"],
       timeframe: "2026–now",
       role: "Architect / Builder",
-      detailTitle: "Observable Distributed Coding Platform",
+      detailTitle: "Observable Agent Runtime",
       overview:
-        "把终端里的 AI 编程变成可观测、可调度的执行平台。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；自然语言任务拆成 DAG 节点，依赖就绪后派发并推送生命周期事件。Worker 默认走 xAI Grok Build，也可切换 Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness。",
+        "通用分布式智能体运行时：一个入口连接网关、工作节点、检索、记忆与实时决策，把编码、个人助理、研究与自动化任务变成可调度、可观察、可恢复的执行链。默认 Docker 应用由 Web Dashboard、Rust Gateway、NATS 与 Python Worker 组成；任务拆成 DAG 节点，依赖就绪后派发并流出生命周期事件。Worker 可选 xAI Grok Build、Claude Code、Codex、OpenCode、oh-my-pi、MiMo Code 或本地 harness；运营面板覆盖任务、Worker、事件、调度、检索与实时决策。",
       overviewEn:
-        "Turns terminal AI coding into an observable, schedulable execution platform. The default Docker app pairs Web Dashboard, Rust Gateway, NATS, and Python Workers; natural-language tasks become DAG nodes that dispatch when dependencies clear and stream lifecycle events. Workers default to xAI Grok Build and can switch to Claude Code, Codex, OpenCode, oh-my-pi, MiMo Code, or a local harness.",
+        "A general-purpose distributed agent runtime: one entry point connects the Gateway, Workers, retrieval, memory and realtime decisions, turning coding, personal assistance, research and automation tasks into schedulable, observable, recoverable execution chains. The default Docker app pairs Web Dashboard, Rust Gateway, NATS and Python Workers; tasks become DAG nodes that dispatch when dependencies clear and stream lifecycle events. Workers can run xAI Grok Build, Claude Code, Codex, OpenCode, oh-my-pi, MiMo Code or a local harness; the operations dashboard covers tasks, Workers, events, scheduling, retrieval and realtime decisions.",
       highlights: [
-        "DAG 编排：规划器拆解任务，Rust Gateway 按依赖派发，Dashboard 与 gRPC TaskService 共享同一份任务状态。",
-        "产品面：首页讲清能力与执行链，Dashboard 提供任务、Worker、事件、调度与检索视图。",
-        "混合检索：一次查询组合 Text、Semantic 与 AST，覆盖多个已索引 Git 仓库。",
-        "分层记忆：短期 / 长期语义 / 结构化元数据分别落 TiKV、Qdrant、PostgreSQL，依赖不可用时退回内存。",
-        "灵活部署：本机 OMP、Docker Gateway、Compose 应用或多 Worker 集群，同一产品面平滑扩展。",
-        "公开部署：已上线 uc.jameryw.dev，浏览器直接进入 Dashboard，无需本地起容器。"
+        "多智能体模式：coding / personal / research / automation 共享同一 Gateway、Worker、记忆与审计链；Agent kind 决定规划方式，执行适配器独立选择。",
+        "DAG 编排与运营面板：Rust Gateway 按依赖派发，Dashboard 展示任务、Worker、事件、调度与检索，gRPC / gRPC-Web 统一接口。",
+        "实时媒体网关与决策模型：uc-media 协商 WebRTC（Opus / H.264 STIME / 有序 JSON 数据通道），Valen CUA 从画面定位点击目标；实时决策视图带截图 grounding overlay 与回退标签。",
+        "跨仓库混合检索：一次查询组合 Text / Semantic / AST，覆盖多个已索引 Git 仓库；分层记忆落 TiKV、Qdrant、PostgreSQL，可回退内存。",
+        "推理与部署：可选 MetaInfer 后端做模型移植、kernel/runtime 工具与 trace 分析；支持本机 OMP、Docker Gateway、Compose 或多 Worker 集群。",
+        "公开部署：已上线 agents.jameryw.dev；产品首页、真实界面截图与功能展示可直接浏览，登录后进入运营面板。"
       ],
       highlightsEn: [
-        "DAG orchestration: planners split work, the Rust Gateway dispatches ready nodes, Dashboard and gRPC TaskService share one task state.",
-        "Product surface: the home page explains capability and the execution path; Dashboard covers tasks, Workers, events, scheduling, and retrieval.",
-        "Hybrid retrieval: one query mixes Text, Semantic, and AST across indexed Git repos.",
-        "Layered memory: short-term / long-term semantic / structured metadata on TiKV, Qdrant, PostgreSQL, with in-memory fallback.",
-        "Flexible deploy: local OMP, Docker Gateway, Compose app, or multi-Worker clusters on the same product surface.",
-        "Public deployment: live at uc.jameryw.dev — open the Dashboard in a browser, no local containers."
+        "Multiple agent modes: coding / personal / research / automation share the same Gateway, Workers, memory and audit trail; agent kind shapes planning while the execution adapter stays independent.",
+        "DAG orchestration and operations dashboard: the Rust Gateway dispatches ready nodes; Dashboard shows tasks, Workers, events, scheduling and retrieval over unified gRPC / gRPC-Web interfaces.",
+        "Realtime media gateway and decision model: uc-media negotiates WebRTC (Opus / H.264 STIME / ordered JSON data channel), while Valen CUA grounds click targets from frames; the realtime decision view adds screenshot grounding overlay and fallback labels.",
+        "Cross-repository hybrid retrieval: one query mixes Text / Semantic / AST across indexed Git repos; layered memory uses TiKV, Qdrant and PostgreSQL with an in-memory fallback.",
+        "Inference and deployment: an optional MetaInfer backend covers model porting, kernel/runtime tools and trace analysis; run local OMP, Docker Gateway, Compose or a multi-Worker cluster.",
+        "Public deployment: live at agents.jameryw.dev — browse the product home, real interface screenshots and feature sections; sign in for the operations dashboard."
       ],
-      outputs: ["DAG orchestration", "Ops dashboard", "Hybrid retrieval", "Layered memory", "Flexible deploy", "Public deploy (uc.jameryw.dev)"],
+      outputs: ["Agent modes", "DAG orchestration", "Ops dashboard", "Realtime media gateway", "Hybrid retrieval", "Layered memory", "Public deploy (agents.jameryw.dev)"],
       relatedNotes: ["why-agents-matter", "prompt-engineering-evolution", "skills-devoured-tools-fortified"]
     },
     {

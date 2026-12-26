@@ -44,9 +44,9 @@
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
     <link rel="stylesheet" href="./styles.css?v=197" />
-    <link rel="stylesheet" href="./styles-home.css?v=35" />
-    <link rel="preload" href="./data-list.js?v=18" as="script" />
-    <link rel="preload" href="./app.js?v=141" as="script" />
+    <link rel="stylesheet" href="./styles-home.css?v=36" />
+    <link rel="preload" href="./data-list.js?v=19" as="script" />
+    <link rel="preload" href="./app.js?v=142" as="script" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -219,8 +219,8 @@
                   <li>
                     <a class="home-signal-row" href="./project.html?slug=ultimate-coders">
                       <span class="home-signal-code">E5</span>
-                      <strong class="home-signal-title">UltimateCoders</strong>
-                      <span class="home-signal-beat"><span data-lang-zh>已公开部署在 uc.jameryw.dev；DAG 编排与 Dashboard 可观测。</span><span data-lang-en>Publicly deployed at uc.jameryw.dev; DAG orchestration and an observable Dashboard.</span></span>
+                      <strong class="home-signal-title">UltimateAgents</strong>
+                      <span class="home-signal-beat"><span data-lang-zh>已公开部署在 agents.jameryw.dev；通用智能体运行时，多种模式与实时决策可观测。</span><span data-lang-en>Publicly deployed at agents.jameryw.dev; a general-purpose agent runtime with observable modes and realtime decisions.</span></span>
                       <span class="home-signal-live"><span data-lang-zh>Live</span><span data-lang-en>Live</span></span>
                     </a>
                   </li>
@@ -237,7 +237,7 @@
               <span class="hero-reel-controls">
                 <button class="hero-reel-dot is-active" type="button" data-hero-reel-dot="0" aria-label="XhsGrowthAgent" aria-current="true"></button>
                 <button class="hero-reel-dot" type="button" data-hero-reel-dot="1" aria-label="QuantAgent"></button>
-                <button class="hero-reel-dot" type="button" data-hero-reel-dot="2" aria-label="UltimateCoders"></button>
+                <button class="hero-reel-dot" type="button" data-hero-reel-dot="2" aria-label="UltimateAgents"></button>
                 <button class="hero-reel-toggle" type="button" aria-label="暂停轮播" data-i18n-aria="home.reelPause"><span class="hero-reel-toggle-icon" aria-hidden="true"></span></button>
               </span>
             </span>
@@ -245,74 +245,19 @@
               <span class="hero-reel-track">
                 <a class="hero-reel-slide is-active" href="https://xhs.jameryw.dev" target="_blank" rel="noreferrer" aria-label="XhsGrowthAgent — live demo" data-title="XhsGrowthAgent" data-host="xhs.jameryw.dev">
                   <span class="hero-preview-frame">
-                    <span class="hero-reel-scene scene-xhs" aria-hidden="true"><span class="xhs-glow xhs-glow-a"></span>
-                      <span class="xhs-glow xhs-glow-b"></span>
-                      <span class="xhs-top">
-                        <span class="xhs-brand"><i class="xhs-mark">✦</i><b>小红书增长引擎</b><em>案例展示</em></span>
-                        <span class="xhs-pill"><i></i>真实案例 · 可解释的创作过程</span>
-                      </span>
-                      <span class="xhs-copy">
-                        <span class="xhs-head">从一个真实案例，<br><em>看懂 AI 如何完成创作</em></span>
-                        <span class="xhs-sub">浏览经过授权的案例，查看从洞察、策略到成稿的关键决策和最终产出。</span>
-                      </span>
-                      <span class="xhs-card">
-                        <span class="xhs-card-top"><small>精选案例</small><i>趋势创作</i></span>
-                        <strong>vibe coding教程</strong>
-                        <span class="xhs-card-meta"><span>已完成</span><span>8月10日</span></span>
-                        <span class="xhs-card-btn">查看回放 <b>→</b></span>
-                      </span>
-                      <span class="xhs-steps"><span class="xhs-step" style="--i:0">趋势发现</span><span class="xhs-step" style="--i:1">策略规划</span><span class="xhs-step" style="--i:2">内容创作</span><span class="xhs-step" style="--i:3">内容审核</span></span></span>
+                    <img src="./shots/xhs-growth-agent-v2.webp" alt="XhsGrowthAgent — 在线演示界面截图" width="800" height="500" fetchpriority="high" decoding="async" />
                     <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
                   </span>
                 </a>
                 <a class="hero-reel-slide" href="https://quant.jameryw.dev" target="_blank" rel="noreferrer" aria-label="QuantAgent — live demo" data-title="QuantAgent" data-host="quant.jameryw.dev" aria-hidden="true" tabindex="-1">
                   <span class="hero-preview-frame">
-                    <span class="hero-reel-scene scene-quant" aria-hidden="true"><span class="q-grid"></span>
-                      <span class="q-top">
-                        <span class="q-brand"><i class="q-mark">◎</i><b>Quant Heuristic Agent</b><em>LIVE</em></span>
-                        <span class="q-tabs"><i>Decision</i><span>Execution</span><span>Learning</span></span>
-                      </span>
-                      <span class="q-orbit">
-                        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                          <ellipse class="q-ring" cx="300" cy="130" rx="236" ry="90"></ellipse>
-                          <ellipse class="q-ring q-ring-sm" cx="300" cy="130" rx="196" ry="70"></ellipse>
-                          <g class="q-dots"><circle class="q-dot is-pulse" cx="518.5" cy="130.0" r="1.8" fill="#ffd34d" style="--d:0.00s"></circle><circle class="q-dot" cx="522.2" cy="148.1" r="2.4" fill="#9a7bff" style="--d:0.17s"></circle><circle class="q-dot" cx="514.7" cy="168.2" r="3.2" fill="#5fe8ff" style="--d:0.34s"></circle><circle class="q-dot" cx="525.2" cy="160.7" r="4.1" fill="#ff5fa2" style="--d:0.51s"></circle><circle class="q-dot" cx="477.0" cy="179.2" r="2.8" fill="#66f0a2" style="--d:0.68s"></circle><circle class="q-dot is-pulse" cx="451.3" cy="197.9" r="1.8" fill="#ff9a3c" style="--d:0.85s"></circle><circle class="q-dot" cx="461.4" cy="186.3" r="2.4" fill="#45d3ff" style="--d:1.02s"></circle><circle class="q-dot" cx="425.1" cy="202.3" r="3.2" fill="#cf85ff" style="--d:1.19s"></circle><circle class="q-dot" cx="368.3" cy="216.4" r="4.1" fill="#ffd34d" style="--d:1.36s"></circle><circle class="q-dot" cx="376.2" cy="202.6" r="2.8" fill="#9a7bff" style="--d:1.53s"></circle><circle class="q-dot is-pulse" cx="329.5" cy="213.3" r="1.8" fill="#5fe8ff" style="--d:1.70s"></circle><circle class="q-dot" cx="277.5" cy="220.6" r="2.4" fill="#ff5fa2" style="--d:1.87s"></circle><circle class="q-dot" cx="285.1" cy="206.8" r="3.2" fill="#66f0a2" style="--d:2.04s"></circle><circle class="q-dot" cx="236.1" cy="210.6" r="4.1" fill="#ff9a3c" style="--d:2.21s"></circle><circle class="q-dot" cx="186.3" cy="209.8" r="2.8" fill="#45d3ff" style="--d:2.38s"></circle><circle class="q-dot is-pulse" cx="187.1" cy="198.4" r="1.8" fill="#cf85ff" style="--d:2.55s"></circle><circle class="q-dot" cx="160.1" cy="194.5" r="2.4" fill="#ffd34d" style="--d:2.72s"></circle><circle class="q-dot" cx="120.2" cy="185.8" r="3.2" fill="#9a7bff" style="--d:2.89s"></circle><circle class="q-dot" cx="116.5" cy="178.6" r="4.1" fill="#5fe8ff" style="--d:3.06s"></circle><circle class="q-dot" cx="80.7" cy="167.8" r="2.8" fill="#ff5fa2" style="--d:3.23s"></circle><circle class="q-dot is-pulse" cx="88.3" cy="152.5" r="1.8" fill="#66f0a2" style="--d:3.40s"></circle><circle class="q-dot" cx="80.9" cy="150.8" r="2.4" fill="#ff9a3c" style="--d:3.57s"></circle><circle class="q-dot" cx="63.9" cy="134.8" r="3.2" fill="#45d3ff" style="--d:3.74s"></circle><circle class="q-dot" cx="57.6" cy="115.5" r="4.1" fill="#cf85ff" style="--d:3.91s"></circle><circle class="q-dot" cx="83.5" cy="119.5" r="2.8" fill="#ffd34d" style="--d:4.08s"></circle><circle class="q-dot is-pulse" cx="86.5" cy="100.9" r="1.8" fill="#9a7bff" style="--d:4.25s"></circle><circle class="q-dot" cx="100.9" cy="80.9" r="2.4" fill="#5fe8ff" style="--d:4.42s"></circle><circle class="q-dot" cx="90.2" cy="90.0" r="3.2" fill="#ff5fa2" style="--d:4.59s"></circle><circle class="q-dot" cx="142.1" cy="72.0" r="4.1" fill="#66f0a2" style="--d:4.76s"></circle><circle class="q-dot" cx="173.2" cy="54.4" r="2.8" fill="#ff9a3c" style="--d:4.93s"></circle><circle class="q-dot is-pulse" cx="163.6" cy="67.1" r="1.8" fill="#45d3ff" style="--d:5.10s"></circle><circle class="q-dot" cx="204.8" cy="52.6" r="2.4" fill="#cf85ff" style="--d:5.27s"></circle><circle class="q-dot" cx="260.6" cy="40.5" r="3.2" fill="#ffd34d" style="--d:5.44s"></circle><circle class="q-dot" cx="253.7" cy="54.6" r="4.1" fill="#9a7bff" style="--d:5.61s"></circle><circle class="q-dot" cx="302.8" cy="46.0" r="2.8" fill="#5fe8ff" style="--d:5.78s"></circle><circle class="q-dot is-pulse" cx="355.6" cy="41.4" r="1.8" fill="#ff5fa2" style="--d:5.95s"></circle><circle class="q-dot" cx="344.5" cy="54.6" r="2.4" fill="#66f0a2" style="--d:6.12s"></circle><circle class="q-dot" cx="393.1" cy="53.4" r="3.2" fill="#ff9a3c" style="--d:6.29s"></circle><circle class="q-dot" cx="440.9" cy="56.9" r="4.1" fill="#45d3ff" style="--d:6.46s"></circle><circle class="q-dot" cx="441.6" cy="67.1" r="2.8" fill="#cf85ff" style="--d:6.63s"></circle><circle class="q-dot is-pulse" cx="461.4" cy="73.4" r="1.8" fill="#ffd34d" style="--d:6.80s"></circle><circle class="q-dot" cx="497.1" cy="84.6" r="2.4" fill="#9a7bff" style="--d:6.97s"></circle><circle class="q-dot" cx="502.1" cy="90.0" r="3.2" fill="#5fe8ff" style="--d:7.14s"></circle><circle class="q-dot" cx="532.3" cy="102.8" r="4.1" fill="#ff5fa2" style="--d:7.31s"></circle><circle class="q-dot" cx="517.1" cy="119.7" r="2.8" fill="#66f0a2" style="--d:7.48s"></circle><circle class="q-dot is-pulse" cx="525.4" cy="119.5" r="1.8" fill="#ff9a3c" style="--d:7.65s"></circle></g>
-                        </svg>
-                        <span class="q-sweep"></span>
-                        <span class="q-core">
-                          <span><small>Nominated</small><strong>5.6K</strong></span>
-                          <span><small>Approved</small><strong>77</strong></span>
-                          <span><small>Filled</small><strong>30</strong></span>
-                        </span>
-                      </span>
-                      <span class="q-metrics">
-                        <span class="q-metric"><small>Trading performance</small><strong>+1,375.24</strong><i><b></b></i></span>
-                        <span class="q-metric"><small>Trade pipeline</small><strong>5,569 <em>selected</em></strong><i><b></b></i></span>
-                        <span class="q-metric"><small>Filled</small><strong>30 <em>/ 31</em></strong><i><b></b></i></span>
-                      </span></span>
+                    <img src="./shots/quant-agent-v2.webp" alt="QuantAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
                     <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
                   </span>
                 </a>
-                <a class="hero-reel-slide" href="https://uc.jameryw.dev" target="_blank" rel="noreferrer" aria-label="UltimateCoders — live demo" data-title="UltimateCoders" data-host="uc.jameryw.dev" aria-hidden="true" tabindex="-1">
+                <a class="hero-reel-slide" href="https://agents.jameryw.dev" target="_blank" rel="noreferrer" aria-label="UltimateAgents — live demo" data-title="UltimateAgents" data-host="agents.jameryw.dev" aria-hidden="true" tabindex="-1">
                   <span class="hero-preview-frame">
-                    <span class="hero-reel-scene scene-uc" aria-hidden="true"><span class="uc-glow"></span>
-                      <span class="uc-top">
-                        <span class="uc-brand"><i>UC</i><b>UltimateCoders</b><em>DISTRIBUTED AI CODING</em></span>
-                        <span class="uc-nav">Overview<span>Execution flow</span>Replay</span>
-                      </span>
-                      <span class="uc-main">
-                        <span class="uc-copy">
-                          <small>ORCHESTRATE · EXECUTE · REMEMBER</small>
-                          <strong>From intent to<br><em>observable execution.</em></strong>
-                          <span class="uc-lede">一个入口连接 Gateway、Worker、Search 和 Memory，把复杂 Coding 任务变成可调度、可观察、可恢复的执行链。</span>
-                          <span class="uc-note">LOCAL-FIRST · CLUSTER-READY</span>
-                        </span>
-                        <span class="uc-flow">
-                          <span class="uc-flow-head"><small>THE EXECUTION LOOP</small><i>01 — 05</i></span>
-                          <span class="uc-steps"><span class="uc-step" style="--i:0"><i>01</i><b>Intent</b><em>Describe the change</em></span><span class="uc-step" style="--i:1"><i>02</i><b>Plan</b><em>Build the execution graph</em></span><span class="uc-step" style="--i:2"><i>03</i><b>Run</b><em>Dispatch to the right worker</em></span><span class="uc-step" style="--i:3"><i>04</i><b>Observe</b><em>Stream every state change</em></span><span class="uc-step" style="--i:4"><i>05</i><b>Recover</b><em>Resume with context</em></span></span>
-                          <span class="uc-flow-foot"><i></i>TaskEvent · gRPC-Web · live state stream</span>
-                        </span>
-                      </span></span>
+                    <img src="./shots/ultimate-agents.webp" alt="UltimateAgents — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
                     <span class="hero-reel-progress" aria-hidden="true"><i></i></span>
                   </span>
                 </a>
@@ -335,7 +280,7 @@
               </div>
               <a class="section-view-all" href="./projects.html"><span data-i18n="cta.all"><span data-lang-zh>全部</span><span data-lang-en>All</span></span> <span aria-hidden="true">→</span></a>
             </div>
-            <p class="section-summary" data-i18n="home.workSummary"><span data-lang-zh>当前主线上的增长 Agent、分布式编程与量化系统。</span><span data-lang-en>Growth Agents, distributed coding systems, and quant builds on the current main line.</span></p>
+            <p class="section-summary" data-i18n="home.workSummary"><span data-lang-zh>当前主线上的增长 Agent、智能体运行时与量化系统。</span><span data-lang-en>Growth Agents, agent runtimes, and quant systems on the current main line.</span></p>
           </div>
           <div class="work-list" data-home-projects>
             <!-- gen:home-projects start -->
@@ -375,11 +320,11 @@
               <div class="work-index">E5</div>
               <div class="work-copy">
                 <p class="card-topline">
-                  Distributed AI
+                  Agent Runtime
                   <span class="card-status-dot live" aria-hidden="true"></span>
                 </p>
-                <h3>UltimateCoders</h3>
-                <p class="work-summary"><span data-lang-zh>分布式 AI 编程平台：DAG 编排、可观测 Dashboard、多适配 Worker，共享分层记忆与混合检索。</span><span data-lang-en>Distributed AI coding platform: DAG orchestration, observable Dashboard, multi-adapter Workers, shared layered memory and hybrid retrieval.</span></p>
+                <h3>UltimateAgents</h3>
+                <p class="work-summary"><span data-lang-zh>通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。</span><span data-lang-en>A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.</span></p>
                 <div class="card-tags work-tags"><span>Rust</span><span>Python</span><span>DAG</span><span>NATS</span></div>
                 <div class="card-actions">
                   <span class="showcase-demo-badge work-demo"><span data-lang-zh>在线演示</span><span data-lang-en>Live demo</span></span>
@@ -407,7 +352,7 @@
             <a class="demo-card" href="https://xhs.jameryw.dev" target="_blank" rel="noreferrer">
               <span class="demo-frame">
                 <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">xhs.jameryw.dev</span></span>
-                <img src="./shots/xhs-growth-agent-dark.webp" alt="XhsGrowthAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+                <img src="./shots/xhs-growth-agent-v2.webp" alt="XhsGrowthAgent — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
               </span>
               <span class="demo-meta">
                 <span class="demo-title">XhsGrowthAgent</span>
@@ -426,14 +371,14 @@
               </span>
               <span class="demo-open"><span><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">→</span></span>
             </a>
-            <a class="demo-card" href="https://uc.jameryw.dev" target="_blank" rel="noreferrer">
+            <a class="demo-card" href="https://agents.jameryw.dev" target="_blank" rel="noreferrer">
               <span class="demo-frame">
-                <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">uc.jameryw.dev</span></span>
-                <img src="./shots/ultimate-coders.webp" alt="UltimateCoders — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
+                <span class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-host">agents.jameryw.dev</span></span>
+                <img src="./shots/ultimate-agents.webp" alt="UltimateAgents — 在线演示界面截图" width="800" height="500" loading="lazy" decoding="async" />
               </span>
               <span class="demo-meta">
-                <span class="demo-title">UltimateCoders</span>
-                <span class="demo-label">Distributed AI</span>
+                <span class="demo-title">UltimateAgents</span>
+                <span class="demo-label">Agent Runtime</span>
               </span>
               <span class="demo-open"><span><span data-lang-zh>打开演示</span><span data-lang-en>Open demo</span></span> <span aria-hidden="true">→</span></span>
             </a>
@@ -563,9 +508,9 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data-list.js?v=18" defer fetchpriority="high"></script>
+    <script src="./data-list.js?v=19" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=141" defer fetchpriority="high"></script>
+    <script src="./app.js?v=142" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->

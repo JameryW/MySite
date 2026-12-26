@@ -28,10 +28,10 @@ window.siteData = {
       {
         "slug": "ultimate-coders",
         "code": "E5",
-        "title": "UltimateCoders",
-        "beat": "已公开部署在 uc.jameryw.dev；DAG 编排与 Dashboard 可观测。",
-        "beatEn": "Publicly deployed at uc.jameryw.dev; DAG orchestration and an observable Dashboard.",
-        "when": "2026-11"
+        "title": "UltimateAgents",
+        "beat": "已公开部署在 agents.jameryw.dev；通用智能体运行时，多种模式与实时决策可观测。",
+        "beatEn": "Publicly deployed at agents.jameryw.dev; a general-purpose agent runtime with observable modes and realtime decisions.",
+        "when": "2026-12"
       }
     ]
   },
@@ -45,7 +45,7 @@ window.siteData = {
       "summary": "小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。",
       "summaryEn": "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
       "demoUrl": "https://xhs.jameryw.dev",
-      "preview": "./shots/xhs-growth-agent-dark.webp",
+      "preview": "./shots/xhs-growth-agent-v2.webp",
       "status": "Active",
       "stack": [
         "LangGraph",
@@ -109,13 +109,13 @@ window.siteData = {
     {
       "slug": "ultimate-coders",
       "code": "E5",
-      "label": "Distributed AI",
-      "title": "UltimateCoders",
+      "label": "Agent Runtime",
+      "title": "UltimateAgents",
       "featured": true,
-      "summary": "分布式 AI 编程平台：DAG 编排、可观测 Dashboard、多适配 Worker，共享分层记忆与混合检索。",
-      "summaryEn": "Distributed AI coding platform: DAG orchestration, observable Dashboard, multi-adapter Workers, shared layered memory and hybrid retrieval.",
-      "demoUrl": "https://uc.jameryw.dev",
-      "preview": "./shots/ultimate-coders.webp",
+      "summary": "通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。",
+      "summaryEn": "A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.",
+      "demoUrl": "https://agents.jameryw.dev",
+      "preview": "./shots/ultimate-agents.webp",
       "status": "Active",
       "stack": [
         "Rust",
@@ -123,8 +123,8 @@ window.siteData = {
         "DAG",
         "NATS",
         "gRPC",
-        "Grok Build",
-        "Qdrant"
+        "Qdrant",
+        "WebRTC"
       ]
     },
     {

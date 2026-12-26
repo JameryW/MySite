@@ -16,7 +16,6 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { runInNewContext } from "node:vm";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { heroReelScenes } from "./hero-scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -845,10 +844,8 @@ const staticHeroReel = () => {
   const first = demos[0];
   const slides = demos
     .map((project, index) => {
-      const scene = heroReelScenes[project.slug];
-      const visual = scene
-        ? `<span class="hero-reel-scene ${scene.className}" aria-hidden="true">${scene.html.trim()}</span>`
-        : `<img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`;
+      const priority = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+      const visual = `<img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" ${priority} decoding="async" />`;
       return [
         `<a class="hero-reel-slide${index === 0 ? " is-active" : ""}" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — live demo" data-title="${esc(project.title)}" data-host="${esc(demoHost(project.demoUrl))}"${
           index === 0 ? "" : ' aria-hidden="true" tabindex="-1"'
