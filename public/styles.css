@@ -6699,6 +6699,10 @@ html[data-theme="light"] .theme-shot-dark,
 html:not([data-theme="light"]) .theme-shot-light {
   display: none !important;
 }
+html[data-lang="en"] .lang-shot-zh,
+html:not([data-lang="en"]) .lang-shot-en {
+  display: none !important;
+}
 
 /* Desktop page-head spacing (2026-12 feedback: the blank band under the
    topbar felt too tall on PC). Trim the top padding of every page hero to

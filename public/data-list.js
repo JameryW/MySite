@@ -47,6 +47,8 @@ window.siteData = {
       "demoUrl": "https://xhs.jameryw.dev",
       "preview": "./shots/xhs-growth-agent-v3.webp",
       "previewLight": "./shots/xhs-growth-agent-light-v1.webp",
+      "previewEn": "./shots/xhs-growth-agent-en-v1.webp",
+      "previewLightEn": "./shots/xhs-growth-agent-light-en-v1.webp",
       "status": "Active",
       "stack": [
         "LangGraph",
@@ -117,6 +119,7 @@ window.siteData = {
       "summaryEn": "A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.",
       "demoUrl": "https://agents.jameryw.dev",
       "preview": "./shots/ultimate-agents-v2.webp",
+      "previewEn": "./shots/ultimate-agents-en-v1.webp",
       "status": "Active",
       "stack": [
         "Rust",

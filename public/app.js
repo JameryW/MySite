@@ -1294,12 +1294,28 @@ const renderHomeSignals = () => {
    cannot shift the layout. */
 const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 const previewShotMarkup = (project, { alt = "", priority = false } = {}) => {
-  const loadingAttrs = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  const hasLight = Boolean(project.previewLight || project.previewLightEn);
+  const hasEn = Boolean(project.previewEn || project.previewLightEn);
+  const themes = hasLight ? ["dark", "light"] : [null];
+  const langs = hasEn ? ["zh", "en"] : [null];
   const altAttr = alt ? ` alt="${escapeHtml(alt)}"` : ' alt=""';
-  const make = (kind, src) =>
-    `<img class="theme-shot${kind ? ` theme-shot-${kind}` : ""}" src="${escapeHtml(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`;
-  if (!project.previewLight) return make("", project.preview);
-  return [make("dark", project.preview), make("light", project.previewLight)].join("\n");
+  const images = [];
+  for (const theme of themes) {
+    for (const lang of langs) {
+      const src =
+        theme === "light"
+          ? lang === "en"
+            ? project.previewLightEn || project.previewLight || project.previewEn || project.preview
+            : project.previewLight || project.preview
+          : lang === "en"
+            ? project.previewEn || project.preview
+            : project.preview;
+      const classes = `theme-shot${theme ? ` theme-shot-${theme}` : ""}${lang ? ` lang-shot lang-shot-${lang}` : ""}`;
+      const loadingAttrs = images.length === 0 ? (priority ? 'fetchpriority="high"' : 'loading="lazy"') : 'loading="lazy"';
+      images.push(`<img class="${classes}" src="${escapeHtml(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`);
+    }
+  }
+  return images.join("\n");
 };
 
 const renderHomeDemos = () => {

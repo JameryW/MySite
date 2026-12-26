@@ -810,7 +810,11 @@ const activeReelSlides = (homeReelBlock.match(/class="hero-reel-slide is-active"
 if (activeReelSlides !== 1) {
   homeProblem.push(`index.html: home-reel ships ${activeReelSlides} active slides, expected 1`);
 }
-const expectedReelImages = demoProjectsWithPreview.length + demoProjectsWithPreview.filter((project) => project.previewLight).length;
+const expectedReelImages = demoProjectsWithPreview.reduce((count, project) => {
+  const hasLight = Boolean(project.previewLight || project.previewLightEn);
+  const hasEn = Boolean(project.previewEn || project.previewLightEn);
+  return count + (hasLight ? 2 : 1) * (hasEn ? 2 : 1);
+}, 0);
 const reelImages = (homeReelBlock.match(/<img class="theme-shot/g) || []).length;
 if (reelImages !== expectedReelImages) {
   homeProblem.push(`index.html: home-reel ships ${reelImages} real screenshot images, expected ${expectedReelImages}`);
@@ -913,9 +917,10 @@ const previewProjects = (siteData.projects || []).filter((project) => project.pr
 for (const project of previewProjects) {
   const rel = String(project.preview).replace(/^\.\//, "");
   if (!existsSync(join(PUBLIC, rel))) previewProblems.push(`${project.slug}: missing ${project.preview}`);
-  if (project.previewLight) {
-    const lightRel = String(project.previewLight).replace(/^\.\//, "");
-    if (!existsSync(join(PUBLIC, lightRel))) previewProblems.push(`${project.slug}: missing ${project.previewLight}`);
+  for (const field of ["previewLight", "previewEn", "previewLightEn"]) {
+    if (!project[field]) continue;
+    const variantRel = String(project[field]).replace(/^\.\//, "");
+    if (!existsSync(join(PUBLIC, variantRel))) previewProblems.push(`${project.slug}: missing ${project[field]}`);
   }
   if (!project.demoUrl) previewProblems.push(`${project.slug}: has preview but no demoUrl`);
 }
@@ -925,8 +930,8 @@ for (const project of siteData.projects || []) {
 if (previewProblems.length > 0) {
   fail(`demo previews: ${previewProblems.join("; ")}`);
 } else {
-  const lightShots = previewProjects.filter((project) => project.previewLight).length;
-  pass(`demo previews: ${previewProjects.length} dark screenshot(s) + ${lightShots} light variant(s) shipped and paired with demo URLs`);
+  const variantShots = previewProjects.reduce((count, project) => count + ["previewLight", "previewEn", "previewLightEn"].filter((field) => project[field]).length, 0);
+  pass(`demo previews: ${previewProjects.length} default shot(s) + ${variantShots} theme/language variant(s) shipped and paired with demo URLs`);
 }
 
 /* 17. Social previews: every page advertises its own 1200x630 JPEG and the
