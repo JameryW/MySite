@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { runInNewContext } from "node:vm";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { heroReelScenes } from "./hero-scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -789,7 +790,7 @@ const applyShowcasePrerender = (html) => {
    reservations: the markup is identical apart from bilingual pairs and the
    missing `.reveal`, and app.js re-renders the same thing on boot. */
 const homeRegionIndent = {
-  "home-signals": 14,
+  "home-signals": 18,
   "home-stats": 16,
   "home-reel": 12,
   "home-projects": 12,
@@ -843,19 +844,25 @@ const staticHeroReel = () => {
   if (!demos.length) return "";
   const first = demos[0];
   const slides = demos
-    .map((project, index) =>
-      [
-        `<a class="hero-reel-slide${index === 0 ? " is-active" : ""}" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" data-title="${esc(project.title)}" data-host="${esc(demoHost(project.demoUrl))}"${
+    .map((project, index) => {
+      const scene = heroReelScenes[project.slug];
+      const visual = scene
+        ? `<span class="hero-reel-scene ${scene.className}" aria-hidden="true">${scene.html.trim()}</span>`
+        : `<img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`;
+      return [
+        `<a class="hero-reel-slide${index === 0 ? " is-active" : ""}" href="${esc(project.demoUrl)}" target="_blank" rel="noreferrer" aria-label="${esc(project.title)} — live demo" data-title="${esc(project.title)}" data-host="${esc(demoHost(project.demoUrl))}"${
           index === 0 ? "" : ' aria-hidden="true" tabindex="-1"'
         }>`,
         `  <span class="hero-preview-frame">`,
-        `    <img src="${esc(project.preview)}" alt="${esc(project.title)} — ${esc(I18N.zh["demo.shotAlt"])}" width="800" height="500" loading="lazy" decoding="async" />`,
-        `    <span class="hero-preview-live">${pairKey("showcase.badge")}</span>`,
+        visual
+          .split("\n")
+          .map((line) => `    ${line}`)
+          .join("\n"),
         `    <span class="hero-reel-progress" aria-hidden="true"><i></i></span>`,
         `  </span>`,
         `</a>`
-      ].join("\n")
-    )
+      ].join("\n");
+    })
     .join("\n");
   const dots = demos
     .map(
