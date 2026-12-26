@@ -50,7 +50,7 @@ public/
 ├── project.html        # project detail shell (JS-rendered from ?slug=)
 ├── note.html           # note detail shell (JS-rendered from ?slug=)
 ├── 404.html            # custom 404 page
-├── data.js             # all content data (window.siteData = {profile, projects[6], notes[12]})
+├── data.js             # all content data (window.siteData = {profile, projects[6], notes[13]})
 ├── app.js              # rendering, interactions, nav, animations
 ├── styles.css          # shared stylesheet (home/about load styles-home.css / styles-about.css)
 ├── sw.js               # service worker (network-first navigations)
@@ -68,7 +68,7 @@ scripts/deploy-nginx.sh # upload/validate/reload deploy/nginx.conf
 
 ## Architecture
 
-**Zero-build static site + PWA.** All files live in `public/`. Content is data-driven via `data.js`, which sets `window.siteData = { profile, projects[6], notes[12] }` (listing pages load the pruned `data-list.js` emitted by `npm run gen:seo`). `app.js` reads `data-*` DOM attributes to render per-page content. Detail pages (`project.html`, `note.html`) are shells filled by JS from the `?slug=` query param (with prerendered heroes under `public/p/`). Cross-referencing between entries uses `relatedNotes[]` / `relatedProjects[]` slug arrays.
+**Zero-build static site + PWA.** All files live in `public/`. Content is data-driven via `data.js`, which sets `window.siteData = { profile, projects[6], notes[13] }` (listing pages load the pruned `data-list.js` emitted by `npm run gen:seo`). `app.js` reads `data-*` DOM attributes to render per-page content. Detail pages (`project.html`, `note.html`) are shells filled by JS from the `?slug=` query param (with prerendered heroes under `public/p/`). Cross-referencing between entries uses `relatedNotes[]` / `relatedProjects[]` slug arrays.
 
 **7 HTML pages** plus 404 and static archive: `index`, `projects`, `showcase`, `notes`, `about`, `project` (detail shell), `note` (detail shell).
 

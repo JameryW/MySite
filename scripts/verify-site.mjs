@@ -810,6 +810,13 @@ const activeReelSlides = (homeReelBlock.match(/class="hero-reel-slide is-active"
 if (activeReelSlides !== 1) {
   homeProblem.push(`index.html: home-reel ships ${activeReelSlides} active slides, expected 1`);
 }
+const reelImages = (homeReelBlock.match(/<img src="\.\/shots\/[^"]+"[^>]*width="800" height="500"/g) || []).length;
+if (reelImages !== demoProjectsWithPreview.length) {
+  homeProblem.push(`index.html: home-reel ships ${reelImages} real screenshot images, expected ${demoProjectsWithPreview.length}`);
+}
+if (/hero-reel-scene/.test(homeReelBlock)) {
+  homeProblem.push("index.html: home-reel still ships a scene overlay instead of the demo screenshot");
+}
 for (const project of featuredProjects) {
   if (!indexPageHtml.includes(`project.html?slug=${project.slug}`)) homeProblem.push(`index.html: missing featured project ${project.slug}`);
 }

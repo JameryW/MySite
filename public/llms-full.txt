@@ -65,7 +65,7 @@ Outputs:
 
 URL: https://www.jameryw.dev/project.html?slug=quant-agent
 Status: Active research · Timeframe: 2026–now · Role: Architect / Builder
-Published: 2026-05-31 · Updated: 2026-09-22
+Published: 2026-05-31 · Updated: 2026-12-26
 Stack: Python, LLM, Code-as-Policy, SQLite, Bandit
 
 Summary: 代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。

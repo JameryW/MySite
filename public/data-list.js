@@ -45,7 +45,7 @@ window.siteData = {
       "summary": "小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。",
       "summaryEn": "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
       "demoUrl": "https://xhs.jameryw.dev",
-      "preview": "./shots/xhs-growth-agent-v2.webp",
+      "preview": "./shots/xhs-growth-agent-v3.webp",
       "status": "Active",
       "stack": [
         "LangGraph",
@@ -64,7 +64,7 @@ window.siteData = {
       "summary": "代码即策略的启发式代理框架 — 用可执行代码替代神经网络权重作为策略载体，迭代即学习，测试即记忆。",
       "summaryEn": "A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.",
       "demoUrl": "https://quant.jameryw.dev",
-      "preview": "./shots/quant-agent-v2.webp",
+      "preview": "./shots/quant-agent-v3.webp",
       "status": "Active research",
       "stack": [
         "Python",
@@ -115,7 +115,7 @@ window.siteData = {
       "summary": "通用分布式智能体运行时：一套 Gateway、Worker、分层记忆与混合检索，承载 coding / personal / research / automation 多种模式。",
       "summaryEn": "A general-purpose distributed agent runtime: one Gateway, Worker pool, layered memory and hybrid retrieval across coding, personal, research and automation modes.",
       "demoUrl": "https://agents.jameryw.dev",
-      "preview": "./shots/ultimate-agents.webp",
+      "preview": "./shots/ultimate-agents-v2.webp",
       "status": "Active",
       "stack": [
         "Rust",

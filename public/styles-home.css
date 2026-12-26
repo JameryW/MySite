@@ -217,9 +217,9 @@ body[data-page="home"] .hero-stat strong {
 body[data-page="home"] .hero-stat span {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: color 200ms ease;
@@ -781,9 +781,9 @@ body[data-page="home"] .console-top {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 body[data-page="home"] .console-dots {
@@ -860,7 +860,7 @@ body[data-page="home"] .home-signal-code {
   grid-row: 1;
   grid-column: 1;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--cyan);
@@ -869,7 +869,7 @@ body[data-page="home"] .home-signal-title {
   grid-row: 1;
   grid-column: 2;
   overflow: hidden;
-  font-size: 0.9rem;
+  font-size: 1.04rem;
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -887,9 +887,9 @@ body[data-page="home"] .home-signal-live {
   border-radius: 999px;
   background: rgba(216, 255, 98, 0.08);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--lime);
@@ -1335,10 +1335,47 @@ body[data-page="home"] .home-principles-compact > div p {
 
 /* ── Responsive ─────────────────────────────────────────────────────────*/
 @media (max-width: 1080px) {
+  /* Phone/tablet stage: flatten the copy groups so the real work reel can sit
+     directly under the CTAs and therefore be fully visible in the first
+     viewport. DOM order stays semantic; visual order is set with `order`. */
   body[data-page="home"] .home-hero {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding-top: 34px;
+  }
+  body[data-page="home"] .hero-copy,
+  body[data-page="home"] .hero-lower {
+    display: contents;
+  }
+  body[data-page="home"] .hero-copy > *,
+  body[data-page="home"] .hero-lower > * {
+    position: relative;
+    z-index: 1;
+  }
+  body[data-page="home"] .hero-copy > .eyebrow {
+    order: 1;
+  }
+  body[data-page="home"] .hero-copy > h1 {
+    order: 2;
+  }
+  body[data-page="home"] .hero-lower > .hero-tagline {
+    order: 3;
+  }
+  body[data-page="home"] .hero-lower > .hero-actions {
+    order: 4;
+  }
+  body[data-page="home"] .hero-preview {
+    order: 5;
+    align-self: flex-start;
+    margin-top: 26px;
+  }
+  body[data-page="home"] .hero-lower > .hero-stats {
+    order: 6;
+  }
+  body[data-page="home"] .hero-lower > .hero-console {
+    order: 7;
   }
 }
 
@@ -1390,7 +1427,7 @@ body[data-page="home"] .home-principles-compact > div p {
      moved-in signals and stats never share a row with an empty grid track. */
   body[data-page="home"] .home-hero {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 18px;
+    row-gap: 0;
     padding: 16px 0 4px;
   }
   body[data-page="home"] .hero-copy h1 {
@@ -1404,8 +1441,11 @@ body[data-page="home"] .home-principles-compact > div p {
 
 @media (max-width: 760px) {
   body[data-page="home"] .home-hero {
-    row-gap: 22px;
+    row-gap: 0;
     padding: 26px 0 24px;
+  }
+  body[data-page="home"] .hero-preview {
+    margin-top: 22px;
   }
   body[data-page="home"] .hero-radar {
     display: none;
@@ -1444,8 +1484,8 @@ body[data-page="home"] .home-principles-compact > div p {
     padding: 0 9px;
   }
   body[data-page="home"] .hero-stat span {
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
   }
   body[data-page="home"] #work.section {
     padding-top: 38px;
@@ -1900,3 +1940,13 @@ body[data-page="home"] .demo-card:hover .demo-open > span[aria-hidden="true"] {
    into index.html (gen:home-* markers) and app.js re-renders the same markup,
    so the reservations were removed: measured CLS stays at 0.000-0.002 at
    1440/1024/1920/390 in both languages with the static markup. */
+
+/* Keep the real reel image inside the first viewport on 320px-class phones. */
+@media (max-width: 360px) {
+  body[data-page="home"] .home-hero {
+    padding-top: 18px;
+  }
+  body[data-page="home"] .hero-preview {
+    margin-top: 16px;
+  }
+}
