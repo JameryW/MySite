@@ -249,9 +249,11 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1 / -1;
     grid-row: 2;
     gap: 0.1em;
-    /* Keep the English line under the 1200px frame until 1600px widens it
-       to 1320px; the 1600px step below can then use a larger cap. */
-    font-size: clamp(3rem, 5.2vw, 4.5rem);
+    /* The short masthead line ("把 Agent 跑通" / "Make the Agent run") can
+       carry a larger size; the caps keep the English line under the 1200px
+       frame until 1600px widens it to 1320px, with the 1600px step below
+       allowing a little more. Re-measure line counts before raising. */
+    font-size: clamp(3.2rem, 6.6vw, 5.8rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
   }
@@ -294,7 +296,7 @@ body[data-page="home"] .hero-actions .button.primary {
 }
 @media (min-width: 1600px) {
   body[data-page="home"] .hero-copy h1 {
-    font-size: clamp(4rem, 5.2vw, 4.85rem);
+    font-size: clamp(5.2rem, 6.6vw, 6.4rem);
   }
 }
 
