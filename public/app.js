@@ -2031,12 +2031,33 @@ const setupHeroReel = () => {
   const hostNode = reel.querySelector("[data-hero-reel-host]");
   const openNode = reel.querySelector("[data-hero-reel-open]");
   const toggle = reel.querySelector(".hero-reel-toggle");
+  const textRuns = new WeakMap();
   let current = Math.max(
     0,
     slides.findIndex((slide) => slide.classList.contains("is-active"))
   );
   let paused = reduceMotion;
-  const activate = (next) => {
+  const swapText = (node, text, delay) => {
+    if (!node) return;
+    node.textContent = text;
+    if (reduceMotion || typeof node.animate !== "function") return;
+    const previous = textRuns.get(node);
+    if (previous) previous.cancel();
+    const run = node.animate(
+      [
+        { opacity: 0, transform: "translateY(5px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ],
+      {
+        duration: 360,
+        delay,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards"
+      }
+    );
+    textRuns.set(node, run);
+  };
+  const activate = (next, animateMeta = true) => {
     current = ((next % slides.length) + slides.length) % slides.length;
     slides.forEach((slide, index) => {
       const active = index === current;
@@ -2056,8 +2077,15 @@ const setupHeroReel = () => {
       else dot.removeAttribute("aria-current");
     });
     const activeSlide = slides[current];
-    if (nameNode) nameNode.textContent = activeSlide.getAttribute("data-title") || "";
-    if (hostNode) hostNode.textContent = activeSlide.getAttribute("data-host") || "";
+    const title = activeSlide.getAttribute("data-title") || "";
+    const host = activeSlide.getAttribute("data-host") || "";
+    if (animateMeta) {
+      swapText(nameNode, title, 0);
+      swapText(hostNode, host, 60);
+    } else {
+      if (nameNode) nameNode.textContent = title;
+      if (hostNode) hostNode.textContent = host;
+    }
     if (openNode) openNode.href = activeSlide.getAttribute("href") || "#";
     track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
   };
@@ -2075,7 +2103,7 @@ const setupHeroReel = () => {
     if (label) toggle.setAttribute("aria-label", label);
   };
   reel.classList.add("is-reel");
-  activate(current);
+  activate(current, false);
   if (toggle) {
     if (reduceMotion) {
       toggle.disabled = true;
