@@ -83,6 +83,7 @@ window.siteData = {
       sourcePrivate: true,
       demoUrl: "https://quant.jameryw.dev",
       preview: "./shots/quant-agent-v3.webp",
+      previewLight: "./shots/quant-agent-light-v1.webp",
       status: "Active research",
       stack: ["Python", "LLM", "Code-as-Policy", "SQLite", "Bandit"],
       timeframe: "2026–now",

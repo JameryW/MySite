@@ -68,6 +68,7 @@ window.siteData = {
       "summaryEn": "A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.",
       "demoUrl": "https://quant.jameryw.dev",
       "preview": "./shots/quant-agent-v3.webp",
+      "previewLight": "./shots/quant-agent-light-v1.webp",
       "status": "Active research",
       "stack": [
         "Python",
