@@ -56,7 +56,7 @@ public/
 ├── sw.js               # service worker (network-first navigations)
 ├── manifest.json       # PWA manifest
 ├── umami-config.js     # Umami analytics configuration
-├── favicon.svg         # site icon
+├── favicon-v2.svg      # site icon (JW monogram tile; PNG variants for PWA/iOS)
 ├── sitemap.xml         # SEO sitemap
 └── robots.txt          # crawler rules
 

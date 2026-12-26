@@ -302,7 +302,7 @@ const archive = `<!DOCTYPE html>
     <title>站点索引 / Site Archive — Jamery Wang</title>
     <meta name="description" content="Jamery Wang 站点的静态纯文本索引：全部项目、随笔与在线演示，无需 JavaScript 即可阅读。" />
     <meta name="author" content="Jamery Wang" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="canonical" href="${SITE}/archive.html" />
     <link rel="alternate" hreflang="zh-CN" href="${SITE}/archive.html" />
     <link rel="alternate" hreflang="en" href="${SITE}/archive.html?lang=en" />
