@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Homepage masthead title switched to an English brand line: "Agents in the Wild" (shown in both locales).** Replaces 把 Agent 跑通 / Make the Agent run; the Chinese view keeps its Chinese tagline (先看构建与演示，再读判断。), which carries the description under the English headline. Uses the existing enlarged title caps (`clamp(3.2rem, 6.6vw, 5.8rem)`, `clamp(5.2rem, 6.6vw, 6.4rem)` ≥1600px) and still fits one line across 1081–2560 and fits the 390px hero; fallback-vs-loaded geometry is identical at every measured width (line-count parity). The 1200×630 `public/og/home.jpg` was rebuilt with the new title (Syne, white, same dark/grid/kicker template). Bumps app v138 and SW cache `mysite-v275`
+
+### Changed
+
 - **Homepage hero title shortened and enlarged.** The masthead line is now **把 Agent 跑通 / Make the Agent run** (was 公开构建的 Agent 工作台 / An open Agent build surface); the tagline drops the repeated 跑通/running: **先看构建与演示，再读判断。 / Builds and demos first — judgment after.** Both `I18N` dictionaries and the static index pairs changed together. The shorter line lets the title run larger — `clamp(3.2rem, 6.6vw, 5.8rem)` below 1600px and `clamp(5.2rem, 6.6vw, 6.4rem)` from 1600px, with the 6.4rem cap sized to keep the English line (1170px worst case) inside the 1320/1400px frame. Fallback-vs-loaded geometry stays identical at 1081/1280/1440/1500/1560/1599/1600/1700/1800/1920/2560 and 390 in both languages (title ink widths differ by 7–23px only; no line-count flips; hero heights are 511.9px at 1440 and 539.5px at 1920). The 1200×630 home social card `public/og/home.jpg` was rebuilt with the new title in the existing dark template. Bumps home v31, app v137 and SW cache `mysite-v274`
 
 ### Changed
