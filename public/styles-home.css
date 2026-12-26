@@ -142,16 +142,6 @@ body[data-page="home"] .hero-copy h1 {
   flex-direction: column;
   gap: 0.18em;
 }
-body[data-page="home"] .hero-copy h1 .home-brand {
-  display: block;
-  font-size: 0.42em;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-}
 body[data-page="home"] .hero-copy h1 .home-portal-line {
   display: block;
   font-size: 1em;
@@ -326,17 +316,13 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1 / -1;
     grid-row: 2;
     gap: 0.1em;
-    /* The short masthead line ("Wild Agents") can carry a larger
+    /* The masthead line ("Jamery's Wild Agents") can carry a larger
        size; the caps keep the English line under the 1200px frame until
        1600px widens it to 1320px, with the 1600px step below allowing a
        little more. Re-measure line counts before raising. */
     font-size: clamp(3.2rem, 6.6vw, 5.8rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
-  }
-  body[data-page="home"] .hero-copy h1 .home-brand {
-    font-size: clamp(1rem, 1.55vw, 1.4rem);
-    letter-spacing: 0.16em;
   }
   body[data-page="home"] .hero-copy h1 .home-portal-line {
     width: fit-content;
@@ -1457,9 +1443,6 @@ body[data-page="home"] .home-principles-compact > div p {
   body[data-page="home"] .hero-copy h1 {
     max-width: none;
     font-size: clamp(1.85rem, 8.2vw, 2.6rem);
-  }
-  body[data-page="home"] .hero-copy h1 .home-brand {
-    font-size: 0.48em;
   }
   body[data-page="home"] .hero-tagline {
     margin-top: 10px;
