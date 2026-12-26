@@ -110,7 +110,7 @@ if (finePointer) document.addEventListener("pointermove", (e) => {
 });
 
 /* ── Theme Toggle ── */
-const themeToggle = document.querySelector(".theme-toggle");
+const themeToggles = [...document.querySelectorAll(".theme-toggle")];
 let themeTimer = 0;
 function setTheme(theme, animate) {
   if (animate) {
@@ -127,7 +127,7 @@ function setTheme(theme, animate) {
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute("content", theme === "light" ? "#f0f2f8" : "#050816");
 }
-if (themeToggle) {
+if (themeToggles.length) {
   /* Head boot script already applied a saved light theme before paint.
      Re-apply without the color transition so restore does not fade the page. */
   let saved = null;
@@ -136,9 +136,11 @@ if (themeToggle) {
   } catch (themeReadErr) {}
   if (saved === "light" || saved === "dark") setTheme(saved, false);
 
-  themeToggle.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme") || "dark";
-    setTheme(current === "dark" ? "light" : "dark", true);
+  themeToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      setTheme(current === "dark" ? "light" : "dark", true);
+    });
   });
 }
 

@@ -466,6 +466,11 @@ html[data-lang="en"] [data-lang-zh] {
   color: var(--cyan);
   transform: translateY(-1px);
 }
+
+/* The theme toggle in the topbar is inside the collapsed mobile menu; this
+   duplicate lives in .topbar-end so phones get a direct, always-visible
+   switch. app.js binds every .theme-toggle. */
+.mobile-theme-toggle { display: none; }
 .theme-toggle svg {
   width: 18px;
   height: 18px;
@@ -2706,6 +2711,14 @@ timeframe right-aligned */
   .mobile-search {
     display: inline-flex;
   }
+  .mobile-theme-toggle {
+    display: inline-flex;
+  }
+  /* The topbar now has the always-visible copy; avoid a second toggle inside
+     the expanded menu. */
+  .topbar-meta .topbar-actions .theme-toggle {
+    display: none;
+  }
 }
 @media (max-width: 360px) {
   .mobile-search {
@@ -4732,10 +4745,11 @@ h2 {
     max-width: none;
   }
 }
-@media (max-width: 360px) {
-/* 320px-class phones: the default wordmark + 40px controls wrapped the
-   topbar onto two rows. Tighten the type and controls so brand, menu,
-   search and language stay on one 58px row. */
+@media (max-width: 430px) {
+/* Small phones: the default wordmark + 40px controls wrapped the topbar
+   onto two rows once the always-visible theme toggle was added. Tighten the
+   type and controls so brand, menu, search, theme and language stay on one
+   row. */
 .topbar {
     gap: 6px;
     padding: 12px 0 10px;
@@ -4758,6 +4772,10 @@ h2 {
     width: 34px;
     height: 34px;
   }
+.mobile-theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
 .brand-mark {
     width: 18px;
     height: 18px;
@@ -4772,6 +4790,13 @@ h2 {
     height: 32px;
     flex-basis: 32px;
     padding: 6px;
+  }
+}
+@media (max-width: 360px) {
+  /* Narrowest phones: drop the wordmark so the icon, search, theme,
+     language switch and menu all stay on one row. */
+  .brand > span:last-child {
+    display: none;
   }
 }
 /* ── Theme Transition ── */
