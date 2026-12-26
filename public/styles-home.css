@@ -326,7 +326,7 @@ body[data-page="home"] .hero-actions .button.primary {
     grid-column: 1 / -1;
     grid-row: 2;
     gap: 0.1em;
-    /* The short masthead line ("Agents in the Wild") can carry a larger
+    /* The short masthead line ("Wild Agents") can carry a larger
        size; the caps keep the English line under the 1200px frame until
        1600px widens it to 1320px, with the 1600px step below allowing a
        little more. Re-measure line counts before raising. */
