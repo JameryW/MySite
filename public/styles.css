@@ -127,6 +127,7 @@ html[data-lang="en"] [data-lang-zh] {
   --cyan: #6cf2ff;
   --pink: #ff4fd8;
   --lime: #9ff5d5;
+  --amber: #ffc98a;
   --shadow: 0 22px 64px rgba(2, 5, 16, 0.46);
   --font-sans: "Space Grotesk", "Space Grotesk Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-display: "Syne", "Syne Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
@@ -163,6 +164,8 @@ html[data-lang="en"] [data-lang-zh] {
   --shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
   --lime-text: #0f6b5c;
   --cyan-text: #0b6f8c;
+  --amber: #b45309;
+  --amber-text: #8a4e0b;
 }
 [data-theme="light"] body {
   background:
@@ -170,6 +173,7 @@ html[data-lang="en"] [data-lang-zh] {
     radial-gradient(circle at 10% 18%, rgba(251, 146, 60, 0.10), transparent 30%),
     radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 28%),
     radial-gradient(circle at 55% 92%, rgba(16, 185, 129, 0.06), transparent 34%),
+    radial-gradient(circle at 85% 88%, rgba(251, 146, 60, 0.08), transparent 30%),
     linear-gradient(180deg, #f3f5fa 0%, #eaf1f6 48%, #f4f2ee 100%);
 }
 [data-theme="light"] .noise { opacity: 0.03; }
@@ -317,7 +321,7 @@ html[data-lang="en"] [data-lang-zh] {
   text-shadow: none;
 }
 [data-theme="light"] .work-index {
-  -webkit-text-stroke: 1.5px rgba(8, 145, 178, 0.85);
+  -webkit-text-stroke: 1.5px rgba(180, 83, 9, 0.72);
 }
 [data-theme="light"] body::before {
   background:
@@ -548,6 +552,7 @@ body {
     radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.07), transparent 28%),
     radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.065), transparent 26%),
     radial-gradient(circle at 50% 90%, rgba(72, 144, 255, 0.035), transparent 32%),
+    radial-gradient(circle at 8% 86%, rgba(255, 176, 106, 0.075), transparent 34%),
     linear-gradient(180deg, #050810 0%, #070b15 48%, #03060d 100%);
 }
 ::selection {
@@ -772,7 +777,7 @@ so the decor survives that regime change. */
   bottom: -10vh;
   width: 260px;
   height: 260px;
-  background: rgba(72, 140, 255, 0.04);
+  background: rgba(255, 176, 106, 0.095);
 }
 /* Default orb intensity is quiet; home boosts in styles-home.css. */
 .orb-a,
@@ -1095,8 +1100,8 @@ body[data-page="showcase"] .page-hero::before {
   font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.05em;
-  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.17);
-  background: linear-gradient(180deg, rgba(108, 242, 255, 0.42), rgba(108, 242, 255, 0.04)) right top / 1px 100% no-repeat;
+  -webkit-text-stroke: 1px rgba(255, 201, 138, 0.27);
+  background: linear-gradient(180deg, rgba(255, 201, 138, 0.52), rgba(255, 201, 138, 0.05)) right top / 1px 100% no-repeat;
   pointer-events: none;
   user-select: none;
 }
@@ -1106,8 +1111,8 @@ body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { conte
 [data-theme="light"] body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before,
 [data-theme="light"] body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before,
 [data-theme="light"] body[data-page="showcase"] .page-hero::before {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
-  background-image: linear-gradient(180deg, rgba(8, 145, 178, 0.34), rgba(8, 145, 178, 0.04));
+  -webkit-text-stroke-color: rgba(180, 83, 9, 0.27);
+  background-image: linear-gradient(180deg, rgba(180, 83, 9, 0.4), rgba(180, 83, 9, 0.05));
 }
 @media (max-width: 760px) {
   body[data-page="projects"]:not(:has([data-project-detail])) .page-hero::before,
@@ -1126,14 +1131,30 @@ body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { conte
 .section-kicker,
 .stack-label {
   margin: 0 0 18px;
-  color: var(--lime);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+/* Editorial kickers and section indices are the warm secondary accent; data
+   labels stay mint so the cool primary and warm secondary keep distinct jobs. */
+.eyebrow,
+.section-kicker {
+  color: var(--amber);
+  text-shadow:
+    0 0 8px rgba(255, 201, 138, 0.18),
+    0 0 16px rgba(255, 201, 138, 0.08);
+}
+.stack-label {
+  color: var(--lime);
   text-shadow:
     0 0 8px rgba(159, 245, 213, 0.18),
     0 0 16px rgba(159, 245, 213, 0.08);
+}
+[data-theme="light"] .eyebrow,
+[data-theme="light"] .section-kicker {
+  color: var(--amber-text);
+  text-shadow: none;
 }
 /* Page-hero eyebrow pill (same treatment as the home hero eyebrow) */
 .page-hero .eyebrow {
@@ -1142,15 +1163,15 @@ body[data-page="notes"]:not(:has([data-note-detail])) .page-hero::before { conte
   justify-self: start;
   max-width: 100%;
   padding: 9px 16px;
-  border: 1px solid rgba(159, 245, 213, 0.32);
+  border: 1px solid rgba(255, 201, 138, 0.32);
   border-radius: 999px;
-  background: rgba(159, 245, 213, 0.07);
+  background: rgba(255, 201, 138, 0.07);
   font-size: 0.74rem;
   letter-spacing: 0.18em;
 }
 [data-theme="light"] .page-hero .eyebrow {
-  border-color: rgba(13, 148, 136, 0.38);
-  background: rgba(13, 148, 136, 0.08);
+  border-color: rgba(180, 83, 9, 0.38);
+  background: rgba(180, 83, 9, 0.08);
 }
 h1,
 h2,
@@ -1385,15 +1406,15 @@ h3 {
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 .button.secondary {
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 201, 138, 0.32);
+  background: rgba(255, 201, 138, 0.045);
   transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .button.secondary:hover {
-  border-color: rgba(108, 242, 255, 0.45);
-  background: rgba(108, 242, 255, 0.06);
+  border-color: rgba(255, 201, 138, 0.62);
+  background: rgba(255, 201, 138, 0.09);
   box-shadow:
-    0 0 24px rgba(108, 242, 255, 0.08),
+    0 0 24px rgba(255, 201, 138, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 [data-theme="light"] .button.primary {
@@ -1412,17 +1433,17 @@ h3 {
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 [data-theme="light"] .button.secondary {
-  border-color: rgba(15, 23, 42, 0.14);
+  border-color: rgba(180, 83, 9, 0.34);
   background: rgba(255, 255, 255, 0.86);
   box-shadow:
     0 4px 14px rgba(15, 23, 42, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 [data-theme="light"] .button.secondary:hover {
-  border-color: rgba(8, 145, 178, 0.42);
+  border-color: rgba(180, 83, 9, 0.58);
   background: rgba(255, 255, 255, 0.98);
   box-shadow:
-    0 8px 20px rgba(8, 145, 178, 0.1),
+    0 8px 20px rgba(180, 83, 9, 0.13),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .prompt {
@@ -1481,7 +1502,7 @@ h3 {
   height: 2px;
   flex-shrink: 0;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--lime), var(--cyan));
+  background: linear-gradient(90deg, var(--amber), var(--cyan));
   pointer-events: none;
 }
 /* Editorial section index: each numbered band opens with "01 / KICKER".
@@ -1499,10 +1520,10 @@ main {
   height: auto;
   padding-right: 10px;
   content: counter(section, decimal-leading-zero);
-  border-right: 1px solid rgba(159, 245, 213, 0.42);
+  border-right: 1px solid rgba(255, 201, 138, 0.42);
   border-radius: 0;
   background: none;
-  color: var(--cyan);
+  color: var(--amber);
   font-family: var(--font-mono);
   font-size: 0.82em;
   font-weight: 700;
@@ -1512,14 +1533,14 @@ main {
 }
 [data-theme="light"] .section-head .section-kicker::before,
 [data-theme="light"] .about-contact .section-kicker::before {
-  border-right-color: rgba(13, 148, 136, 0.4);
-  color: var(--cyan-text);
+  border-right-color: rgba(180, 83, 9, 0.4);
+  color: var(--amber-text);
 }
 /* Detail sections have no kicker, so the index prefixes the heading. */
 .section-head:not(:has(.section-kicker)) > h2::before {
   margin-right: 0.55em;
   content: counter(section, decimal-leading-zero);
-  color: var(--cyan);
+  color: var(--amber);
   font-family: var(--font-mono);
   font-size: 0.32em;
   font-weight: 700;
@@ -1527,7 +1548,7 @@ main {
   vertical-align: middle;
 }
 [data-theme="light"] .section-head:not(:has(.section-kicker)) > h2::before {
-  color: var(--cyan-text);
+  color: var(--amber-text);
 }
 .section-head-top {
   display: flex;
@@ -2227,19 +2248,19 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.04em;
-  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.2);
+  -webkit-text-stroke: 1px rgba(255, 201, 138, 0.28);
   pointer-events: none;
   transition: -webkit-text-stroke-color 220ms ease, text-shadow 220ms ease;
 }
 .project-page-grid .project-entry-card:hover .project-entry-code {
-  -webkit-text-stroke-color: rgba(108, 242, 255, 0.55);
-  text-shadow: 0 0 28px rgba(108, 242, 255, 0.16);
+  -webkit-text-stroke-color: rgba(255, 201, 138, 0.68);
+  text-shadow: 0 0 28px rgba(255, 201, 138, 0.16);
 }
 [data-theme="light"] .project-entry-code {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.24);
+  -webkit-text-stroke-color: rgba(180, 83, 9, 0.3);
 }
 [data-theme="light"] .project-page-grid .project-entry-card:hover .project-entry-code {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.6);
+  -webkit-text-stroke-color: rgba(180, 83, 9, 0.68);
   text-shadow: none;
 }
 @media (max-width: 760px) {
@@ -2357,15 +2378,15 @@ but let unbroken Latin tokens wrap and
   font-family: var(--font-display);
   font-size: 2.2rem;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(108, 242, 255, 0.6);
+  -webkit-text-stroke: 1.5px rgba(255, 201, 138, 0.62);
   transition: -webkit-text-stroke 220ms ease, text-shadow 220ms ease;
 }
 .work-card:hover .work-index {
-  -webkit-text-stroke: 2px rgba(108, 242, 255, 1);
-  text-shadow: 0 0 40px rgba(108, 242, 255, 0.3);
+  -webkit-text-stroke: 2px rgba(255, 201, 138, 1);
+  text-shadow: 0 0 40px rgba(255, 201, 138, 0.28);
 }
 [data-theme="light"] .work-card:hover .work-index {
-  -webkit-text-stroke: 1.5px rgba(8, 145, 178, 0.75);
+  -webkit-text-stroke: 1.5px rgba(180, 83, 9, 0.78);
   text-shadow: none;
 }
 .work-link {
@@ -3316,11 +3337,14 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--lime);
+  color: var(--amber);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+[data-theme="light"] .footer-kicker {
+  color: var(--amber-text);
 }
 .footer-kicker::before {
   width: 6px;
@@ -3328,8 +3352,8 @@ html:not([data-lang="en"]) .notfound-hero .page-title .lang-zh.notfound-title-ma
   flex: 0 0 6px;
   content: "";
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--cyan), var(--lime));
-  box-shadow: 0 0 10px rgba(108, 242, 255, 0.55);
+  background: linear-gradient(135deg, var(--amber), var(--cyan));
+  box-shadow: 0 0 10px rgba(255, 201, 138, 0.5);
 }
 /* Nav and socials sit in one row on desktop: as two vertical stacks they
    forced a 182px column and left ~120px of dead space under the blurb, so

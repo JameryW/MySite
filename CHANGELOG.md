@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Two-accent palette: amber counterpoint to mint/cyan.** Kickers and eyebrows, section counters, listing folios, work/project ghost numerals, the footer kicker and secondary-button outlines now use a warm `--amber` (`#ffc98a` dark / `#b45309` light, `--amber-text` `#8a4e0b` on light) while titles, primary CTAs, data labels and links stay mint/cyan. Added a restrained warm bottom-left radial and warm `.orb-c` to the dark background (and a warm bottom-right glow on light) so the navy field is no longer all-blue. Bumps styles v206, styles-home v44 and SW cache `mysite-v295`
+
 - **QuantAgent now has Chinese and English screenshots in dark and light.** QuantAgent's live UI gained Chinese (`dashboard:locale=zh`) and its earlier light theme, so it was recaptured in all four states and wired as `preview` / `previewLight` / `previewEn` / `previewLightEn` (`quant-agent-zh-v1.webp`, `quant-agent-zh-light-v1.webp`, `quant-agent-en-v1.webp`, `quant-agent-en-light-v1.webp`); the old English-only shots were removed. QuantAgent's `updated` date moved to 2026-12-27. Bumps data v69 and data-list v26.
 
 - **One page-title scale across the site.** Page H1s had drifted between 53–94px on desktop and 33–54px on mobile. `--type-display` and `--type-hero` now share `clamp(1.85rem, 5vw, 4.6rem)` (72px at 1440, 33.3px at 390), and the per-page overrides for home, listings, about, project `.is-medium`/`.is-long`, note `.essay-title`, archive and 404 were removed (modifier classes remain for letter-spacing). Bumps styles v205, styles-home v43, styles-about v17 and SW cache `mysite-v294`
