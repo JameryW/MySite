@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Family-coloured hover effects and broader spectrum motion.** Card spotlights and hover shimmer now follow each family's accent (projects amber→coral, notes iris→cyan, demos/tracks cyan→mint), and the featured essay card gained a pointer violet spotlight. Home stream lanes, the radar sweep, the hero-copy border ring and the cursor halo now cycle the full accent set. Motion stays under the existing reduced-motion/hover-none resets. Bumps styles v210, styles-home v46, app.js v148 and SW cache `mysite-v299`
+
 - **Page accents reach navigation, card edges and the chrome.** Added `--page-accent` / `--page-accent-2` / `--page-accent-glow` per area (projects amber→coral, notes iris→cyan, showcase cyan→mint, about coral→amber, home cyan→mint): the nav underline/hover and topbar status dot now follow the page colour. Project/work card top and hover borders are amber and note cards iris (touch fallbacks unchanged, hovers scoped to `hover:hover`). Scroll progress and the footer hairline now use the full cyan→mint→amber→iris→coral spectrum. Bumps styles v209, styles-about v19 and SW cache `mysite-v298`
 
 - **About identity colour + per-page ambient glow.** Added coral (`#ffb3a2` dark / `#b23a2d` light, `--coral-text` `#8a2a1f` light) for the About page: its profile subtitle gradient (coral→amber→iris), monogram/ID card, live clock, timeline indices/hover/meta counts and contact links now use coral, and the 聚焦 label moved to amber. The body's top radial is now page-scoped via `--page-glow` / `--page-glow-light`: projects amber, notes iris, showcase cyan, about coral, home unchanged. Bumps styles v208, styles-about v18 and SW cache `mysite-v297`

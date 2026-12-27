@@ -75,7 +75,7 @@ if (finePointer) document.addEventListener("pointermove", (e) => {
 
   /* Card glow tracking */
   const card = e.target && e.target.closest
-    ? e.target.closest(".repo-card, .note-card, .work-card, .showcase-card, .track-card")
+    ? e.target.closest(".repo-card, .note-card, .work-card, .showcase-card, .track-card, .essay-lead")
     : null;
   glowTarget = card;
   glowEvent = card ? e : null;
