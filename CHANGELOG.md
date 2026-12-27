@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Private nginx extensions moved out of the repository.** Server-specific location blocks now live in root-only `/etc/nginx/site-local/{www,apex}/*.conf` snippets loaded by wildcard `include` from `deploy/nginx.conf`; the split config was validated and production reloaded so `deploy:nginx` preserves the private snippets while tracked config contains site behavior only. No asset versions changed.
 
 - **Overall palette refresh: petrol-ink nocturne and warm porcelain paper.** The dark theme moves from pure navy to a deep petrol-slate base (`#070b12` · `#0a131c` · `#05090f`) with warm ivory ink (`#f4f0e6`), softer mist hairlines (`rgba(188, 204, 220, …)`) and a calmer accent set — sea-glass aqua (`--cyan #7ce9f2`), jade mint (`--lime #a9efd3`), champagne amber (`--amber #f5c78f`), wisteria iris (`--iris #c9b9f4`), terracotta coral (`--coral #f2ad9b`) and rose (`--pink #f27ec5`). Card surfaces, hover states, CTA gradient, stream/radar/canvas hues, listing subtitle gradients and the home title gradient were rebuilt on that set. The light theme leaves cool blue-grey behind for warm porcelain (`#f7f3eb` → `#eef1ea` → `#f5efe6`), warm ink (`#15161a`), warm muted copy (`#54514c`), warm-white cards/hairlines/shadows and watercolour aqua/peach/sky/sage/lavender/amber washes; accent ink tokens were deepened for AA (`--cyan #0b7e93` / text `#0b6479`, `--lime #0f8177` / `#0e665a`, `--amber #a65a14` / `#85480c`, `--iris #6640b8` / `#57309e`, `--coral #ad4a38` / `#8a3424`). Page-title accent ends and the About subtitle gradient were retuned to match; the command palette, archive kicker, boot-guard link and skip-link inks now consume the same tokens. Theme-color metas, the inline boot script (new CSP hash pinned in all pages, `nginx.conf` and the generator) and `manifest.json` follow the new base. All 28 Open Graph cards (9 page cards including 404 + 6 project + 13 note) were regenerated in the new palette with amber kickers, aqua→mint rule and mascot dot, warm ivory Syne 700 titles and the same auto-fit layout; 404 gained its own `og/404.jpg` and Person JSON-LD images now point at `og/home.jpg` / `og/about.jpg` (the old `og-image.png` was removed). `verify-site` now requires an existing 1200×630 JPEG card under `og/` for every page, flags orphans across all files there, and no longer lets a PNG escape the dimension check. Bumps styles v212, styles-home v47, styles-about v21, app.js v149 and SW cache `mysite-v301`.
 
@@ -238,6 +239,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Harden HTTPS server blocks with HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`
+- Re-sync `deploy/nginx.conf` with the running VPS (log format, legacy route cleanup)
 - Preload `data.js` + `app.js` and mark them `fetchpriority="high"`
 
 ## [1.2.2] - 2026-11-01
