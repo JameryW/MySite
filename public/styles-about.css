@@ -1,3 +1,10 @@
+/* About page keeps its own coral ambient wash (styles.css owns the shared
+   page-glow hooks; this file loads after it and is scoped to the About page). */
+body[data-page="about"] {
+  --page-glow: rgba(255, 179, 162, 0.12);
+  --page-glow-light: rgba(178, 58, 45, 0.095);
+}
+
 /* About-page only rules (body[data-page="about"]).
    Split out of styles.css (2026-11-01) so pages that don't need it
    don't download it. Loaded after styles.css. */
@@ -51,7 +58,7 @@ body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
   -webkit-text-stroke: 0;
   text-shadow: none;
   font-weight: 700;
-  background: linear-gradient(95deg, var(--cyan) 0%, #c8d7ff 58%, rgba(255, 79, 216, 0.88) 100%);
+  background: linear-gradient(95deg, var(--coral) 0%, #ffd8b8 55%, var(--iris) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -59,7 +66,7 @@ body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
   color: transparent;
   -webkit-text-stroke: 0;
   text-shadow: none;
-  background: linear-gradient(95deg, #0b6f8c 0%, #374673 60%, #a21c8a 100%);
+  background: linear-gradient(95deg, var(--coral-text) 0%, #a34a1d 55%, var(--iris-text) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -78,17 +85,17 @@ body[data-page="about"] .about-id-card {
   min-width: 0;
   padding: 22px;
   overflow: hidden;
-  border: 1px solid rgba(108, 242, 255, 0.18);
+  border: 1px solid rgba(255, 179, 162, 0.18);
   border-radius: 20px;
   background:
-    linear-gradient(rgba(108, 242, 255, 0.5), rgba(108, 242, 255, 0.5)) 13px 13px / 11px 1px no-repeat,
-    linear-gradient(rgba(108, 242, 255, 0.5), rgba(108, 242, 255, 0.5)) 13px 13px / 1px 11px no-repeat,
-    linear-gradient(rgba(108, 242, 255, 0.3), rgba(108, 242, 255, 0.3)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
-    linear-gradient(rgba(108, 242, 255, 0.3), rgba(108, 242, 255, 0.3)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
-    linear-gradient(150deg, rgba(108, 242, 255, 0.09), transparent 46%),
+    linear-gradient(rgba(255, 179, 162, 0.5), rgba(255, 179, 162, 0.5)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(255, 179, 162, 0.5), rgba(255, 179, 162, 0.5)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(255, 179, 162, 0.3), rgba(255, 179, 162, 0.3)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(255, 179, 162, 0.3), rgba(255, 179, 162, 0.3)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
+    linear-gradient(150deg, rgba(255, 179, 162, 0.09), transparent 46%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.66), rgba(7, 11, 27, 0.92));
   box-shadow:
-    inset 0 1px 0 rgba(108, 242, 255, 0.14),
+    inset 0 1px 0 rgba(255, 179, 162, 0.14),
     0 24px 64px -36px rgba(0, 0, 0, 0.8);
 }
 body[data-page="about"] .about-id-card::before {
@@ -97,8 +104,8 @@ body[data-page="about"] .about-id-card::before {
   content: "";
   pointer-events: none;
   background:
-    linear-gradient(rgba(108, 242, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 242, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(255, 179, 162, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 179, 162, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
   mask-image: linear-gradient(135deg, transparent 6%, black 44%, transparent 92%);
   opacity: 0.6;
@@ -111,12 +118,12 @@ body[data-page="about"] .about-id-card::after {
   height: 136px;
   content: "";
   pointer-events: none;
-  border: 1px solid rgba(108, 242, 255, 0.14);
+  border: 1px solid rgba(255, 179, 162, 0.14);
   border-radius: 50%;
   opacity: 0.7;
   box-shadow:
-    inset 0 0 34px rgba(108, 242, 255, 0.08),
-    0 0 40px rgba(108, 242, 255, 0.05);
+    inset 0 0 34px rgba(255, 179, 162, 0.08),
+    0 0 40px rgba(255, 179, 162, 0.05);
 }
 body[data-page="about"] .about-id-card > * {
   position: relative;
@@ -134,14 +141,14 @@ body[data-page="about"] .about-id-monogram {
   width: 54px;
   height: 54px;
   place-items: center;
-  border: 1px solid rgba(108, 242, 255, 0.34);
+  border: 1px solid rgba(255, 179, 162, 0.34);
   border-radius: 18px;
   background:
-    radial-gradient(circle at 30% 20%, rgba(108, 242, 255, 0.28), transparent 62%),
-    linear-gradient(160deg, rgba(159, 245, 213, 0.16), rgba(255, 79, 216, 0.1));
+    radial-gradient(circle at 30% 20%, rgba(255, 179, 162, 0.3), transparent 62%),
+    linear-gradient(160deg, rgba(255, 179, 162, 0.2), rgba(201, 184, 255, 0.12));
   box-shadow:
-    inset 0 0 20px rgba(108, 242, 255, 0.14),
-    0 14px 30px -18px rgba(108, 242, 255, 0.55);
+    inset 0 0 20px rgba(255, 179, 162, 0.14),
+    0 14px 30px -18px rgba(255, 179, 162, 0.55);
   color: var(--text);
   font-family: var(--font-display);
   font-size: 1.02rem;
@@ -172,7 +179,7 @@ body[data-page="about"] .about-id-focus {
 }
 body[data-page="about"] .about-id-focus-label {
   margin: 0;
-  color: var(--lime);
+  color: var(--amber);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -231,14 +238,14 @@ body[data-page="about"] .about-id-clock {
   gap: 10px;
 }
 body[data-page="about"] .about-id-time {
-  color: var(--cyan);
+  color: var(--coral);
   font-family: var(--font-mono);
   font-size: 1.7rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: 0.02em;
-  text-shadow: 0 0 18px rgba(108, 242, 255, 0.28);
+  text-shadow: 0 0 18px rgba(255, 179, 162, 0.28);
 }
 body[data-page="about"] .about-id-tz {
   color: var(--muted);
@@ -250,22 +257,22 @@ body[data-page="about"] .about-id-tz {
 [data-theme="light"] body[data-page="about"] .about-id-card {
   border-color: rgba(15, 23, 42, 0.11);
   background:
-    linear-gradient(rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.45)) 13px 13px / 11px 1px no-repeat,
-    linear-gradient(rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.45)) 13px 13px / 1px 11px no-repeat,
-    linear-gradient(rgba(8, 145, 178, 0.28), rgba(8, 145, 178, 0.28)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
-    linear-gradient(rgba(8, 145, 178, 0.28), rgba(8, 145, 178, 0.28)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
-    linear-gradient(150deg, rgba(8, 145, 178, 0.06), transparent 46%),
+    linear-gradient(rgba(178, 58, 45, 0.45), rgba(178, 58, 45, 0.45)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(178, 58, 45, 0.45), rgba(178, 58, 45, 0.45)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(178, 58, 45, 0.28), rgba(178, 58, 45, 0.28)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(178, 58, 45, 0.28), rgba(178, 58, 45, 0.28)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
+    linear-gradient(150deg, rgba(178, 58, 45, 0.06), transparent 46%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 20px 52px -34px rgba(15, 23, 42, 0.16);
 }
 [data-theme="light"] body[data-page="about"] .about-id-monogram {
-  border-color: rgba(8, 145, 178, 0.36);
+  border-color: rgba(178, 58, 45, 0.36);
   background:
-    radial-gradient(circle at 30% 20%, rgba(8, 145, 178, 0.3), transparent 64%),
-    linear-gradient(160deg, rgba(13, 148, 136, 0.22), rgba(192, 38, 160, 0.12));
-  box-shadow: inset 0 0 18px rgba(8, 145, 178, 0.14);
+    radial-gradient(circle at 30% 20%, rgba(178, 58, 45, 0.3), transparent 64%),
+    linear-gradient(160deg, rgba(178, 58, 45, 0.18), rgba(91, 46, 168, 0.1));
+  box-shadow: inset 0 0 18px rgba(178, 58, 45, 0.14);
 }
 [data-theme="light"] body[data-page="about"] .about-id-chips span {
   border-color: rgba(80, 90, 140, 0.16);
@@ -319,7 +326,7 @@ body[data-page="about"] .about-now-list::before {
   left: 4px;
   width: 1px;
   content: "";
-  background: linear-gradient(180deg, rgba(108, 242, 255, 0.34), rgba(162, 176, 255, 0.14) 55%, transparent);
+  background: linear-gradient(180deg, rgba(255, 179, 162, 0.34), rgba(162, 176, 255, 0.14) 55%, transparent);
 }
 body[data-page="about"] .about-now-row {
   position: relative;
@@ -331,14 +338,14 @@ body[data-page="about"] .about-now-row {
   transition: background 180ms ease;
 }
 body[data-page="about"] .about-now-row:hover {
-  background: linear-gradient(90deg, rgba(108, 242, 255, 0.045), transparent 72%);
+  background: linear-gradient(90deg, rgba(255, 179, 162, 0.045), transparent 72%);
 }
 body[data-page="about"] .about-now-row::after {
   position: absolute;
   top: 50%;
   right: 14px;
   content: "→" / "";
-  color: var(--cyan);
+  color: var(--coral);
   font-size: 1rem;
   line-height: 1;
   opacity: 0;
@@ -351,7 +358,7 @@ body[data-page="about"] .about-now-row:hover::after {
   transform: translate(0, -50%);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row::after {
-  color: var(--cyan-text);
+  color: var(--coral-text);
 }
 /* Ghost project code on the right of each timeline row: fills the empty
    column with the same A1/E5 language the work cards use. */
@@ -367,21 +374,21 @@ body[data-page="about"] .about-now-code {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.04em;
-  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.16);
+  -webkit-text-stroke: 1px rgba(255, 179, 162, 0.16);
   transform: translateY(-50%);
   pointer-events: none;
   user-select: none;
   transition: -webkit-text-stroke-color 200ms ease, text-shadow 200ms ease;
 }
 body[data-page="about"] .about-now-row:hover .about-now-code {
-  -webkit-text-stroke-color: rgba(108, 242, 255, 0.5);
-  text-shadow: 0 0 24px rgba(108, 242, 255, 0.14);
+  -webkit-text-stroke-color: rgba(255, 179, 162, 0.5);
+  text-shadow: 0 0 24px rgba(255, 179, 162, 0.14);
 }
 [data-theme="light"] body[data-page="about"] .about-now-code {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
+  -webkit-text-stroke-color: rgba(178, 58, 45, 0.22);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.58);
+  -webkit-text-stroke-color: rgba(178, 58, 45, 0.58);
   text-shadow: none;
 }
 body[data-page="about"] .about-now-row > .about-now-row-meta,
@@ -395,7 +402,7 @@ body[data-page="about"] .about-now-row > .about-now-row-body {
   }
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover {
-  background: linear-gradient(90deg, rgba(8, 145, 178, 0.05), transparent 72%);
+  background: linear-gradient(90deg, rgba(178, 58, 45, 0.05), transparent 72%);
 }
 body[data-page="about"] .about-now-row::before {
   position: absolute;
@@ -404,17 +411,17 @@ body[data-page="about"] .about-now-row::before {
   width: 9px;
   height: 9px;
   content: "";
-  border: 1px solid rgba(108, 242, 255, 0.6);
+  border: 1px solid rgba(255, 179, 162, 0.6);
   border-radius: 50%;
   background: var(--bg);
-  box-shadow: 0 0 0 3px rgba(108, 242, 255, 0.07);
+  box-shadow: 0 0 0 3px rgba(255, 179, 162, 0.07);
   transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 body[data-page="about"] .about-now-row:hover::before {
-  background: var(--cyan);
+  background: var(--coral);
   box-shadow:
-    0 0 0 3px rgba(108, 242, 255, 0.14),
-    0 0 12px rgba(108, 242, 255, 0.5);
+    0 0 0 3px rgba(255, 179, 162, 0.14),
+    0 0 12px rgba(255, 179, 162, 0.5);
 }
 body[data-page="about"] .about-now-row-meta {
   display: flex;
@@ -423,7 +430,7 @@ body[data-page="about"] .about-now-row-meta {
   padding-top: 4px;
 }
 body[data-page="about"] .about-now-index {
-  color: var(--cyan);
+  color: var(--coral);
   font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 700;
@@ -469,7 +476,7 @@ body[data-page="about"] .about-now-row h3 a {
   transition: color 180ms ease;
 }
 body[data-page="about"] .about-now-row h3 a:hover {
-  color: var(--cyan);
+  color: var(--coral);
 }
 body[data-page="about"] .about-now-row-body > p {
   margin: 0;
@@ -484,11 +491,11 @@ body[data-page="about"] .about-now-row-actions {
   margin-top: 2px;
 }
 body[data-page="about"] .about-now-row .card-inline-link {
-  color: var(--cyan);
+  color: var(--coral);
   text-decoration: none;
 }
 body[data-page="about"] .about-now-row .card-inline-link:hover {
-  color: var(--pink);
+  color: var(--iris);
 }
 body[data-page="about"] .about-now-row h3 a {
   display: inline-flex;
@@ -496,22 +503,22 @@ body[data-page="about"] .about-now-row h3 a {
   min-height: 24px;
 }
 [data-theme="light"] body[data-page="about"] .about-now-list::before {
-  background: linear-gradient(180deg, rgba(8, 145, 178, 0.32), rgba(80, 90, 140, 0.16) 55%, transparent);
+  background: linear-gradient(180deg, rgba(178, 58, 45, 0.32), rgba(80, 90, 140, 0.16) 55%, transparent);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row::before {
-  border-color: rgba(8, 145, 178, 0.55);
+  border-color: rgba(178, 58, 45, 0.55);
   background: var(--bg);
-  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.08);
+  box-shadow: 0 0 0 3px rgba(178, 58, 45, 0.08);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover::before {
-  background: var(--cyan);
+  background: var(--coral);
   box-shadow:
-    0 0 0 3px rgba(8, 145, 178, 0.16),
-    0 0 12px rgba(8, 145, 178, 0.45);
+    0 0 0 3px rgba(178, 58, 45, 0.16),
+    0 0 12px rgba(178, 58, 45, 0.45);
 }
 /* Light theme micro accents: darker ink so 11-12px labels clear AA. */
 [data-theme="light"] body[data-page="about"] .about-id-focus-label {
-  color: #456b00;
+  color: var(--amber-text);
 }
 /* Entry Points: icon tiles instead of bare text links. */
 body[data-page="about"] .about-contact {
@@ -564,11 +571,11 @@ body[data-page="about"] .about-contact-links a {
     transform 180ms ease;
 }
 body[data-page="about"] .about-contact-links a:hover {
-  border-color: rgba(108, 242, 255, 0.4);
-  background: rgba(108, 242, 255, 0.06);
-  color: var(--cyan);
+  border-color: rgba(255, 179, 162, 0.4);
+  background: rgba(255, 179, 162, 0.06);
+  color: var(--coral);
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px -22px rgba(108, 242, 255, 0.6);
+  box-shadow: 0 16px 30px -22px rgba(255, 179, 162, 0.6);
 }
 body[data-page="about"] .about-contact-links a::after {
   margin-left: auto;
@@ -592,9 +599,9 @@ body[data-page="about"] .about-contact-links .platform-icon {
   background: rgba(255, 255, 255, 0.92);
 }
 [data-theme="light"] body[data-page="about"] .about-contact-links a:hover {
-  border-color: rgba(8, 145, 178, 0.42);
+  border-color: rgba(178, 58, 45, 0.42);
   background: rgba(255, 255, 255, 1);
-  color: var(--cyan-text);
+  color: var(--coral-text);
 }
 @media (max-width: 980px){
 body[data-page="about"] .page-hero,
@@ -759,14 +766,14 @@ body[data-page="about"] .about-contact-links {
    at ~3.1:1 on the light page). Page-scoped selectors beat the shared
    [data-theme] list on specificity, hence the repeated prefix here. */
 [data-theme="light"] body[data-page="about"] .about-now-index {
-  color: var(--cyan-text);
+  color: var(--coral-text);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link {
-  color: var(--cyan-text);
+  color: var(--coral-text);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link:hover,
 [data-theme="light"] body[data-page="about"] .about-now-row h3 a:hover {
-  color: var(--lime-text);
+  color: var(--iris-text);
 }
 /* ── Touch Device Hover Fix ── */
 @media (hover: none){
@@ -795,25 +802,25 @@ body[data-page="about"] .about-now-row:hover::after {
     transform: translate(-6px, -50%);
   }
 body[data-page="about"] .about-now-row:hover .about-now-code {
-    -webkit-text-stroke-color: rgba(108, 242, 255, 0.16);
+    -webkit-text-stroke-color: rgba(255, 179, 162, 0.16);
     text-shadow: none;
   }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
-    -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
+    -webkit-text-stroke-color: rgba(178, 58, 45, 0.22);
   }
 body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);
-    box-shadow: 0 0 0 3px rgba(108, 242, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(255, 179, 162, 0.07);
   }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.08);
+    box-shadow: 0 0 0 3px rgba(178, 58, 45, 0.08);
   }
 body[data-page="about"] .about-now-row .card-inline-link:hover {
-    color: var(--cyan);
+    color: var(--coral);
   }
 [data-theme="light"] body[data-page="about"] .about-now-row .card-inline-link:hover {
-    color: var(--cyan-text);
+    color: var(--coral-text);
   }
 body[data-page="about"] .about-now-row h3 a:hover,
 [data-theme="light"] body[data-page="about"] .about-now-row h3 a:hover {

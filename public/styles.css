@@ -129,6 +129,7 @@ html[data-lang="en"] [data-lang-zh] {
   --lime: #9ff5d5;
   --amber: #ffc98a;
   --iris: #c9b8ff;
+  --coral: #ffb3a2;
   --shadow: 0 22px 64px rgba(2, 5, 16, 0.46);
   --font-sans: "Space Grotesk", "Space Grotesk Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-display: "Syne", "Syne Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
@@ -169,10 +170,12 @@ html[data-lang="en"] [data-lang-zh] {
   --amber-text: #8a4e0b;
   --iris: #6d3fc0;
   --iris-text: #5b2ea8;
+  --coral: #b23a2d;
+  --coral-text: #8a2a1f;
 }
 [data-theme="light"] body {
   background:
-    radial-gradient(ellipse 82% 48% at 50% -12%, rgba(45, 212, 191, 0.14), transparent 64%),
+    radial-gradient(ellipse 82% 48% at 50% -12%, var(--page-glow-light, rgba(45, 212, 191, 0.14)), transparent 64%),
     radial-gradient(circle at 10% 18%, rgba(251, 146, 60, 0.10), transparent 30%),
     radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 28%),
     radial-gradient(circle at 55% 92%, rgba(16, 185, 129, 0.06), transparent 34%),
@@ -570,7 +573,7 @@ body {
   font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(ellipse 86% 48% at 50% -12%, rgba(86, 172, 255, 0.10), transparent 62%),
+    radial-gradient(ellipse 86% 48% at 50% -12%, var(--page-glow, rgba(86, 172, 255, 0.10)), transparent 62%),
     radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.07), transparent 28%),
     radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.065), transparent 26%),
     radial-gradient(circle at 88% 54%, rgba(139, 112, 255, 0.05), transparent 30%),
@@ -578,6 +581,11 @@ body {
     radial-gradient(circle at 8% 86%, rgba(255, 176, 106, 0.085), transparent 34%),
     linear-gradient(180deg, #050810 0%, #070b15 48%, #03060d 100%);
 }
+/* Each main area owns its ambient top wash: builds amber, essays iris, demos
+   cyan, about coral; home keeps the house blue/cyan. */
+body[data-page="projects"] { --page-glow: rgba(255, 201, 138, 0.11); --page-glow-light: rgba(180, 83, 9, 0.10); }
+body[data-page="notes"] { --page-glow: rgba(201, 184, 255, 0.11); --page-glow-light: rgba(91, 46, 168, 0.085); }
+body[data-page="showcase"] { --page-glow: rgba(108, 242, 255, 0.12); --page-glow-light: rgba(8, 145, 178, 0.12); }
 ::selection {
   background: rgba(108, 242, 255, 0.3);
   color: #ffffff;
