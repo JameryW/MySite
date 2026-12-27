@@ -1255,7 +1255,7 @@ body[data-page="home"] .home-principles-compact > div:nth-child(2) > span:first-
   -webkit-text-stroke-color: rgba(159, 245, 213, 0.55);
 }
 body[data-page="home"] .home-principles-compact > div:nth-child(3) > span:first-child {
-  -webkit-text-stroke-color: rgba(255, 79, 216, 0.55);
+  -webkit-text-stroke-color: rgba(201, 184, 255, 0.6);
 }
 body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
   -webkit-text-stroke-color: rgba(108, 242, 255, 0.95);
@@ -1265,7 +1265,7 @@ body[data-page="home"] .home-principles-compact > div:nth-child(2):hover > span:
   -webkit-text-stroke-color: rgba(159, 245, 213, 0.95);
 }
 body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
-  -webkit-text-stroke-color: rgba(255, 79, 216, 0.95);
+  -webkit-text-stroke-color: rgba(201, 184, 255, 0.98);
 }
 body[data-page="home"] .home-principles-compact > div strong {
   font-family: var(--font-display);
@@ -1300,7 +1300,7 @@ body[data-page="home"] .home-principles-compact > div p {
   -webkit-text-stroke-color: rgba(13, 148, 136, 0.6);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3) > span:first-child {
-  -webkit-text-stroke-color: rgba(162, 28, 138, 0.55);
+  -webkit-text-stroke-color: rgba(91, 46, 168, 0.55);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
   -webkit-text-stroke-color: rgba(8, 145, 178, 0.95);
@@ -1310,7 +1310,7 @@ body[data-page="home"] .home-principles-compact > div p {
   -webkit-text-stroke-color: rgba(13, 148, 136, 0.95);
 }
 [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
-  -webkit-text-stroke-color: rgba(162, 28, 138, 0.95);
+  -webkit-text-stroke-color: rgba(91, 46, 168, 0.95);
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────────*/
@@ -1684,7 +1684,7 @@ body[data-page="home"] .home-principles-compact > div p {
     -webkit-text-stroke-color: rgba(159, 245, 213, 0.55);
   }
   body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
-    -webkit-text-stroke-color: rgba(255, 79, 216, 0.55);
+    -webkit-text-stroke-color: rgba(201, 184, 255, 0.6);
   }
   [data-theme="light"] body[data-page="home"] .home-principles-compact > div:hover > span:first-child {
     -webkit-text-stroke-color: rgba(8, 145, 178, 0.6);
@@ -1693,7 +1693,7 @@ body[data-page="home"] .home-principles-compact > div p {
     -webkit-text-stroke-color: rgba(13, 148, 136, 0.6);
   }
   [data-theme="light"] body[data-page="home"] .home-principles-compact > div:nth-child(3):hover > span:first-child {
-    -webkit-text-stroke-color: rgba(162, 28, 138, 0.55);
+    -webkit-text-stroke-color: rgba(91, 46, 168, 0.55);
   }
 }
 

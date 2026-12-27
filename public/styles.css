@@ -128,6 +128,7 @@ html[data-lang="en"] [data-lang-zh] {
   --pink: #ff4fd8;
   --lime: #9ff5d5;
   --amber: #ffc98a;
+  --iris: #c9b8ff;
   --shadow: 0 22px 64px rgba(2, 5, 16, 0.46);
   --font-sans: "Space Grotesk", "Space Grotesk Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-display: "Syne", "Syne Fallback", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
@@ -166,6 +167,8 @@ html[data-lang="en"] [data-lang-zh] {
   --cyan-text: #0b6f8c;
   --amber: #b45309;
   --amber-text: #8a4e0b;
+  --iris: #6d3fc0;
+  --iris-text: #5b2ea8;
 }
 [data-theme="light"] body {
   background:
@@ -173,6 +176,7 @@ html[data-lang="en"] [data-lang-zh] {
     radial-gradient(circle at 10% 18%, rgba(251, 146, 60, 0.10), transparent 30%),
     radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 28%),
     radial-gradient(circle at 55% 92%, rgba(16, 185, 129, 0.06), transparent 34%),
+    radial-gradient(circle at 82% 44%, rgba(124, 58, 237, 0.05), transparent 28%),
     radial-gradient(circle at 85% 88%, rgba(251, 146, 60, 0.08), transparent 30%),
     linear-gradient(180deg, #f3f5fa 0%, #eaf1f6 48%, #f4f2ee 100%);
 }
@@ -270,8 +274,6 @@ html[data-lang="en"] [data-lang-zh] {
 [data-theme="light"] .repo-meta,
 [data-theme="light"] .work-link,
 [data-theme="light"] .card-inline-link,
-[data-theme="light"] .note-entry-card .note-code,
-[data-theme="light"] .note-lens-label,
 [data-theme="light"] .filter-pill.active,
 [data-theme="light"] body[data-page="about"] .about-hero-meta strong,
 [data-theme="light"] .listing-hero-meta strong,
@@ -342,33 +344,49 @@ html[data-lang="en"] [data-lang-zh] {
 /* ── Light Theme: Cards with dark-only gradients ── */
 [data-theme="light"] .project-page-grid > .repo-card {
   background:
-    linear-gradient(135deg, rgba(8, 145, 178, 0.045), transparent 46%),
+    linear-gradient(135deg, rgba(180, 83, 9, 0.055), transparent 46%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.03), transparent 52%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
 }
 [data-theme="light"] .note-card {
   background:
-    linear-gradient(135deg, rgba(192, 38, 160, 0.04), transparent 46%),
+    linear-gradient(135deg, rgba(91, 46, 168, 0.06), transparent 46%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
 }
 [data-theme="light"] .work-card {
   background:
-    linear-gradient(135deg, rgba(8, 145, 178, 0.035), transparent 46%),
+    linear-gradient(135deg, rgba(180, 83, 9, 0.055), transparent 46%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.025), transparent 54%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
 }
 [data-theme="light"] .work-card:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
+  background:
+    linear-gradient(135deg, rgba(180, 83, 9, 0.05), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
 }
 [data-theme="light"] .track-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 254, 0.96));
+  background:
+    linear-gradient(135deg, rgba(91, 46, 168, 0.05), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 254, 0.96));
 }
 [data-theme="light"] .repo-card:hover,
 [data-theme="light"] .note-card:hover {
   border-color: rgba(8, 145, 178, 0.42);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
   box-shadow:
     0 16px 40px rgba(15, 23, 42, 0.09),
     0 0 20px rgba(8, 145, 178, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme="light"] .repo-card:hover {
+  background:
+    linear-gradient(135deg, rgba(180, 83, 9, 0.055), transparent 46%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.03), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
+}
+[data-theme="light"] .note-card:hover {
+  background:
+    linear-gradient(135deg, rgba(91, 46, 168, 0.06), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
 }
 [data-theme="light"] .work-card:hover {
   box-shadow:
@@ -378,13 +396,17 @@ html[data-lang="en"] [data-lang-zh] {
 }
 [data-theme="light"] .showcase-card {
   background:
-    linear-gradient(135deg, rgba(8, 145, 178, 0.05), transparent 46%),
+    linear-gradient(135deg, rgba(180, 83, 9, 0.045), transparent 44%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.05), transparent 50%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 [data-theme="light"] .showcase-card:hover {
-  border-color: rgba(8, 145, 178, 0.42);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
+  border-color: rgba(180, 83, 9, 0.4);
+  background:
+    linear-gradient(135deg, rgba(180, 83, 9, 0.05), transparent 44%),
+    linear-gradient(135deg, rgba(8, 145, 178, 0.045), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 248, 255, 0.98));
   box-shadow: 0 16px 42px rgba(15, 23, 42, 0.09), 0 0 16px rgba(8, 145, 178, 0.08);
 }
 [data-theme="light"] .showcase-demo-badge {
@@ -551,8 +573,9 @@ body {
     radial-gradient(ellipse 86% 48% at 50% -12%, rgba(86, 172, 255, 0.10), transparent 62%),
     radial-gradient(circle at 13% 16%, rgba(82, 110, 255, 0.07), transparent 28%),
     radial-gradient(circle at 87% 10%, rgba(72, 204, 214, 0.065), transparent 26%),
+    radial-gradient(circle at 88% 54%, rgba(139, 112, 255, 0.05), transparent 30%),
     radial-gradient(circle at 50% 90%, rgba(72, 144, 255, 0.035), transparent 32%),
-    radial-gradient(circle at 8% 86%, rgba(255, 176, 106, 0.075), transparent 34%),
+    radial-gradient(circle at 8% 86%, rgba(255, 176, 106, 0.085), transparent 34%),
     linear-gradient(180deg, #050810 0%, #070b15 48%, #03060d 100%);
 }
 ::selection {
@@ -777,7 +800,7 @@ so the decor survives that regime change. */
   bottom: -10vh;
   width: 260px;
   height: 260px;
-  background: rgba(255, 176, 106, 0.095);
+  background: rgba(255, 176, 106, 0.11);
 }
 /* Default orb intensity is quiet; home boosts in styles-home.css. */
 .orb-a,
@@ -1733,7 +1756,10 @@ main {
 [data-theme="light"] .showcase-card,
 [data-theme="light"] .demo-card,
 [data-theme="light"] .essay-lead {
-  border-top-color: rgba(8, 145, 178, 0.24);
+  border-top-color: rgba(91, 46, 168, 0.28);
+}
+[data-theme="light"] .essay-lead-lens {
+  border-left-color: var(--iris);
 }
 .showcase-card {
   position: relative;
@@ -1746,6 +1772,7 @@ main {
   color: inherit;
   overflow: hidden;
   background:
+    radial-gradient(circle at 96% 6%, rgba(255, 201, 138, 0.08), transparent 42%),
     linear-gradient(135deg, rgba(108, 242, 255, 0.08), transparent 45%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -2176,7 +2203,7 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
 }
 .note-card {
   background:
-    linear-gradient(135deg, rgba(255, 79, 216, 0.04), transparent 50%),
+    radial-gradient(circle at 8% 0%, rgba(201, 184, 255, 0.09), transparent 46%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
 }
 .track-card {
@@ -2209,7 +2236,9 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.64), rgba(7, 11, 27, 0.9));
+  background:
+    radial-gradient(circle at 96% 6%, rgba(201, 184, 255, 0.06), transparent 40%),
+    linear-gradient(180deg, rgba(18, 26, 52, 0.64), rgba(7, 11, 27, 0.9));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .repo-meta {
@@ -2231,6 +2260,7 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
 }
 .project-page-grid > .repo-card {
   background:
+    radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.08), transparent 42%),
     linear-gradient(135deg, rgba(108, 242, 255, 0.04), transparent 50%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
 }
@@ -2345,13 +2375,16 @@ but let unbroken Latin tokens wrap and
   transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
   contain: content;
   background:
+    radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.075), transparent 42%),
     linear-gradient(135deg, rgba(108, 242, 255, 0.03), transparent 50%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
 }
 .work-card:hover {
   transform: translateX(10px);
   border-color: rgba(108, 242, 255, 0.38);
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.88), rgba(9, 15, 36, 0.95));
+  background:
+    radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.07), transparent 42%),
+    linear-gradient(180deg, rgba(18, 26, 52, 0.88), rgba(9, 15, 36, 0.95));
 }
 .button:focus-visible,
 .nav a:focus-visible,
@@ -2450,6 +2483,25 @@ but let unbroken Latin tokens wrap and
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+/* Section-owned label accents: builds warm, essays iris, status/data mint. */
+.card-topline,
+.project-entry-head .stack-label {
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 201, 138, 0.14);
+}
+.note-card-head .stack-label {
+  color: var(--iris);
+  text-shadow: 0 0 8px rgba(201, 184, 255, 0.14);
+}
+[data-theme="light"] .card-topline,
+[data-theme="light"] .project-entry-head .stack-label {
+  color: var(--amber-text);
+  text-shadow: none;
+}
+[data-theme="light"] .note-card-head .stack-label {
+  color: var(--iris-text);
+  text-shadow: none;
 }
 .card-status-dot {
   display: inline-block;
@@ -2566,7 +2618,13 @@ timeframe right-aligned */
   overflow: hidden;
 }
 .note-entry-card .note-code {
-  color: var(--cyan);
+  color: var(--iris);
+}
+.note-code {
+  color: var(--iris);
+}
+[data-theme="light"] .note-code {
+  color: var(--iris-text);
 }
 .note-entry-card .note-summary,
 .note-entry-card .note-overview {
@@ -2789,7 +2847,7 @@ timeframe right-aligned */
 .note-lens-label {
   display: block;
   margin-bottom: 10px;
-  color: var(--cyan);
+  color: var(--iris);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -3939,7 +3997,9 @@ html[data-theme="light"] .note-card:hover {
 .work-card:hover {
   transform: translateX(10px);
   border-color: rgba(108, 242, 255, 0.5);
-  background: linear-gradient(180deg, rgba(18, 26, 52, 0.88), rgba(9, 15, 36, 0.95));
+  background:
+    radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.07), transparent 42%),
+    linear-gradient(180deg, rgba(18, 26, 52, 0.88), rgba(9, 15, 36, 0.95));
   box-shadow:
     0 14px 44px rgba(0, 0, 0, 0.28),
     0 0 24px rgba(108, 242, 255, 0.1),
@@ -4935,14 +4995,14 @@ html.page-hidden *::after {
   }
 .essay-lead:hover {
     transform: none;
-    border-color: rgba(108, 242, 255, 0.22);
+    border-color: rgba(201, 184, 255, 0.28);
   }
 .project-page-grid .project-entry-card:hover .project-entry-code {
-    -webkit-text-stroke-color: rgba(108, 242, 255, 0.2);
+    -webkit-text-stroke-color: rgba(255, 201, 138, 0.28);
     text-shadow: none;
   }
 [data-theme="light"] .project-page-grid .project-entry-card:hover .project-entry-code {
-    -webkit-text-stroke-color: rgba(8, 145, 178, 0.24);
+    -webkit-text-stroke-color: rgba(180, 83, 9, 0.3);
   }
 .detail-preview-stage:hover {
     border-color: rgba(108, 242, 255, 0.22);
@@ -4961,7 +5021,8 @@ html.page-hidden *::after {
 [data-theme="light"] .showcase-card:hover {
     border-color: var(--line);
     background:
-      linear-gradient(135deg, rgba(8, 145, 178, 0.05), transparent 46%),
+      linear-gradient(135deg, rgba(180, 83, 9, 0.045), transparent 44%),
+      linear-gradient(135deg, rgba(8, 145, 178, 0.05), transparent 50%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
     box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
@@ -4992,11 +5053,11 @@ html[data-theme="light"] .filter-pill:hover:not(.active) {
     border-color: var(--line);
   }
 .work-card:hover .work-index {
-    -webkit-text-stroke: 1.5px rgba(108, 242, 255, 0.6);
+    -webkit-text-stroke: 1.5px rgba(255, 201, 138, 0.62);
     text-shadow: none;
   }
 [data-theme="light"] .work-card:hover .work-index {
-    -webkit-text-stroke: 1px rgba(8, 145, 178, 0.6);
+    -webkit-text-stroke: 1px rgba(180, 83, 9, 0.72);
     text-shadow: none;
   }
 .track-card:hover {
@@ -5010,31 +5071,36 @@ html[data-theme="light"] .filter-pill:hover:not(.active) {
     border-top-color: rgba(8, 145, 178, 0.16);
   }
 .repo-card:hover {
-    background: linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
+    background:
+      radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.08), transparent 42%),
+      linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
   }
 .note-card:hover {
     background:
-      linear-gradient(135deg, rgba(255, 79, 216, 0.04), transparent 50%),
+      radial-gradient(circle at 8% 0%, rgba(201, 184, 255, 0.09), transparent 46%),
       linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
   }
 .work-card:hover {
     background:
+      radial-gradient(circle at 96% 8%, rgba(255, 201, 138, 0.075), transparent 42%),
       linear-gradient(135deg, rgba(108, 242, 255, 0.03), transparent 50%),
       linear-gradient(180deg, rgba(18, 26, 52, 0.72), rgba(7, 11, 27, 0.86));
   }
 [data-theme="light"] .repo-card:hover {
     background:
-      linear-gradient(135deg, rgba(8, 145, 178, 0.045), transparent 46%),
+      linear-gradient(135deg, rgba(180, 83, 9, 0.055), transparent 46%),
+      linear-gradient(135deg, rgba(8, 145, 178, 0.03), transparent 52%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
   }
 [data-theme="light"] .note-card:hover {
     background:
-      linear-gradient(135deg, rgba(192, 38, 160, 0.04), transparent 46%),
+      linear-gradient(135deg, rgba(91, 46, 168, 0.06), transparent 46%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
   }
 [data-theme="light"] .work-card:hover {
     background:
-      linear-gradient(135deg, rgba(8, 145, 178, 0.035), transparent 46%),
+      linear-gradient(135deg, rgba(180, 83, 9, 0.055), transparent 46%),
+      linear-gradient(135deg, rgba(8, 145, 178, 0.025), transparent 54%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
   }
 .repo-card:hover::before,
@@ -5613,11 +5679,11 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
   column-gap: clamp(24px, 3vw, 38px);
   overflow: hidden;
   padding: 32px 34px 30px;
-  border: 1px solid rgba(108, 242, 255, 0.22);
+  border: 1px solid rgba(201, 184, 255, 0.28);
   border-radius: 20px;
   background:
-    radial-gradient(circle at 96% 6%, rgba(74, 111, 255, 0.12), transparent 40%),
-    radial-gradient(circle at 6% 92%, rgba(108, 242, 255, 0.12), transparent 46%),
+    radial-gradient(circle at 96% 6%, rgba(201, 184, 255, 0.17), transparent 42%),
+    radial-gradient(circle at 6% 92%, rgba(255, 201, 138, 0.09), transparent 46%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.82), rgba(7, 11, 27, 0.92));
   box-shadow:
     var(--shadow),
@@ -5627,7 +5693,7 @@ body[data-page="notes"]:not(:has([data-note-detail])) .essays-hero .page-actions
 }
 
 .essay-lead:hover {
-  border-color: rgba(108, 242, 255, 0.45);
+  border-color: rgba(201, 184, 255, 0.55);
   transform: translateY(-2px);
 }
 /* Corner ticks on the two "signal" surfaces (home console, featured essay):
@@ -5738,13 +5804,13 @@ body[data-page="home"] .hero-console::after,
   align-self: stretch;
   margin: 4px 0 0;
   padding: 2px 0 2px 20px;
-  border-left: 2px solid rgba(108, 242, 255, 0.55);
+  border-left: 2px solid rgba(201, 184, 255, 0.6);
 }
 
 .essay-lead-lens-label {
   display: block;
   margin-bottom: 6px;
-  color: var(--cyan);
+  color: var(--iris);
   font-size: var(--type-micro);
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -5787,8 +5853,8 @@ body[data-page="home"] .hero-console::after,
 }
 
 .essay-row:hover {
-  background: linear-gradient(90deg, rgba(108, 242, 255, 0.05), transparent 70%);
-  box-shadow: inset 2px 0 0 rgba(108, 242, 255, 0.55);
+  background: linear-gradient(90deg, rgba(201, 184, 255, 0.065), transparent 70%);
+  box-shadow: inset 2px 0 0 rgba(201, 184, 255, 0.6);
 }
 
 .essay-row-code {
@@ -5824,7 +5890,7 @@ body[data-page="home"] .hero-console::after,
 }
 
 .essay-row:hover h3 {
-  color: var(--cyan);
+  color: var(--iris);
 }
 
 .essay-row-summary {
@@ -5857,7 +5923,7 @@ body[data-page="home"] .hero-console::after,
 
 .essay-row-label {
   margin: 0 0 4px;
-  color: rgba(108, 242, 255, 0.85);
+  color: rgba(201, 184, 255, 0.88);
   font-family: var(--font-mono);
   font-size: var(--type-micro);
   font-weight: 600;
@@ -5867,14 +5933,14 @@ body[data-page="home"] .hero-console::after,
 
 .essay-row-arrow {
   padding-top: 0.1em;
-  color: rgba(108, 242, 255, 0.68);
+  color: rgba(201, 184, 255, 0.72);
   font-size: 1.05rem;
   line-height: 1.3;
   transition: color 180ms ease, transform 180ms ease;
 }
 
 .essay-row:hover .essay-row-arrow {
-  color: var(--cyan);
+  color: var(--iris);
   transform: translateX(4px);
 }
 
@@ -5888,7 +5954,7 @@ body[data-page="home"] .hero-console::after,
   min-width: 0;
   padding: 26px 24px;
   border: 1px solid var(--line);
-  border-top: 2px solid rgba(108, 242, 255, 0.28);
+  border-top: 2px solid rgba(201, 184, 255, 0.32);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(18, 26, 52, 0.55), rgba(7, 11, 27, 0.75));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -5900,7 +5966,7 @@ body[data-page="home"] .hero-console::after,
 
 .essays-rail-kicker {
   margin: 0 0 10px;
-  color: var(--lime);
+  color: var(--iris);
   font-size: var(--type-micro);
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -5973,14 +6039,14 @@ body[data-page="home"] .hero-console::after,
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
-  -webkit-text-stroke: 1px rgba(108, 242, 255, 0.16);
-  background: linear-gradient(180deg, rgba(108, 242, 255, 0.4), rgba(108, 242, 255, 0.04)) right top / 1px 100% no-repeat;
+  -webkit-text-stroke: 1px rgba(201, 184, 255, 0.2);
+  background: linear-gradient(180deg, rgba(201, 184, 255, 0.45), rgba(201, 184, 255, 0.04)) right top / 1px 100% no-repeat;
   pointer-events: none;
   user-select: none;
 }
 [data-theme="light"] [data-note-detail] .essay-hero::before {
-  -webkit-text-stroke-color: rgba(8, 145, 178, 0.22);
-  background-image: linear-gradient(180deg, rgba(8, 145, 178, 0.34), rgba(8, 145, 178, 0.04));
+  -webkit-text-stroke-color: rgba(91, 46, 168, 0.26);
+  background-image: linear-gradient(180deg, rgba(91, 46, 168, 0.4), rgba(91, 46, 168, 0.04));
 }
 @media (max-width: 760px) {
   [data-note-detail] .essay-hero::before {
@@ -6044,10 +6110,10 @@ body[data-page="home"] .hero-console::after,
   overflow: hidden;
   margin: 0 0 38px;
   padding: 20px 22px 20px 26px;
-  border-left: 2px solid rgba(108, 242, 255, 0.6);
+  border-left: 2px solid rgba(201, 184, 255, 0.62);
   border-radius: 0 16px 16px 0;
   background:
-    linear-gradient(90deg, rgba(108, 242, 255, 0.09), transparent 82%),
+    linear-gradient(90deg, rgba(201, 184, 255, 0.1), transparent 82%),
     linear-gradient(180deg, rgba(18, 26, 52, 0.42), rgba(7, 11, 27, 0.18));
 }
 .essay-lens::before {
@@ -6055,7 +6121,7 @@ body[data-page="home"] .hero-console::after,
   top: -0.18em;
   right: 14px;
   content: "\201C" / "";
-  color: rgba(108, 242, 255, 0.14);
+  color: rgba(201, 184, 255, 0.16);
   font-family: var(--font-display);
   font-size: 5.6rem;
   font-weight: 800;
@@ -6068,17 +6134,17 @@ body[data-page="home"] .hero-console::after,
 }
 [data-theme="light"] .essay-lens {
   background:
-    linear-gradient(90deg, rgba(8, 145, 178, 0.08), transparent 82%),
+    linear-gradient(90deg, rgba(91, 46, 168, 0.07), transparent 82%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(244, 247, 254, 0.4));
 }
 [data-theme="light"] .essay-lens::before {
-  color: rgba(8, 145, 178, 0.16);
+  color: rgba(91, 46, 168, 0.16);
 }
 
 .essay-lens .note-lens-label {
   display: block;
   margin-bottom: 10px;
-  color: var(--cyan);
+  color: var(--iris);
   font-size: var(--type-micro);
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -6131,10 +6197,10 @@ body[data-page="home"] .hero-console::after,
   flex: 0 0 22px;
   content: "";
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), rgba(159, 245, 213, 0.55));
+  background: linear-gradient(90deg, var(--iris), rgba(108, 242, 255, 0.55));
 }
 [data-theme="light"] .essay-h2::before {
-  background: linear-gradient(90deg, var(--cyan-text), rgba(13, 148, 136, 0.5));
+  background: linear-gradient(90deg, var(--iris-text), rgba(8, 145, 178, 0.5));
 }
 
 .essay-points {
@@ -6153,11 +6219,11 @@ body[data-page="home"] .hero-console::after,
   left: calc(3rem + 9px);
   width: 1px;
   content: "";
-  background: linear-gradient(180deg, rgba(108, 242, 255, 0.28), rgba(162, 176, 255, 0.08) 78%, transparent);
+  background: linear-gradient(180deg, rgba(201, 184, 255, 0.3), rgba(201, 184, 255, 0.08) 78%, transparent);
   pointer-events: none;
 }
 [data-theme="light"] .essay-points::before {
-  background: linear-gradient(180deg, rgba(8, 145, 178, 0.26), rgba(80, 90, 140, 0.1) 78%, transparent);
+  background: linear-gradient(180deg, rgba(91, 46, 168, 0.28), rgba(91, 46, 168, 0.09) 78%, transparent);
 }
 
 .essay-point {
@@ -6172,7 +6238,7 @@ body[data-page="home"] .hero-console::after,
 
 .essay-point-index {
   padding-top: 0.42em;
-  color: rgba(108, 242, 255, 0.72);
+  color: rgba(201, 184, 255, 0.75);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
@@ -6210,13 +6276,13 @@ body[data-page="home"] .hero-console::after,
 }
 
 .essay-build:hover {
-  background: linear-gradient(90deg, rgba(108, 242, 255, 0.05), transparent 70%);
-  box-shadow: inset 2px 0 0 rgba(108, 242, 255, 0.55);
+  background: linear-gradient(90deg, rgba(201, 184, 255, 0.065), transparent 70%);
+  box-shadow: inset 2px 0 0 rgba(201, 184, 255, 0.6);
 }
 
 .essay-build-code {
   padding-top: 0.2em;
-  color: rgba(108, 242, 255, 0.74);
+  color: rgba(201, 184, 255, 0.78);
   font-family: var(--font-mono);
   font-size: var(--type-micro);
   font-weight: 600;
@@ -6241,7 +6307,7 @@ body[data-page="home"] .hero-console::after,
 }
 
 .essay-build:hover .essay-build-copy strong {
-  color: var(--cyan);
+  color: var(--iris);
 }
 
 .essay-build-copy > span {
@@ -6256,14 +6322,14 @@ body[data-page="home"] .hero-console::after,
 }
 
 .essay-build-arrow {
-  color: rgba(108, 242, 255, 0.68);
+  color: rgba(201, 184, 255, 0.72);
   font-size: 1rem;
   line-height: 1.5;
   transition: color 180ms ease, transform 180ms ease;
 }
 
 .essay-build:hover .essay-build-arrow {
-  color: var(--cyan);
+  color: var(--iris);
   transform: translateX(3px);
 }
 
@@ -6305,7 +6371,7 @@ body[data-page="home"] .hero-console::after,
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
-  border-top: 2px solid rgba(108, 242, 255, 0.28);
+  border-top: 2px solid rgba(201, 184, 255, 0.32);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(18, 26, 52, 0.5), rgba(7, 11, 27, 0.78));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -6317,7 +6383,7 @@ body[data-page="home"] .hero-console::after,
 
 .essay-rail-kicker {
   margin: 0 0 14px;
-  color: var(--lime);
+  color: var(--iris);
   font-size: var(--type-micro);
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -6379,7 +6445,7 @@ body[data-page="home"] .hero-console::after,
 
 [data-theme="light"] .essays-rail,
 [data-theme="light"] .essay-rail {
-  border-top-color: rgba(8, 145, 178, 0.3);
+  border-top-color: rgba(91, 46, 168, 0.34);
 }
 
 [data-theme="light"] .essay-rail-facts dt,
@@ -6387,8 +6453,10 @@ body[data-page="home"] .hero-console::after,
   color: rgba(10, 14, 26, 0.62);
 }
 
-[data-theme="light"] .essay-row-label {
-  color: var(--cyan-text);
+[data-theme="light"] .essay-row-label,
+[data-theme="light"] .essays-rail-kicker,
+[data-theme="light"] .essay-rail-kicker {
+  color: var(--iris-text);
 }
 
 [data-theme="light"] .essay-row-meta {
@@ -6400,34 +6468,40 @@ body[data-page="home"] .hero-console::after,
 [data-theme="light"] .essay-point-index,
 [data-theme="light"] .essay-row-code,
 [data-theme="light"] .essay-build-code,
-[data-theme="light"] .essay-lead-lens-label {
-  color: var(--cyan-text);
+[data-theme="light"] .essay-lead-lens-label,
+[data-theme="light"] .note-lens-label {
+  color: var(--iris-text);
 }
 
 [data-theme="light"] .essay-lens {
-  border-left-color: var(--cyan);
+  border-left-color: var(--iris);
 }
 
 [data-theme="light"] .essay-row:hover,
 [data-theme="light"] .essay-build:hover {
-  background: linear-gradient(90deg, rgba(8, 145, 178, 0.06), transparent 72%);
-  box-shadow: inset 2px 0 0 rgba(8, 145, 178, 0.6);
+  background: linear-gradient(90deg, rgba(91, 46, 168, 0.06), transparent 72%);
+  box-shadow: inset 2px 0 0 rgba(91, 46, 168, 0.6);
 }
 
 [data-theme="light"] .essay-row-arrow,
 [data-theme="light"] .essay-build-arrow {
-  color: rgba(8, 145, 178, 0.75);
+  color: rgba(91, 46, 168, 0.78);
 }
 
 [data-theme="light"] .essay-build:hover .essay-build-arrow,
 [data-theme="light"] .essay-row:hover .essay-row-arrow {
-  color: var(--cyan);
+  color: var(--iris-text);
+}
+
+[data-theme="light"] .essay-row:hover h3 {
+  color: var(--iris-text);
 }
 
 [data-theme="light"] .essay-lead {
+  border-color: rgba(91, 46, 168, 0.28);
   background:
-    radial-gradient(circle at 96% 6%, rgba(192, 38, 160, 0.06), transparent 36%),
-    radial-gradient(circle at 6% 92%, rgba(8, 145, 178, 0.06), transparent 44%),
+    radial-gradient(circle at 96% 6%, rgba(91, 46, 168, 0.08), transparent 38%),
+    radial-gradient(circle at 6% 92%, rgba(180, 83, 9, 0.065), transparent 44%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 255, 0.95));
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
