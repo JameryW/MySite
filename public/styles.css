@@ -206,8 +206,10 @@ html[data-lang="en"] [data-lang-zh] {
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 [data-theme="light"] .footer {
-  border-top-color: rgba(15, 23, 42, 0.1);
-  background: radial-gradient(ellipse 55% 140% at 88% 0%, rgba(8, 145, 178, 0.06), transparent 70%);
+  border-top-color: transparent;
+  background:
+    linear-gradient(90deg, transparent, rgba(180, 83, 9, 0.34) 16%, rgba(91, 46, 168, 0.28) 40%, rgba(8, 145, 178, 0.32) 62%, rgba(178, 58, 45, 0.28) 84%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse 55% 140% at 88% 0%, rgba(8, 145, 178, 0.06), transparent 70%);
   box-shadow: none;
 }
 [data-theme="light"] .brand-mark {
@@ -583,9 +585,9 @@ body {
 }
 /* Each main area owns its ambient top wash: builds amber, essays iris, demos
    cyan, about coral; home keeps the house blue/cyan. */
-body[data-page="projects"] { --page-glow: rgba(255, 201, 138, 0.11); --page-glow-light: rgba(180, 83, 9, 0.10); }
-body[data-page="notes"] { --page-glow: rgba(201, 184, 255, 0.11); --page-glow-light: rgba(91, 46, 168, 0.085); }
-body[data-page="showcase"] { --page-glow: rgba(108, 242, 255, 0.12); --page-glow-light: rgba(8, 145, 178, 0.12); }
+body[data-page="projects"] { --page-glow: rgba(255, 201, 138, 0.11); --page-glow-light: rgba(180, 83, 9, 0.10); --page-accent: var(--amber); --page-accent-2: var(--coral); --page-accent-glow: rgba(255, 201, 138, 0.42); }
+body[data-page="notes"] { --page-glow: rgba(201, 184, 255, 0.11); --page-glow-light: rgba(91, 46, 168, 0.085); --page-accent: var(--iris); --page-accent-2: var(--cyan); --page-accent-glow: rgba(201, 184, 255, 0.45); }
+body[data-page="showcase"] { --page-glow: rgba(108, 242, 255, 0.12); --page-glow-light: rgba(8, 145, 178, 0.12); --page-accent: var(--cyan); --page-accent-2: var(--lime); --page-accent-glow: rgba(108, 242, 255, 0.45); }
 ::selection {
   background: rgba(108, 242, 255, 0.3);
   color: #ffffff;
@@ -660,7 +662,7 @@ and the cursor glow drifts off the pointer.
   display: block;
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--lime), var(--pink));
+  background: linear-gradient(90deg, var(--cyan), var(--lime) 26%, var(--amber) 50%, var(--iris) 74%, var(--coral));
   box-shadow: 0 0 18px rgba(108, 242, 255, 0.45);
 }
 /* ── Custom Scrollbar ── */
@@ -953,11 +955,11 @@ a {
   flex-shrink: 0;
   content: "";
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 8px rgba(159, 245, 213, 0.55);
+  background: var(--page-accent, var(--lime));
+  box-shadow: 0 0 8px var(--page-accent-glow, rgba(159, 245, 213, 0.55));
 }
 [data-theme="light"] .topbar-status::before {
-  box-shadow: 0 0 6px rgba(13, 148, 136, 0.35);
+  box-shadow: none;
 }
 .topbar-link {
   color: var(--text);
@@ -1070,8 +1072,8 @@ body[data-page="about"] .nav a[href="./about.html"]::after {
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, var(--cyan), var(--lime));
-  box-shadow: 0 0 10px rgba(108, 242, 255, 0.45);
+  background: linear-gradient(90deg, var(--page-accent, var(--cyan)), var(--page-accent-2, var(--lime)));
+  box-shadow: 0 0 10px var(--page-accent-glow, rgba(108, 242, 255, 0.45));
   transition: transform 180ms ease;
 }
 [data-theme="light"] .nav a::after {
@@ -1707,9 +1709,11 @@ main {
   position: relative;
   overflow: hidden;
   border: 0;
-  border-top: 1px solid rgba(162, 176, 255, 0.14);
+  border-top: 1px solid transparent;
   border-radius: 0;
-  background: radial-gradient(ellipse 55% 140% at 88% 0%, rgba(108, 242, 255, 0.07), transparent 70%);
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 201, 138, 0.34) 16%, rgba(201, 184, 255, 0.3) 40%, rgba(108, 242, 255, 0.34) 62%, rgba(255, 179, 162, 0.3) 84%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse 55% 140% at 88% 0%, rgba(108, 242, 255, 0.07), transparent 70%);
   box-shadow: none;
   contain: content;
 }
@@ -6837,5 +6841,43 @@ html:not([data-lang="en"]) .lang-shot-en {
   [data-note-detail] .essay-hero,
   .note-detail-hero {
     padding-top: 28px;
+  }
+}
+
+
+/* ── Family-coded card edges and hover accents (2026-12-27) ─────────────
+   Builds and project cards carry amber edges; essays carry iris; interactive
+   hovers stay within the page accent pair on hover-capable pointers so the
+   existing touch fallbacks still reset borders. */
+.work-card,
+.repo-card,
+.project-entry-card {
+  border-top-color: rgba(255, 201, 138, 0.32);
+}
+.note-card {
+  border-top-color: rgba(201, 184, 255, 0.32);
+}
+[data-theme="light"] .work-card,
+[data-theme="light"] .repo-card,
+[data-theme="light"] .project-entry-card {
+  border-top-color: rgba(180, 83, 9, 0.34);
+}
+[data-theme="light"] .note-card {
+  border-top-color: rgba(91, 46, 168, 0.32);
+}
+@media (hover: hover) {
+  .work-card:hover,
+  .repo-card:hover {
+    border-color: rgba(255, 201, 138, 0.48);
+  }
+  .note-card:hover {
+    border-color: rgba(201, 184, 255, 0.5);
+  }
+  html[data-theme="light"] .work-card:hover,
+  html[data-theme="light"] .repo-card:hover {
+    border-color: rgba(180, 83, 9, 0.46);
+  }
+  html[data-theme="light"] .note-card:hover {
+    border-color: rgba(91, 46, 168, 0.46);
   }
 }

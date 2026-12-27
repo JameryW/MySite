@@ -3,6 +3,9 @@
 body[data-page="about"] {
   --page-glow: rgba(255, 179, 162, 0.12);
   --page-glow-light: rgba(178, 58, 45, 0.095);
+  --page-accent: var(--coral);
+  --page-accent-2: var(--amber);
+  --page-accent-glow: rgba(255, 179, 162, 0.45);
 }
 
 /* About-page only rules (body[data-page="about"]).
