@@ -125,7 +125,7 @@ function setTheme(theme, animate) {
     localStorage.setItem("theme", theme);
   } catch (themeSaveErr) {}
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.setAttribute("content", theme === "light" ? "#f0f2f8" : "#050816");
+  if (themeColor) themeColor.setAttribute("content", theme === "light" ? "#f5f1e9" : "#070b12");
 }
 if (themeToggles.length) {
   /* Head boot script already applied a saved light theme before paint.
@@ -1292,8 +1292,8 @@ const renderHomeSignals = () => {
 };
 
 /* Home demos: a framed screenshot per project that has a live deployment.
-   Images are 800x500 WebP (~25 KB each), lazy and dimension-declared so they
-   cannot shift the layout. */
+   Images are 1920x1200 WebP (~80-100 KB each), lazy and dimension-declared so
+   they cannot shift the layout while staying sharp on 2x/3x displays. */
 const demoHost = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 const previewShotMarkup = (project, { alt = "", priority = false } = {}) => {
   const hasLight = Boolean(project.previewLight || project.previewLightEn);
@@ -1314,7 +1314,7 @@ const previewShotMarkup = (project, { alt = "", priority = false } = {}) => {
             : project.preview;
       const classes = `theme-shot${theme ? ` theme-shot-${theme}` : ""}${lang ? ` lang-shot lang-shot-${lang}` : ""}`;
       const loadingAttrs = images.length === 0 ? (priority ? 'fetchpriority="high"' : 'loading="lazy"') : 'loading="lazy"';
-      images.push(`<img class="${classes}" src="${escapeHtml(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`);
+      images.push(`<img class="${classes}" src="${escapeHtml(src)}"${altAttr} width="1920" height="1200" ${loadingAttrs} decoding="async" />`);
     }
   }
   return images.join("\n");
@@ -2708,7 +2708,7 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
     lastFrame = timestamp;
 
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const dotColor = isLight ? "80, 90, 140" : "108, 242, 255";
+    const dotColor = isLight ? "92, 86, 76" : "124, 233, 242";
     const w = window.innerWidth;
     const h = window.innerHeight;
     const maxDistSq = 14400;
@@ -2764,7 +2764,7 @@ if (isHomePage && particleCanvas && !reduceMotion && !saveData && finePointer) {
       grid[idx].push(i);
     }
 
-    const lineColor = isLight ? "80, 90, 140" : "108, 242, 255";
+    const lineColor = isLight ? "92, 86, 76" : "124, 233, 242";
 
     for (let cy = 0; cy < rows; cy++) {
       for (let cx = 0; cx < cols; cx++) {

@@ -324,9 +324,9 @@ const archive = `<!DOCTYPE html>
     <meta name="twitter:description" content="Static text index of every project, essay, and live demo on jameryw.dev." />
     <meta name="twitter:image" content="${SITE}/og/archive.jpg" />
     <meta name="twitter:image:alt" content="站点索引 / Site Archive — Jamery Wang" />
-    <meta name="theme-color" content="#050816" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vkhMS1n7yPrJZZuX7L/KbZwsI7/sQOe7r5ffim/TlX4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;" />
-    <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f0f2f8")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
+    <meta name="theme-color" content="#070b12" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yZaHdyosb50gv0P/kkM/t/eQ2NQTVs2sLCZenzcMU7s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;" />
+    <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f5f1e9")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
     <link rel="stylesheet" href="${stylesHref}" />
     <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Essays" href="./feed.xml" />
     <script type="application/ld+json">
@@ -747,7 +747,7 @@ const previewShotLines = (project, { alt = "", priority = false } = {}) => {
             : project.preview;
       const classes = `theme-shot${theme ? ` theme-shot-${theme}` : ""}${lang ? ` lang-shot lang-shot-${lang}` : ""}`;
       const loadingAttrs = images.length === 0 ? (priority ? 'fetchpriority="high"' : 'loading="lazy"') : 'loading="lazy"';
-      images.push(`<img class="${classes}" src="${esc(src)}"${altAttr} width="800" height="500" ${loadingAttrs} decoding="async" />`);
+      images.push(`<img class="${classes}" src="${esc(src)}"${altAttr} width="1920" height="1200" ${loadingAttrs} decoding="async" />`);
     }
   }
   return images;

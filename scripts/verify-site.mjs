@@ -911,27 +911,55 @@ if (syntaxHits.length > 0) {
 
 /* 16. Demo previews: a screenshot is only rendered when `preview` exists, so a
        typo or a forgotten file silently drops the image from the home band and
-       the Showcase page. Also catches a preview on a project with no demoUrl. */
+       the Showcase page. Also catches a preview on a project with no demoUrl,
+       superseded/orphan files, and low-resolution captures (the 16:10 cards
+       must ship at 1920x1200 so they stay sharp on 2x/3x displays). */
+const webpSize = (buf) => {
+  if (buf.length < 30 || buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") return null;
+  const fourcc = buf.toString("ascii", 12, 16);
+  if (fourcc === "VP8X") return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+  if (fourcc === "VP8 ") return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+  if (fourcc === "VP8L") {
+    const bits = buf.readUInt32LE(21);
+    return { w: 1 + (bits & 0x3fff), h: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  return null;
+};
 const previewProblems = [];
+const previewRefs = new Set();
 const previewProjects = (siteData.projects || []).filter((project) => project.preview);
 for (const project of previewProjects) {
   const rel = String(project.preview).replace(/^\.\//, "");
-  if (!existsSync(join(PUBLIC, rel))) previewProblems.push(`${project.slug}: missing ${project.preview}`);
+  const fields = [["preview", rel]];
   for (const field of ["previewLight", "previewEn", "previewLightEn"]) {
-    if (!project[field]) continue;
-    const variantRel = String(project[field]).replace(/^\.\//, "");
-    if (!existsSync(join(PUBLIC, variantRel))) previewProblems.push(`${project.slug}: missing ${project[field]}`);
+    if (project[field]) fields.push([field, String(project[field]).replace(/^\.\//, "")]);
+  }
+  for (const [field, fileRel] of fields) {
+    previewRefs.add(fileRel);
+    const fullPath = join(PUBLIC, fileRel);
+    if (!existsSync(fullPath)) {
+      previewProblems.push(`${project.slug}: missing ${project[field]}`);
+      continue;
+    }
+    const dim = webpSize(readFileSync(fullPath));
+    if (!dim || dim.w !== 1920 || dim.h !== 1200) {
+      previewProblems.push(`${project.slug} ${field}: ${fileRel} is ${dim ? `${dim.w}x${dim.h}` : "not a WebP"}, expected 1920x1200 WebP`);
+    }
   }
   if (!project.demoUrl) previewProblems.push(`${project.slug}: has preview but no demoUrl`);
 }
 for (const project of siteData.projects || []) {
   if (project.demoUrl && !project.preview) previewProblems.push(`${project.slug}: has demoUrl but no preview`);
 }
+const shotDir = join(PUBLIC, "shots");
+for (const file of existsSync(shotDir) ? readdirSync(shotDir) : []) {
+  if (!previewRefs.has("shots/" + file)) previewProblems.push(`orphan shot: shots/${file}`);
+}
 if (previewProblems.length > 0) {
   fail(`demo previews: ${previewProblems.join("; ")}`);
 } else {
   const variantShots = previewProjects.reduce((count, project) => count + ["previewLight", "previewEn", "previewLightEn"].filter((field) => project[field]).length, 0);
-  pass(`demo previews: ${previewProjects.length} default shot(s) + ${variantShots} theme/language variant(s) shipped and paired with demo URLs`);
+  pass(`demo previews: ${previewProjects.length} default shot(s) + ${variantShots} theme/language variant(s), all 1920x1200 WebP and paired with demo URLs`);
 }
 
 /* 17. Social previews: every page advertises its own 1200x630 JPEG and the
@@ -969,20 +997,22 @@ for (const { name, html } of allHtml) {
   if (!alt) ogProblems.push(name + ": no og:image:alt");
   const rel = og.replace(SITE + "/", "");
   if (name.startsWith("p/")) detailOg.push(rel);
+  if (!rel.startsWith("og/") || !rel.endsWith(".jpg")) {
+    ogProblems.push(name + ": og:image must be a committed JPEG card under og/ (got " + rel + ")");
+    continue;
+  }
   if (!existsSync(join(PUBLIC, rel))) { ogProblems.push(name + ": missing " + rel); continue; }
   ogRefs.add(rel);
-  if (rel.endsWith(".jpg")) {
-    const dim = jpegSize(readFileSync(join(PUBLIC, rel)));
-    if (!dim || dim.w !== 1200 || dim.h !== 630) {
-      ogProblems.push(name + ": " + rel + " is " + (dim ? dim.w + "x" + dim.h : "unparseable") + ", expected 1200x630");
-    }
+  const dim = jpegSize(readFileSync(join(PUBLIC, rel)));
+  if (!dim || dim.w !== 1200 || dim.h !== 630) {
+    ogProblems.push(name + ": " + rel + " is " + (dim ? dim.w + "x" + dim.h : "unparseable") + ", expected 1200x630");
   }
 }
 if (new Set(detailOg).size !== detailOg.length) ogProblems.push("detail og:image values are not unique per slug");
-const ogFiles = readdirSync(join(PUBLIC, "og")).filter((n) => n.endsWith(".jpg"));
+const ogFiles = readdirSync(join(PUBLIC, "og"));
 for (const file of ogFiles) if (!ogRefs.has("og/" + file)) ogProblems.push("orphan og image: og/" + file);
 if (ogProblems.length > 0) fail("social previews: " + ogProblems.join("; "));
-else pass(`social previews: ${allHtml.length} pages point at existing 1200x630 JPEG cards (${detailOg.length} detail cards unique per slug)`);
+else pass(`social previews: ${allHtml.length} pages own an existing 1200x630 JPEG card under og/ (${detailOg.length} detail cards unique per slug)`);
 
 /* Summary */
 console.log(results.join("\n"));

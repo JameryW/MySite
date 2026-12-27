@@ -1,13 +1,13 @@
 /* About page keeps its own coral ambient wash (styles.css owns the shared
    page-glow hooks; this file loads after it and is scoped to the About page). */
 body[data-page="about"] {
-  --page-glow: rgba(255, 179, 162, 0.12);
-  --page-glow-light: rgba(178, 58, 45, 0.095);
+  --page-glow: rgba(242, 173, 155, 0.12);
+  --page-glow-light: rgba(173, 74, 56, 0.095);
   --page-accent: var(--coral);
   --page-accent-2: var(--amber);
-  --page-accent-glow: rgba(255, 179, 162, 0.45);
-  --title-end: #ffc6b9;
-  --title-end-light: #7a2a1e;
+  --page-accent-glow: rgba(242, 173, 155, 0.45);
+  --title-end: #f7cabc;
+  --title-end-light: #7a3324;
 }
 
 /* About-page only rules (body[data-page="about"]).
@@ -63,7 +63,7 @@ body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
   -webkit-text-stroke: 0;
   text-shadow: none;
   font-weight: 700;
-  background: linear-gradient(95deg, var(--coral) 0%, #ffd8b8 55%, var(--iris) 100%);
+  background: linear-gradient(95deg, var(--coral) 0%, #f7d7c1 55%, var(--iris) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -71,7 +71,7 @@ body[data-page="about"] .about-hero .page-title > span[data-profile-title] {
   color: transparent;
   -webkit-text-stroke: 0;
   text-shadow: none;
-  background: linear-gradient(95deg, var(--coral-text) 0%, #a34a1d 55%, var(--iris-text) 100%);
+  background: linear-gradient(95deg, var(--coral-text) 0%, #9a5621 55%, var(--iris-text) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -90,17 +90,17 @@ body[data-page="about"] .about-id-card {
   min-width: 0;
   padding: 22px;
   overflow: hidden;
-  border: 1px solid rgba(255, 179, 162, 0.18);
+  border: 1px solid rgba(242, 173, 155, 0.18);
   border-radius: 20px;
   background:
-    linear-gradient(rgba(255, 179, 162, 0.5), rgba(255, 179, 162, 0.5)) 13px 13px / 11px 1px no-repeat,
-    linear-gradient(rgba(255, 179, 162, 0.5), rgba(255, 179, 162, 0.5)) 13px 13px / 1px 11px no-repeat,
-    linear-gradient(rgba(255, 179, 162, 0.3), rgba(255, 179, 162, 0.3)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
-    linear-gradient(rgba(255, 179, 162, 0.3), rgba(255, 179, 162, 0.3)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
-    linear-gradient(150deg, rgba(255, 179, 162, 0.09), transparent 46%),
-    linear-gradient(180deg, rgba(18, 26, 52, 0.66), rgba(7, 11, 27, 0.92));
+    linear-gradient(rgba(242, 173, 155, 0.5), rgba(242, 173, 155, 0.5)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(242, 173, 155, 0.5), rgba(242, 173, 155, 0.5)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(242, 173, 155, 0.3), rgba(242, 173, 155, 0.3)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(242, 173, 155, 0.3), rgba(242, 173, 155, 0.3)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
+    linear-gradient(150deg, rgba(242, 173, 155, 0.09), transparent 46%),
+    linear-gradient(180deg, rgba(18, 30, 41, 0.66), rgba(7, 14, 21, 0.92));
   box-shadow:
-    inset 0 1px 0 rgba(255, 179, 162, 0.14),
+    inset 0 1px 0 rgba(242, 173, 155, 0.14),
     0 24px 64px -36px rgba(0, 0, 0, 0.8);
 }
 body[data-page="about"] .about-id-card::before {
@@ -109,8 +109,8 @@ body[data-page="about"] .about-id-card::before {
   content: "";
   pointer-events: none;
   background:
-    linear-gradient(rgba(255, 179, 162, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 179, 162, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(242, 173, 155, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 173, 155, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
   mask-image: linear-gradient(135deg, transparent 6%, black 44%, transparent 92%);
   opacity: 0.6;
@@ -123,12 +123,12 @@ body[data-page="about"] .about-id-card::after {
   height: 136px;
   content: "";
   pointer-events: none;
-  border: 1px solid rgba(255, 179, 162, 0.14);
+  border: 1px solid rgba(242, 173, 155, 0.14);
   border-radius: 50%;
   opacity: 0.7;
   box-shadow:
-    inset 0 0 34px rgba(255, 179, 162, 0.08),
-    0 0 40px rgba(255, 179, 162, 0.05);
+    inset 0 0 34px rgba(242, 173, 155, 0.08),
+    0 0 40px rgba(242, 173, 155, 0.05);
 }
 body[data-page="about"] .about-id-card > * {
   position: relative;
@@ -146,14 +146,14 @@ body[data-page="about"] .about-id-monogram {
   width: 54px;
   height: 54px;
   place-items: center;
-  border: 1px solid rgba(255, 179, 162, 0.34);
+  border: 1px solid rgba(242, 173, 155, 0.34);
   border-radius: 18px;
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 179, 162, 0.3), transparent 62%),
-    linear-gradient(160deg, rgba(255, 179, 162, 0.2), rgba(201, 184, 255, 0.12));
+    radial-gradient(circle at 30% 20%, rgba(242, 173, 155, 0.3), transparent 62%),
+    linear-gradient(160deg, rgba(242, 173, 155, 0.2), rgba(201, 185, 244, 0.12));
   box-shadow:
-    inset 0 0 20px rgba(255, 179, 162, 0.14),
-    0 14px 30px -18px rgba(255, 179, 162, 0.55);
+    inset 0 0 20px rgba(242, 173, 155, 0.14),
+    0 14px 30px -18px rgba(242, 173, 155, 0.55);
   color: var(--text);
   font-family: var(--font-display);
   font-size: 1.02rem;
@@ -211,7 +211,7 @@ body[data-page="about"] .about-id-chips {
 }
 body[data-page="about"] .about-id-chips span {
   padding: 5px 9px;
-  border: 1px solid rgba(162, 176, 255, 0.16);
+  border: 1px solid rgba(188, 204, 220, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--muted);
@@ -223,7 +223,7 @@ body[data-page="about"] .about-id-foot {
   display: grid;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid rgba(162, 176, 255, 0.12);
+  border-top: 1px solid rgba(188, 204, 220, 0.12);
 }
 body[data-page="about"] .about-id-status {
   display: flex;
@@ -250,7 +250,7 @@ body[data-page="about"] .about-id-time {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: 0.02em;
-  text-shadow: 0 0 18px rgba(255, 179, 162, 0.28);
+  text-shadow: 0 0 18px rgba(242, 173, 155, 0.28);
 }
 body[data-page="about"] .about-id-tz {
   color: var(--muted);
@@ -260,27 +260,27 @@ body[data-page="about"] .about-id-tz {
   text-transform: uppercase;
 }
 [data-theme="light"] body[data-page="about"] .about-id-card {
-  border-color: rgba(15, 23, 42, 0.11);
+  border-color: rgba(45, 39, 30, 0.11);
   background:
-    linear-gradient(rgba(178, 58, 45, 0.45), rgba(178, 58, 45, 0.45)) 13px 13px / 11px 1px no-repeat,
-    linear-gradient(rgba(178, 58, 45, 0.45), rgba(178, 58, 45, 0.45)) 13px 13px / 1px 11px no-repeat,
-    linear-gradient(rgba(178, 58, 45, 0.28), rgba(178, 58, 45, 0.28)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
-    linear-gradient(rgba(178, 58, 45, 0.28), rgba(178, 58, 45, 0.28)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
-    linear-gradient(150deg, rgba(178, 58, 45, 0.06), transparent 46%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.94));
+    linear-gradient(rgba(173, 74, 56, 0.45), rgba(173, 74, 56, 0.45)) 13px 13px / 11px 1px no-repeat,
+    linear-gradient(rgba(173, 74, 56, 0.45), rgba(173, 74, 56, 0.45)) 13px 13px / 1px 11px no-repeat,
+    linear-gradient(rgba(173, 74, 56, 0.28), rgba(173, 74, 56, 0.28)) calc(100% - 13px) calc(100% - 13px) / 11px 1px no-repeat,
+    linear-gradient(rgba(173, 74, 56, 0.28), rgba(173, 74, 56, 0.28)) calc(100% - 13px) calc(100% - 13px) / 1px 11px no-repeat,
+    linear-gradient(150deg, rgba(173, 74, 56, 0.06), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 252, 246, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 20px 52px -34px rgba(15, 23, 42, 0.16);
+    0 20px 52px -34px rgba(45, 39, 30, 0.16);
 }
 [data-theme="light"] body[data-page="about"] .about-id-monogram {
-  border-color: rgba(178, 58, 45, 0.36);
+  border-color: rgba(173, 74, 56, 0.36);
   background:
-    radial-gradient(circle at 30% 20%, rgba(178, 58, 45, 0.3), transparent 64%),
-    linear-gradient(160deg, rgba(178, 58, 45, 0.18), rgba(91, 46, 168, 0.1));
-  box-shadow: inset 0 0 18px rgba(178, 58, 45, 0.14);
+    radial-gradient(circle at 30% 20%, rgba(173, 74, 56, 0.3), transparent 64%),
+    linear-gradient(160deg, rgba(173, 74, 56, 0.18), rgba(102, 64, 184, 0.1));
+  box-shadow: inset 0 0 18px rgba(173, 74, 56, 0.14);
 }
 [data-theme="light"] body[data-page="about"] .about-id-chips span {
-  border-color: rgba(80, 90, 140, 0.16);
+  border-color: rgba(92, 86, 76, 0.16);
   background: rgba(255, 255, 255, 0.6);
 }
 body[data-page="about"] .page-hero::after {
@@ -331,7 +331,7 @@ body[data-page="about"] .about-now-list::before {
   left: 4px;
   width: 1px;
   content: "";
-  background: linear-gradient(180deg, rgba(255, 179, 162, 0.34), rgba(162, 176, 255, 0.14) 55%, transparent);
+  background: linear-gradient(180deg, rgba(242, 173, 155, 0.34), rgba(188, 204, 220, 0.14) 55%, transparent);
 }
 body[data-page="about"] .about-now-row {
   position: relative;
@@ -343,7 +343,7 @@ body[data-page="about"] .about-now-row {
   transition: background 180ms ease;
 }
 body[data-page="about"] .about-now-row:hover {
-  background: linear-gradient(90deg, rgba(255, 179, 162, 0.045), transparent 72%);
+  background: linear-gradient(90deg, rgba(242, 173, 155, 0.045), transparent 72%);
 }
 body[data-page="about"] .about-now-row::after {
   position: absolute;
@@ -379,21 +379,21 @@ body[data-page="about"] .about-now-code {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.04em;
-  -webkit-text-stroke: 1px rgba(255, 179, 162, 0.16);
+  -webkit-text-stroke: 1px rgba(242, 173, 155, 0.16);
   transform: translateY(-50%);
   pointer-events: none;
   user-select: none;
   transition: -webkit-text-stroke-color 200ms ease, text-shadow 200ms ease;
 }
 body[data-page="about"] .about-now-row:hover .about-now-code {
-  -webkit-text-stroke-color: rgba(255, 179, 162, 0.5);
-  text-shadow: 0 0 24px rgba(255, 179, 162, 0.14);
+  -webkit-text-stroke-color: rgba(242, 173, 155, 0.5);
+  text-shadow: 0 0 24px rgba(242, 173, 155, 0.14);
 }
 [data-theme="light"] body[data-page="about"] .about-now-code {
-  -webkit-text-stroke-color: rgba(178, 58, 45, 0.22);
+  -webkit-text-stroke-color: rgba(173, 74, 56, 0.22);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
-  -webkit-text-stroke-color: rgba(178, 58, 45, 0.58);
+  -webkit-text-stroke-color: rgba(173, 74, 56, 0.58);
   text-shadow: none;
 }
 body[data-page="about"] .about-now-row > .about-now-row-meta,
@@ -407,7 +407,7 @@ body[data-page="about"] .about-now-row > .about-now-row-body {
   }
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover {
-  background: linear-gradient(90deg, rgba(178, 58, 45, 0.05), transparent 72%);
+  background: linear-gradient(90deg, rgba(173, 74, 56, 0.05), transparent 72%);
 }
 body[data-page="about"] .about-now-row::before {
   position: absolute;
@@ -416,17 +416,17 @@ body[data-page="about"] .about-now-row::before {
   width: 9px;
   height: 9px;
   content: "";
-  border: 1px solid rgba(255, 179, 162, 0.6);
+  border: 1px solid rgba(242, 173, 155, 0.6);
   border-radius: 50%;
   background: var(--bg);
-  box-shadow: 0 0 0 3px rgba(255, 179, 162, 0.07);
+  box-shadow: 0 0 0 3px rgba(242, 173, 155, 0.07);
   transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 body[data-page="about"] .about-now-row:hover::before {
   background: var(--coral);
   box-shadow:
-    0 0 0 3px rgba(255, 179, 162, 0.14),
-    0 0 12px rgba(255, 179, 162, 0.5);
+    0 0 0 3px rgba(242, 173, 155, 0.14),
+    0 0 12px rgba(242, 173, 155, 0.5);
 }
 body[data-page="about"] .about-now-row-meta {
   display: flex;
@@ -508,18 +508,18 @@ body[data-page="about"] .about-now-row h3 a {
   min-height: 24px;
 }
 [data-theme="light"] body[data-page="about"] .about-now-list::before {
-  background: linear-gradient(180deg, rgba(178, 58, 45, 0.32), rgba(80, 90, 140, 0.16) 55%, transparent);
+  background: linear-gradient(180deg, rgba(173, 74, 56, 0.32), rgba(92, 86, 76, 0.16) 55%, transparent);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row::before {
-  border-color: rgba(178, 58, 45, 0.55);
+  border-color: rgba(173, 74, 56, 0.55);
   background: var(--bg);
-  box-shadow: 0 0 0 3px rgba(178, 58, 45, 0.08);
+  box-shadow: 0 0 0 3px rgba(173, 74, 56, 0.08);
 }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover::before {
   background: var(--coral);
   box-shadow:
-    0 0 0 3px rgba(178, 58, 45, 0.16),
-    0 0 12px rgba(178, 58, 45, 0.45);
+    0 0 0 3px rgba(173, 74, 56, 0.16),
+    0 0 12px rgba(173, 74, 56, 0.45);
 }
 /* Light theme micro accents: darker ink so 11-12px labels clear AA. */
 [data-theme="light"] body[data-page="about"] .about-id-focus-label {
@@ -563,7 +563,7 @@ body[data-page="about"] .about-contact-links a {
   padding: 11px 13px;
   overflow-wrap: anywhere;
   word-break: break-word;
-  border: 1px solid rgba(162, 176, 255, 0.14);
+  border: 1px solid rgba(188, 204, 220, 0.14);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.025);
   color: var(--muted);
@@ -576,11 +576,11 @@ body[data-page="about"] .about-contact-links a {
     transform 180ms ease;
 }
 body[data-page="about"] .about-contact-links a:hover {
-  border-color: rgba(255, 179, 162, 0.4);
-  background: rgba(255, 179, 162, 0.06);
+  border-color: rgba(242, 173, 155, 0.4);
+  background: rgba(242, 173, 155, 0.06);
   color: var(--coral);
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px -22px rgba(255, 179, 162, 0.6);
+  box-shadow: 0 16px 30px -22px rgba(242, 173, 155, 0.6);
 }
 body[data-page="about"] .about-contact-links a::after {
   margin-left: auto;
@@ -600,11 +600,11 @@ body[data-page="about"] .about-contact-links .platform-icon {
   height: 18px;
 }
 [data-theme="light"] body[data-page="about"] .about-contact-links a {
-  border-color: rgba(15, 23, 42, 0.1);
+  border-color: rgba(45, 39, 30, 0.1);
   background: rgba(255, 255, 255, 0.92);
 }
 [data-theme="light"] body[data-page="about"] .about-contact-links a:hover {
-  border-color: rgba(178, 58, 45, 0.42);
+  border-color: rgba(173, 74, 56, 0.42);
   background: rgba(255, 255, 255, 1);
   color: var(--coral-text);
 }
@@ -697,7 +697,7 @@ body[data-page="about"] .about-id-foot {
     display: grid;
     gap: 10px;
     padding-top: 14px;
-    border-top: 1px solid rgba(162, 176, 255, 0.12);
+    border-top: 1px solid rgba(188, 204, 220, 0.12);
   }
 body[data-page="about"] .about-id-status {
     max-width: none;
@@ -784,13 +784,13 @@ body[data-page="about"] .about-contact-links {
 @media (hover: none){
 body[data-page="about"] .about-contact-links a:hover {
     transform: none;
-    border-color: rgba(162, 176, 255, 0.14);
+    border-color: rgba(188, 204, 220, 0.14);
     background: rgba(255, 255, 255, 0.025);
     color: var(--muted);
     box-shadow: none;
   }
 [data-theme="light"] body[data-page="about"] .about-contact-links a:hover {
-    border-color: rgba(15, 23, 42, 0.1);
+    border-color: rgba(45, 39, 30, 0.1);
     background: rgba(255, 255, 255, 0.92);
     color: var(--muted);
   }
@@ -807,19 +807,19 @@ body[data-page="about"] .about-now-row:hover::after {
     transform: translate(-6px, -50%);
   }
 body[data-page="about"] .about-now-row:hover .about-now-code {
-    -webkit-text-stroke-color: rgba(255, 179, 162, 0.16);
+    -webkit-text-stroke-color: rgba(242, 173, 155, 0.16);
     text-shadow: none;
   }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover .about-now-code {
-    -webkit-text-stroke-color: rgba(178, 58, 45, 0.22);
+    -webkit-text-stroke-color: rgba(173, 74, 56, 0.22);
   }
 body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);
-    box-shadow: 0 0 0 3px rgba(255, 179, 162, 0.07);
+    box-shadow: 0 0 0 3px rgba(242, 173, 155, 0.07);
   }
 [data-theme="light"] body[data-page="about"] .about-now-row:hover::before {
     background: var(--bg);
-    box-shadow: 0 0 0 3px rgba(178, 58, 45, 0.08);
+    box-shadow: 0 0 0 3px rgba(173, 74, 56, 0.08);
   }
 body[data-page="about"] .about-now-row .card-inline-link:hover {
     color: var(--coral);
@@ -845,12 +845,12 @@ body[data-page="about"] .about-now-row h3 a:hover,
 /* About title ends in coral ink; the profile subtitle keeps its own
    coral→amber→iris gradient. */
 body[data-page="about"] .about-hero .page-title {
-  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end, #ffc6b9) 100%);
+  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end, #f7cabc) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
 [data-theme="light"] body[data-page="about"] .about-hero .page-title {
-  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end-light, #7a2a1e) 100%);
+  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end-light, #7a3324) 100%);
 }

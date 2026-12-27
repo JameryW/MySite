@@ -32,6 +32,7 @@ homepage-full.png
 .claude/settings.local.json
 
 # Temp screenshots and debug files
+.tmp/
 home-*.png
 showcase-*.png
 index-after.png

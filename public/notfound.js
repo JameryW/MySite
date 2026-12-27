@@ -53,7 +53,7 @@
     if (light) document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", light ? "#f0f2f8" : "#050816");
+    if (meta) meta.setAttribute("content", light ? "#f5f1e9" : "#070b12");
     try {
       localStorage.setItem(THEME_KEY, light ? "light" : "dark");
     } catch (e) {}
