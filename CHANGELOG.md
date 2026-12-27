@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Page titles carry the page accent.** Listing H1 mains, project/note detail H1s, About and 404 titles now run a subtle gradient from standard title ink to the page's accent ink (amber on builds, iris on essays, cyan on Showcase, coral on About; bold-light variants for light theme), with detail subtitles restored to muted ink and About's profile-subtitle gradient preserved. 404 ring/underline moved to the new spectrum. Bumps styles v211, styles-about v20 and SW cache `mysite-v300`
+
 - **Family-coloured hover effects and broader spectrum motion.** Card spotlights and hover shimmer now follow each family's accent (projects amber→coral, notes iris→cyan, demos/tracks cyan→mint), and the featured essay card gained a pointer violet spotlight. Home stream lanes, the radar sweep, the hero-copy border ring and the cursor halo now cycle the full accent set. Motion stays under the existing reduced-motion/hover-none resets. Bumps styles v210, styles-home v46, app.js v148 and SW cache `mysite-v299`
 
 - **Page accents reach navigation, card edges and the chrome.** Added `--page-accent` / `--page-accent-2` / `--page-accent-glow` per area (projects amber→coral, notes iris→cyan, showcase cyan→mint, about coral→amber, home cyan→mint): the nav underline/hover and topbar status dot now follow the page colour. Project/work card top and hover borders are amber and note cards iris (touch fallbacks unchanged, hovers scoped to `hover:hover`). Scroll progress and the footer hairline now use the full cyan→mint→amber→iris→coral spectrum. Bumps styles v209, styles-about v19 and SW cache `mysite-v298`

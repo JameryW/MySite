@@ -585,9 +585,9 @@ body {
 }
 /* Each main area owns its ambient top wash: builds amber, essays iris, demos
    cyan, about coral; home keeps the house blue/cyan. */
-body[data-page="projects"] { --page-glow: rgba(255, 201, 138, 0.11); --page-glow-light: rgba(180, 83, 9, 0.10); --page-accent: var(--amber); --page-accent-2: var(--coral); --page-accent-glow: rgba(255, 201, 138, 0.42); }
-body[data-page="notes"] { --page-glow: rgba(201, 184, 255, 0.11); --page-glow-light: rgba(91, 46, 168, 0.085); --page-accent: var(--iris); --page-accent-2: var(--cyan); --page-accent-glow: rgba(201, 184, 255, 0.45); }
-body[data-page="showcase"] { --page-glow: rgba(108, 242, 255, 0.12); --page-glow-light: rgba(8, 145, 178, 0.12); --page-accent: var(--cyan); --page-accent-2: var(--lime); --page-accent-glow: rgba(108, 242, 255, 0.45); }
+body[data-page="projects"] { --page-glow: rgba(255, 201, 138, 0.11); --page-glow-light: rgba(180, 83, 9, 0.10); --page-accent: var(--amber); --page-accent-2: var(--coral); --page-accent-glow: rgba(255, 201, 138, 0.42); --title-end: #ffd9b0; --title-end-light: #7a4305; }
+body[data-page="notes"] { --page-glow: rgba(201, 184, 255, 0.11); --page-glow-light: rgba(91, 46, 168, 0.085); --page-accent: var(--iris); --page-accent-2: var(--cyan); --page-accent-glow: rgba(201, 184, 255, 0.45); --title-end: #dfd2ff; --title-end-light: #4e2d8f; }
+body[data-page="showcase"] { --page-glow: rgba(108, 242, 255, 0.12); --page-glow-light: rgba(8, 145, 178, 0.12); --page-accent: var(--cyan); --page-accent-2: var(--lime); --page-accent-glow: rgba(108, 242, 255, 0.45); --title-end: #c5f7ff; --title-end-light: #00505f; }
 ::selection {
   background: rgba(108, 242, 255, 0.3);
   color: #ffffff;
@@ -3330,7 +3330,15 @@ not inline prose: give them a real target. */
   border-radius: 50%;
   background:
     repeating-radial-gradient(circle at center, rgba(108, 242, 255, 0.11) 0 1px, transparent 1px 44px),
-    conic-gradient(from 210deg at 50% 50%, rgba(108, 242, 255, 0.12), transparent 22%, transparent 78%, rgba(82, 126, 255, 0.06));
+    conic-gradient(from 210deg at 50% 50%,
+      rgba(108, 242, 255, 0.12),
+      transparent 22%,
+      rgba(255, 201, 138, 0.08) 38%,
+      transparent 50%,
+      rgba(201, 184, 255, 0.09) 64%,
+      transparent 78%,
+      rgba(255, 179, 162, 0.07) 88%,
+      rgba(82, 126, 255, 0.06));
   -webkit-mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
   mask-image: radial-gradient(circle at center, black 18%, transparent 70%);
   transform: translate(-50%, -50%);
@@ -3340,14 +3348,22 @@ not inline prose: give them a real target. */
 [data-theme="light"] .notfound-hero::before {
   background:
     repeating-radial-gradient(circle at center, rgba(8, 145, 178, 0.12) 0 1px, transparent 1px 44px),
-    conic-gradient(from 210deg at 50% 50%, rgba(8, 145, 178, 0.1), transparent 22%, transparent 78%, rgba(192, 38, 160, 0.05));
+    conic-gradient(from 210deg at 50% 50%,
+      rgba(8, 145, 178, 0.1),
+      transparent 22%,
+      rgba(180, 83, 9, 0.07) 38%,
+      transparent 50%,
+      rgba(91, 46, 168, 0.075) 64%,
+      transparent 78%,
+      rgba(178, 58, 45, 0.06) 88%,
+      rgba(59, 130, 246, 0.05));
   opacity: 0.55;
 }
 .notfound-hero::after {
   left: 50%;
   max-width: 560px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, var(--cyan) 28%, var(--lime) 50%, var(--pink) 72%, transparent);
+  background: linear-gradient(90deg, transparent, var(--cyan) 18%, var(--lime) 34%, var(--amber) 50%, var(--iris) 66%, var(--coral) 82%, transparent);
 }
 .notfound-hero .eyebrow {
   justify-self: center;
@@ -6962,4 +6978,42 @@ html:not([data-lang="en"]) .lang-shot-en {
   html[data-theme="light"] .note-card:hover {
     border-color: rgba(91, 46, 168, 0.46);
   }
+}
+
+
+/* ── Page-title tint (2026-12-27) ─────────────────────────────────────────
+   Listing mains and detail H1s end in the page's accent ink; the start stays
+   the standard title ink so hierarchy/contrast hold in both themes. Detail
+   subtitle spans keep their own muted ink instead of inheriting the clip. */
+h1 .page-title-main,
+.page-title .page-title-main,
+[data-project-detail] .page-title,
+[data-note-detail] .page-title {
+  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end, #ffd9b0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+[data-theme="light"] h1 .page-title-main,
+[data-theme="light"] .page-title .page-title-main,
+[data-theme="light"] [data-project-detail] .page-title,
+[data-theme="light"] [data-note-detail] .page-title {
+  background-image: linear-gradient(180deg, var(--text) 18%, var(--title-end-light, #7a4305) 100%);
+}
+[data-project-detail] .page-title > span:not([data-lang-zh]):not([data-lang-en]),
+[data-note-detail] .page-title > span:not([data-lang-zh]):not([data-lang-en]) {
+  -webkit-text-fill-color: currentColor;
+}
+.notfound-hero .page-title .notfound-title-main {
+  background-image: linear-gradient(180deg, var(--text) 18%, #ffd9b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+[data-theme="light"] .notfound-hero .page-title .notfound-title-main {
+  background-image: linear-gradient(180deg, var(--text) 18%, #7a4305 100%);
 }
