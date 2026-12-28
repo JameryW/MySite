@@ -11,10 +11,10 @@ window.siteData = {
       {
         slug: "xhs-growth-agent",
         code: "A1",
-        title: "XhsGrowthAgent",
-        beat: "内核运行时已落地；公开 Showcase / Replay；可选接入 hy-memory。",
-        beatEn: "Kernel runtime is live; public Showcase / Replay; optional hy-memory.",
-        when: "2026-11"
+        title: "Personal Growth OS",
+        beat: "已升级为个人增长操作系统：六大增长平面、11 渠道插件、四维计分卡与可携带数据主权；公开 Showcase / Replay 已上线。",
+        beatEn: "Upgraded to Personal Growth OS: six growth planes, 11 channel plugins, a 4D scorecard, and portable data sovereignty; public Showcase / Replay is live.",
+        when: "2026-12"
       },
       {
         slug: "ultimate-coders",
@@ -30,43 +30,43 @@ window.siteData = {
     {
       slug: "xhs-growth-agent",
       date: "2026-05-31",
-      updated: "2026-12-27",
+      updated: "2026-12-28",
       code: "A1",
-      label: "Growth Agent",
-      title: "XhsGrowthAgent",
+      label: "Growth OS",
+      title: "Personal Growth OS",
       featured: true,
-      summary: "小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。",
-      summaryEn: "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
-      href: "https://github.com/JameryW/XhsGrowthAgent",
-      demoUrl: "https://xhs.jameryw.dev",
-      preview: "./shots/xhs-growth-agent-v5.webp",
-      previewLight: "./shots/xhs-growth-agent-light-v3.webp",
-      previewEn: "./shots/xhs-growth-agent-en-v3.webp",
-      previewLightEn: "./shots/xhs-growth-agent-light-en-v3.webp",
+      summary: "AI 时代的个人增长操作系统：捕获与蒸馏认知，把一份思想母本原生适配到 11 个渠道，经营读者关系，用四维计分卡衡量复利。",
+      summaryEn: "An AI-era personal growth OS: capture and distill your thinking, adapt one idea natively across 11 channels, and compound trust, reach, and growth.",
+      href: "https://github.com/JameryW/PersonalGrowthOS",
+      demoUrl: "https://pgos.jameryw.dev",
+      preview: "./shots/personal-growth-os-v1.webp",
+      previewLight: "./shots/personal-growth-os-light-v1.webp",
+      previewEn: "./shots/personal-growth-os-en-v1.webp",
+      previewLightEn: "./shots/personal-growth-os-light-en-v1.webp",
       status: "Active",
-      stack: ["LangGraph", "Kernel Runtime", "Python", "Vue 3", "hy-memory"],
+      stack: ["Python", "LangGraph", "MCP", "Vue 3", "FastAPI"],
       timeframe: "2026–now",
       role: "Architect / Builder",
-      detailTitle: "Kernel-Centric Content Growth Runtime",
+      detailTitle: "The AI-Era Personal Growth Operating System",
       overview:
-        "面向小红书的 AI 内容运营工作台：LangGraph 跑任务图，确定性内核承载状态、上下文与调度；发布前保留人工确认。",
+        "从单平台内容工作流升级为跨渠道的个人增长操作系统：捕获并蒸馏自己的认知，把一份思想母本原生适配到 11 个渠道，经营读者关系并用四维计分卡复利；确定性内核、人工审批与可携带数据主权贯穿全链路。",
       overviewEn:
-        "An AI content-ops workbench for Xiaohongshu: LangGraph runs the task graph while a deterministic Kernel owns state, context, and scheduling, with human approval before publishing.",
+        "Upgraded from a single-platform content workflow into a cross-channel personal growth OS: capture and distill your own thinking, adapt one canonical idea natively across 11 channels, grow trusted reader relationships, and compound what matters on a 4D scorecard — with a deterministic kernel, human approval, and portable data sovereignty throughout.",
       highlights: [
-        "内核分层：RuntimeState、Context Compiler、Tool Runtime 与 Durable Scheduler 分工明确。",
-        "公开产品面：Showcase 浏览案例，Workflow Replay 回放从趋势到审核的证据链。",
-        "登录工作区：趋势发现、Brief 与自由创作三条路径，含 analytics 与账号隔离。",
-        "可选记忆：hy-memory 默认关闭，可按需沉淀跨会话偏好。",
-        "多端复用：同一工作流可在 Web UI、CLI、API 与终端扩展间复用。"
+        "六级增长平面：个人主权认知核、多渠道工坊、受众与数字分身、可信执行内核、复利学习、开放生态。",
+        "一思多端：一份 CanonicalAsset 原生适配 11 个渠道插件，写隔离派生，而不是复制粘贴式群发。",
+        "人工边界：PersonalModel 只经批准证据演进；发布、外发与调度都停在人工确认前，副作用写入共享 EffectLedger。",
+        "数字分身与计分卡：RelationshipMemory 支撑有据回答或诚实拒答；按认知复利、跨端触达、关系信任与杠杆 ROI 计分。",
+        "数据主权：SHA-256 Portable Archive 可导出与幂等恢复；9 工具 MCP Server、pgos CLI 与 TUI 共用同一确定性内核。"
       ],
       highlightsEn: [
-        "Kernel layers: RuntimeState, Context Compiler, Tool Runtime, and Durable Scheduler.",
-        "Public surface: Showcase browses cases; Workflow Replay steps through the evidence chain.",
-        "Signed-in workspace: trend discovery, brief, and free-create paths with analytics and account isolation.",
-        "Optional memory: hy-memory stays off by default and can retain cross-session preferences.",
-        "Multi-surface reuse: one workflow runs from Web UI, CLI, API, or terminal extensions."
+        "Six growth planes: sovereign personal core, multi-channel studio, audience & digital twin, trusted execution kernel, compounding learning, and open ecosystem.",
+        "One idea, native everywhere: a single CanonicalAsset fans out through 11 channel plugins with write-isolated derived artifacts — not copy-paste cross-posting.",
+        "Human boundaries: PersonalModel evolves only from approved evidence; publishing, outreach, and scheduling stop at explicit human approval, with side effects receipted in a shared EffectLedger.",
+        "Digital twin & scorecard: RelationshipMemory grounds answers or refuses honestly; growth is scored on cognitive compounding, cross-channel reach, relationship trust, and leverage ROI.",
+        "Data sovereignty: SHA-256 Portable Archive export and idempotent restore; a 9-tool MCP server, pgos CLI, and TUI all share the same deterministic kernel."
       ],
-      outputs: ["Kernel layers", "Showcase / Replay", "Signed-in workspace", "Optional hy-memory", "Multi-surface reuse"],
+      outputs: ["Six growth planes", "Multi-channel studio", "Human-gated kernel", "Digital twin & 4D scorecard", "Portable archive & MCP"],
       relatedNotes: ["why-agents-matter", "prompt-engineering-evolution", "evolve-in-loop"]
     },
     {

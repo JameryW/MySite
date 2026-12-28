@@ -1947,6 +1947,9 @@ main {
 .showcase-card h3 {
   font-size: clamp(1.4rem, 2.4vw, 1.8rem);
   margin-bottom: 12px;
+  /* Long product names (e.g. Personal Growth OS) break into balanced lines
+     instead of leaving a one-word orphan on the third-line grid. */
+  text-wrap: balance;
 }
 .showcase-card h3 a {
   color: inherit;
@@ -3280,7 +3283,7 @@ not inline prose: give them a real target. */
 }
 .detail-breadcrumb span[aria-current] {
   color: var(--text);
-  /* Keep product titles (Agent, XhsGrowthAgent) readable — don't force AGENT. */
+  /* Keep product titles (Agent, Personal Growth OS) readable — don't force AGENT. */
   text-transform: none;
   letter-spacing: 0.04em;
   font-weight: 600;

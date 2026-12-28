@@ -1214,7 +1214,7 @@ body[data-page="home"] .note-card:hover .card-inline-link > span[aria-hidden="tr
   color: var(--cyan-text);
 }
 
-/* All three builds now have a live demo (verified 200 on xhs / quant / uc),
+/* All three builds now have a live demo (verified 200 on pgos / quant / uc),
    so the badge is signal on the pair cards too — it was hidden when only the
    featured row had one. */
 

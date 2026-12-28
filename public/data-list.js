@@ -20,10 +20,10 @@ window.siteData = {
       {
         "slug": "xhs-growth-agent",
         "code": "A1",
-        "title": "XhsGrowthAgent",
-        "beat": "内核运行时已落地；公开 Showcase / Replay；可选接入 hy-memory。",
-        "beatEn": "Kernel runtime is live; public Showcase / Replay; optional hy-memory.",
-        "when": "2026-11"
+        "title": "Personal Growth OS",
+        "beat": "已升级为个人增长操作系统：六大增长平面、11 渠道插件、四维计分卡与可携带数据主权；公开 Showcase / Replay 已上线。",
+        "beatEn": "Upgraded to Personal Growth OS: six growth planes, 11 channel plugins, a 4D scorecard, and portable data sovereignty; public Showcase / Replay is live.",
+        "when": "2026-12"
       },
       {
         "slug": "ultimate-coders",
@@ -39,23 +39,23 @@ window.siteData = {
     {
       "slug": "xhs-growth-agent",
       "code": "A1",
-      "label": "Growth Agent",
-      "title": "XhsGrowthAgent",
+      "label": "Growth OS",
+      "title": "Personal Growth OS",
       "featured": true,
-      "summary": "小红书增长工作台：确定性内核承载状态与调度，LangGraph 只跑任务图，发布前保留人工确认。",
-      "summaryEn": "Xiaohongshu growth workbench: a deterministic Kernel owns state and scheduling, LangGraph only runs the task graph, and publishing stays human-gated.",
-      "demoUrl": "https://xhs.jameryw.dev",
-      "preview": "./shots/xhs-growth-agent-v5.webp",
-      "previewLight": "./shots/xhs-growth-agent-light-v3.webp",
-      "previewEn": "./shots/xhs-growth-agent-en-v3.webp",
-      "previewLightEn": "./shots/xhs-growth-agent-light-en-v3.webp",
+      "summary": "AI 时代的个人增长操作系统：捕获与蒸馏认知，把一份思想母本原生适配到 11 个渠道，经营读者关系，用四维计分卡衡量复利。",
+      "summaryEn": "An AI-era personal growth OS: capture and distill your thinking, adapt one idea natively across 11 channels, and compound trust, reach, and growth.",
+      "demoUrl": "https://pgos.jameryw.dev",
+      "preview": "./shots/personal-growth-os-v1.webp",
+      "previewLight": "./shots/personal-growth-os-light-v1.webp",
+      "previewEn": "./shots/personal-growth-os-en-v1.webp",
+      "previewLightEn": "./shots/personal-growth-os-light-en-v1.webp",
       "status": "Active",
       "stack": [
-        "LangGraph",
-        "Kernel Runtime",
         "Python",
+        "LangGraph",
+        "MCP",
         "Vue 3",
-        "hy-memory"
+        "FastAPI"
       ]
     },
     {
