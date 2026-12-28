@@ -19,47 +19,47 @@ Canonical: https://www.jameryw.dev · Languages: zh (primary) + en · Generated 
 
 ## Now building
 
-- **Personal Growth OS** (2026-12): 已升级为个人增长操作系统：六大增长平面、11 渠道插件、四维计分卡与可携带数据主权；公开 Showcase / Replay 已上线。
-  EN: Upgraded to Personal Growth OS: six growth planes, 11 channel plugins, a 4D scorecard, and portable data sovereignty; public Showcase / Replay is live.
+- **Personal Growth OS** (2026-12): 已升级为多平台多渠道的个人增长 OS：一份母本原生适配 11 个渠道，六大增长平面、四维计分卡与可携带数据主权。
+  EN: Upgraded to a multi-platform, multi-channel personal growth OS: one idea across 11 native channels, six growth planes, a 4D scorecard, and portable data sovereignty.
 - **UltimateAgents** (2026-12): 已公开部署在 agents.jameryw.dev；通用智能体运行时，多种模式与实时决策可观测。
   EN: Publicly deployed at agents.jameryw.dev; a general-purpose agent runtime with observable modes and realtime decisions.
 
 ## Projects
 
-### Personal Growth OS (A1 / Growth OS)
+### Personal Growth OS (A1 / Multi-Channel OS)
 
 URL: https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 Status: Active · Timeframe: 2026–now · Role: Architect / Builder
-Published: 2026-05-31 · Updated: 2026-12-28
+Published: 2026-05-31 · Updated: 2026-12-29
 Stack: Python, LangGraph, MCP, Vue 3, FastAPI
 
-Summary: AI 时代的个人增长操作系统：捕获与蒸馏认知，把一份思想母本原生适配到 11 个渠道，经营读者关系，用四维计分卡衡量复利。
-Summary (EN): An AI-era personal growth OS: capture and distill your thinking, adapt one idea natively across 11 channels, and compound trust, reach, and growth.
+Summary: 多平台多渠道的个人增长操作系统：把一份思想母本原生适配到 11 个渠道，跨端经营读者关系，并用四维计分卡衡量复利。
+Summary (EN): A multi-platform, multi-channel personal growth OS: adapt one idea natively across 11 channels, grow reader trust, and compound on a 4D scorecard.
 
-Overview: 从单平台内容工作流升级为跨渠道的个人增长操作系统：捕获并蒸馏自己的认知，把一份思想母本原生适配到 11 个渠道，经营读者关系并用四维计分卡复利；确定性内核、人工审批与可携带数据主权贯穿全链路。
+Overview: 多平台多渠道的个人增长操作系统：从单平台内容工作流升级而来，把一份思想母本原生适配到 11 个渠道，跨端经营读者关系，并用四维计分卡复利；确定性内核、人工审批与可携带数据主权贯穿全链路。
 
-Overview (EN): Upgraded from a single-platform content workflow into a cross-channel personal growth OS: capture and distill your own thinking, adapt one canonical idea natively across 11 channels, grow trusted reader relationships, and compound what matters on a 4D scorecard — with a deterministic kernel, human approval, and portable data sovereignty throughout.
+Overview (EN): A multi-platform, multi-channel personal growth OS: adapt one canonical idea natively across 11 channels, grow trusted reader relationships cross-platform, and compound what matters on a 4D scorecard — with a deterministic kernel, human approval, and portable data sovereignty.
 
 Highlights:
+- 多平台多渠道：一份思想母本通过 11 个渠道插件原生适配；公开渠道矩阵覆盖小红书、公众号、抖音、B站、知乎、微博、X、红果短剧 8 个主流渠道，各自保留原生结构。
 - 六级增长平面：个人主权认知核、多渠道工坊、受众与数字分身、可信执行内核、复利学习、开放生态。
-- 一思多端：一份 CanonicalAsset 原生适配 11 个渠道插件，写隔离派生，而不是复制粘贴式群发。
 - 人工边界：PersonalModel 只经批准证据演进；发布、外发与调度都停在人工确认前，副作用写入共享 EffectLedger。
-- 数字分身与计分卡：RelationshipMemory 支撑有据回答或诚实拒答；按认知复利、跨端触达、关系信任与杠杆 ROI 计分。
+- 数字分身与计分卡：RelationshipMemory 支撑有据回答或诚实拒答；四维计分卡把跨端触达、认知复利、关系信任与杠杆 ROI 量化。
 - 数据主权：SHA-256 Portable Archive 可导出与幂等恢复；9 工具 MCP Server、pgos CLI 与 TUI 共用同一确定性内核。
 
 Highlights (EN):
+- Multi-platform, multi-channel: one canonical idea adapts natively through 11 channel plugins; the public matrix spans 8 major channels — Xiaohongshu, WeChat Official Accounts, Douyin, Bilibili, Zhihu, Weibo, X, and Hongguo Short Drama — each in its native structure.
 - Six growth planes: sovereign personal core, multi-channel studio, audience & digital twin, trusted execution kernel, compounding learning, and open ecosystem.
-- One idea, native everywhere: a single CanonicalAsset fans out through 11 channel plugins with write-isolated derived artifacts — not copy-paste cross-posting.
 - Human boundaries: PersonalModel evolves only from approved evidence; publishing, outreach, and scheduling stop at explicit human approval, with side effects receipted in a shared EffectLedger.
-- Digital twin & scorecard: RelationshipMemory grounds answers or refuses honestly; growth is scored on cognitive compounding, cross-channel reach, relationship trust, and leverage ROI.
+- Digital twin & 4D scorecard: RelationshipMemory grounds answers or refuses honestly; the scorecard weighs cross-channel reach, cognitive compounding, relationship trust, and leverage ROI.
 - Data sovereignty: SHA-256 Portable Archive export and idempotent restore; a 9-tool MCP server, pgos CLI, and TUI all share the same deterministic kernel.
 
 Outputs:
+- Multi-platform, multi-channel
 - Six growth planes
-- Multi-channel studio
 - Human-gated kernel
 - Digital twin & 4D scorecard
-- Portable archive & MCP
+- Data sovereignty & MCP
 
 ### QuantAgent (B2 / Quant Agent)
 

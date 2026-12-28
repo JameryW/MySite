@@ -20,7 +20,7 @@ Machine-readable: https://www.jameryw.dev/llms-full.txt (full text) · https://w
 
 ## Now building
 
-- Personal Growth OS (2026-12): Upgraded to Personal Growth OS: six growth planes, 11 channel plugins, a 4D scorecard, and portable data sovereignty; public Showcase / Replay is live.
+- Personal Growth OS (2026-12): Upgraded to a multi-platform, multi-channel personal growth OS: one idea across 11 native channels, six growth planes, a 4D scorecard, and portable data sovereignty.
 - UltimateAgents (2026-12): Publicly deployed at agents.jameryw.dev; a general-purpose agent runtime with observable modes and realtime decisions.
 
 ## Pages
@@ -34,7 +34,7 @@ Machine-readable: https://www.jameryw.dev/llms-full.txt (full text) · https://w
 
 ## Projects
 
-- [Personal Growth OS](https://www.jameryw.dev/project.html?slug=xhs-growth-agent) — Growth OS · Active · 2026-05-31. An AI-era personal growth OS: capture and distill your thinking, adapt one idea natively across 11 channels, and compound trust, reach, and growth.
+- [Personal Growth OS](https://www.jameryw.dev/project.html?slug=xhs-growth-agent) — Multi-Channel OS · Active · 2026-05-31. A multi-platform, multi-channel personal growth OS: adapt one idea natively across 11 channels, grow reader trust, and compound on a 4D scorecard.
 - [QuantAgent](https://www.jameryw.dev/project.html?slug=quant-agent) — Quant Agent · Active research · 2026-05-31. A heuristic agent framework where executable code is the policy — not neural weights — so iteration is learning and tests are memory.
 - [RealQuantEngine](https://www.jameryw.dev/project.html?slug=real-quant-engine) — Quant Engine · Active · 2026-05-31. A modular quant strategy library — multi-strategy orchestration, broker adapters, and risk controls, with Futu live trading and dry-run.
 - [QuantStrategyPrototypes](https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes) — Strategy Lab · Archive · 2026-05-31. Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.
