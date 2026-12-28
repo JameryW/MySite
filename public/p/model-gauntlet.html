@@ -3,35 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jamery Wang | QuantStrategyPrototypes</title>
-    <meta name="description" content="受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。" />
+    <title>Jamery Wang | ModelGauntlet</title>
+    <meta name="description" content="针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
-    <meta property="og:title" content="Jamery Wang | QuantStrategyPrototypes" />
-    <meta property="og:description" content="受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。" />
+    <meta property="og:title" content="Jamery Wang | ModelGauntlet" />
+    <meta property="og:description" content="针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。" />
     <meta property="og:type" content="article" />
-    <link rel="canonical" href="https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes" />
-    <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes" />
-    <link rel="alternate" hreflang="en" href="https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes&amp;lang=en" />
-    <link rel="alternate" hreflang="x-default" href="https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes" />
+    <link rel="canonical" href="https://www.jameryw.dev/project.html?slug=model-gauntlet" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/project.html?slug=model-gauntlet" />
+    <link rel="alternate" hreflang="en" href="https://www.jameryw.dev/project.html?slug=model-gauntlet&amp;lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://www.jameryw.dev/project.html?slug=model-gauntlet" />
     <link rel="alternate" type="application/rss+xml" title="Jamery Wang — Essays" href="./feed.xml" />
-    <meta property="og:url" content="https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes" />
+    <meta property="og:url" content="https://www.jameryw.dev/project.html?slug=model-gauntlet" />
     <meta property="og:site_name" content="Jamery Wang" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:image" content="https://www.jameryw.dev/og/project-quant-strategy-prototypes.jpg" />
+    <meta property="og:image" content="https://www.jameryw.dev/og/project-model-gauntlet.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jamery Wang | QuantStrategyPrototypes" />
+    <meta property="og:image:alt" content="Jamery Wang | ModelGauntlet" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@JameryWang" />
     <meta name="twitter:creator" content="@JameryWang" />
-    <meta name="twitter:image" content="https://www.jameryw.dev/og/project-quant-strategy-prototypes.jpg" />
-    <meta name="twitter:image:alt" content="Jamery Wang | QuantStrategyPrototypes" />
-    <meta name="twitter:title" content="Jamery Wang | QuantStrategyPrototypes" />
-    <meta name="twitter:description" content="受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。" />
+    <meta name="twitter:image" content="https://www.jameryw.dev/og/project-model-gauntlet.jpg" />
+    <meta name="twitter:image:alt" content="Jamery Wang | ModelGauntlet" />
+    <meta name="twitter:title" content="Jamery Wang | ModelGauntlet" />
+    <meta name="twitter:description" content="针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。" />
     <meta name="theme-color" content="#070b12" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yZaHdyosb50gv0P/kkM/t/eQ2NQTVs2sLCZenzcMU7s=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f5f1e9")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -41,31 +41,31 @@
     <meta name="apple-mobile-web-app-title" content="Jamery Wang">
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
-    <link rel="stylesheet" href="./styles.css?v=213" />
-    <link rel="preload" href="./data.js?v=72" as="script" />
-    <link rel="preload" href="./app.js?v=151" as="script" />
+    <link rel="stylesheet" href="./styles.css?v=214" />
+    <link rel="preload" href="./data.js?v=73" as="script" />
+    <link rel="preload" href="./app.js?v=152" as="script" />
     <script type="application/ld+json" data-seo-jsonld>
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "CreativeWork",
-      "@id": "https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes#work",
-      "name": "QuantStrategyPrototypes",
-      "headline": "Quantitative Strategy Prototypes from Paper Research",
-      "description": "受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。",
-      "image": "https://www.jameryw.dev/og/project-quant-strategy-prototypes.jpg",
-      "url": "https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes",
+      "@id": "https://www.jameryw.dev/project.html?slug=model-gauntlet#work",
+      "name": "ModelGauntlet",
+      "headline": "A Local Model Arena with Reproducible Evidence",
+      "description": "针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。",
+      "image": "https://www.jameryw.dev/og/project-model-gauntlet.jpg",
+      "url": "https://www.jameryw.dev/project.html?slug=model-gauntlet",
       "author": {
         "@type": "Person",
         "@id": "https://www.jameryw.dev/#person",
         "name": "Jamery Wang",
         "url": "https://www.jameryw.dev/"
       },
-      "keywords": "Python, Backtest, arXiv Research, CI/CD, Strategy Prototyping",
-      "about": "Strategy Lab",
-      "datePublished": "2026-05-31",
-      "dateModified": "2026-06-26",
+      "keywords": "Python, Ollama, YAML, LM Studio, Evaluation",
+      "about": "Model Eval",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-12-20",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Jamery Wang",
@@ -91,8 +91,8 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "QuantStrategyPrototypes",
-          "item": "https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes"
+          "name": "ModelGauntlet",
+          "item": "https://www.jameryw.dev/project.html?slug=model-gauntlet"
         }
       ]
     }
@@ -179,16 +179,16 @@
         <nav class="detail-breadcrumb" aria-label="面包屑导航">
           <a href="./index.html"><span data-lang-zh>首页</span><span data-lang-en>Home</span></a><span aria-hidden="true">/</span>
           <a href="./projects.html"><span data-lang-zh>项目</span><span data-lang-en>Projects</span></a><span aria-hidden="true">/</span>
-          <span aria-current="page">QuantStrategyPrototypes</span>
+          <span aria-current="page">ModelGauntlet</span>
         </nav>
-        <p class="eyebrow">Strategy Lab / Archive</p>
-        <h1 class="page-title is-long">Quant<wbr>Strategy<wbr>Prototypes<span>Quantitative Strategy Prototypes from Paper Research</span></h1>
-        <p class="page-lead"><span data-lang-zh>受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。</span><span data-lang-en>Ten arXiv-inspired quant strategy prototypes with a backtest engine, test suite, and CI pipeline.</span></p>
+        <p class="eyebrow">Model Eval / Active</p>
+        <h1 class="page-title is-medium">Model<wbr>Gauntlet<span>A Local Model Arena with Reproducible Evidence</span></h1>
+        <p class="page-lead"><span data-lang-zh>针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。</span><span data-lang-en>A unified evaluation arena for local models: 242 auto-graded cases across 37 categories, with one runner for filtering, repeats, caching, resume, and LLM judging; self-contained reports and a cross-run compare page use Wilson 95% CI and McNemar tests to make selection and regression evidence reviewable.</span></p>
         <p class="listing-hero-meta detail-hero-meta" aria-label="项目信号">
-          <span>Research / Builder</span>
-          <span><span data-lang-zh>更新 2026-06-26</span><span data-lang-en>Updated 2026-06-26</span></span>
+          <span>Architect / Builder</span>
+          <span><span data-lang-zh>更新 2026-12-20</span><span data-lang-en>Updated 2026-12-20</span></span>
         </p>
-        <div class="detail-stack"><span>Python</span><span>Backtest</span><span>arXiv Research</span><span>CI/CD</span><span>Strategy Prototyping</span></div>
+        <div class="detail-stack"><span>Python</span><span>Ollama</span><span>YAML</span><span>LM Studio</span><span>Evaluation</span></div>
         <div class="page-actions">
           <a class="button primary" href="https://github.com/jameryw?tab=repositories" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:-3px;margin-right:6px;" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span data-lang-zh>查看公开仓库</span><span data-lang-en>View public repos</span></a>
           <a class="button secondary" href="./projects.html"><span data-lang-zh>返回项目</span><span data-lang-en>Back to projects</span></a>
@@ -199,41 +199,46 @@
   <div class="build-track-grid">
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 01</p>
-      <h3><span data-lang-zh>10 个策略模块</span><span data-lang-en>10 strategy modules</span></h3>
-      <p><span data-lang-zh>Dual MA、Chan、VGRSI、Gap、Trend、MRP 等。</span><span data-lang-en>Dual MA, Chan, VGRSI, Gap, Trend, MRP, and more.</span></p>
+      <h3><span data-lang-zh>评测规模</span><span data-lang-en>Evaluation scale</span></h3>
+      <p><span data-lang-zh>242 个自动判分 case、37 个分类、39 个 YAML 文件，覆盖 chat /<wbr> math /<wbr> reasoning /<wbr> coding /<wbr> agent /<wbr> RAG 等场景与两组嵌入评测。</span><span data-lang-en>242 auto-graded cases across 37 categories in 39 YAML files — chat, math, reasoning, coding, agent, RAG, and two embedding suites.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 02</p>
-      <h3><span data-lang-zh>回测引擎</span><span data-lang-en>Backtest engine</span></h3>
-      <p><span data-lang-zh>含 metrics、portfolio 与 data_fetcher，支持港股和 A 股。</span><span data-lang-en>Metrics, portfolio, and data_fetcher for HK and A-share runs.</span></p>
+      <h3><span data-lang-zh>统一运行器</span><span data-lang-en>One runner</span></h3>
+      <p><span data-lang-zh>一套 CLI 完成筛选、重复采样、缓存、断点续跑与 LLM 评审；每次运行写入 schema 2 的 results.json 与可追溯 run_meta。</span><span data-lang-en>A single CLI handles filtering, repeat sampling, caching, resume, and LLM judging; each run writes schema-2 results.json with traceable run_meta.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 03</p>
-      <h3><span data-lang-zh>测试与 CI</span><span data-lang-en>Tests &amp; CI</span></h3>
-      <p><span data-lang-zh>186 个用例、约 91% 覆盖率；GitHub Actions 跟踪套件通过率约 60%。</span><span data-lang-en>186 tests at ~91% coverage; GitHub Actions tracks a ~60% pass rate.</span></p>
+      <h3><span data-lang-zh>统计对比</span><span data-lang-en>Statistical comparison</span></h3>
+      <p><span data-lang-zh>单次运行生成自包含 HTML 报告，多次运行生成统一对比页，带 Wilson 95% CI 与 McNemar 检验，另可生成逐题稳定性报告。</span><span data-lang-en>Self-contained HTML reports for one run and a unified compare page across runs with Wilson 95% CI and McNemar tests, plus a per-case stability report for repeats.</span></p>
     </article>
     <article class="track-card">
       <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 04</p>
-      <h3><span data-lang-zh>批量报告</span><span data-lang-en>Batch reports</span></h3>
-      <p><span data-lang-zh>按策略分组配置，按日期归档，支持参数化批量回测。</span><span data-lang-en>Strategy-grouped configs and date-archived reports for parameterized runs.</span></p>
+      <h3><span data-lang-zh>工作流与多模态</span><span data-lang-en>Workflow &amp; multimodal</span></h3>
+      <p><span data-lang-zh>按 AwesomeWorkflows 契约做六维工作流评测，另有流式 TTFT 基准、TTS <wbr>→ faster-whisper 语音闭环与生成类人工 rubric。</span><span data-lang-en>Six-dimension workflow evaluation from AwesomeWorkflows contracts, a streaming TTFT benchmark, a TTS <wbr>→ faster-whisper speech loop, and manual rubrics for generative models.</span></p>
+    </article>
+    <article class="track-card">
+      <p class="stack-label"><span data-lang-zh>要点</span><span data-lang-en>Point</span> 05</p>
+      <h3><span data-lang-zh>可复现治理</span><span data-lang-en>Reproducible governance</span></h3>
+      <p><span data-lang-zh>结果自洽性校验、运行索引、claims ledger 与 CI 门禁；Ubuntu + Windows 双平台跑 pytest /<wbr> ruff /<wbr> cases /<wbr> results /<wbr> 工作流工具。</span><span data-lang-en>Results consistency checks, run indexing, a claims ledger, and CI gates across Ubuntu and Windows for pytest, ruff, cases, results, and workflow tooling.</span></p>
     </article>
   </div>
 </section>
 <section class="section">
   <div class="section-head"><h2><span data-lang-zh>相关随笔</span><span data-lang-en>Related essays</span></h2></div>
   <div class="build-track-grid related-track-grid">
-    <a class="track-card related-card related-note-card" href="./note.html?slug=why-agents-matter">
-      <p class="stack-label">N1 / Agents</p>
-      <h3><span data-lang-zh>为什么 Agent 重要</span><span data-lang-en>Why Agents Matter</span></h3>
-      <p><span data-lang-zh>我更关心连续执行、记忆和工具协作，而不是单轮问答的漂亮程度。</span><span data-lang-en>I care more about continuous execution, memory, and tool collaboration than about polished single-turn answers.</span></p>
+    <a class="track-card related-card related-note-card" href="./note.html?slug=quantity-to-quality">
+      <p class="stack-label">N8 / Alpha</p>
+      <h3><span data-lang-zh>量变引起质变</span><span data-lang-en>Quantity Becomes Quality</span></h3>
+      <p><span data-lang-zh>持续高质量的数据产生高质量的策略，高质量策略催生新的 alpha。这是一个自增强的飞轮，不是线性积累。</span><span data-lang-en>Sustained high-quality data produces high-quality strategies, and high-quality strategies spawn new alpha. It&#39;s a self-reinforcing flywheel, not linear accumulation.</span></p>
       <div class="card-actions">
         <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
       </div>
     </a>
-    <a class="track-card related-card related-note-card" href="./note.html?slug=prototype-first">
-      <p class="stack-label">N2 / Build</p>
-      <h3><span data-lang-zh>先做原型</span><span data-lang-en>Prototype First</span></h3>
-      <p><span data-lang-zh>先跑起来，再暴露真正的问题。很多判断只有在界面和脚本一起工作时才成立。</span><span data-lang-en>Get it running first, then let the real problems surface. Many judgments only hold once the interface and the scripts work together.</span></p>
+    <a class="track-card related-card related-note-card" href="./note.html?slug=evolve-in-loop">
+      <p class="stack-label">N7 / Loop</p>
+      <h3><span data-lang-zh>在loop中进化</span><span data-lang-en>Evolve In Loop</span></h3>
+      <p><span data-lang-zh>进化的本质不是一次性跃迁，而是无数次闭环反馈的累积。每一次 loop 都是一次校准：行动→反馈→调整→再行动。</span><span data-lang-en>Evolution isn&#39;t a one-time leap but the accumulation of countless closed feedback loops. Each loop is a calibration: act, feedback, adjust, act again.</span></p>
       <div class="card-actions">
         <span class="card-inline-link"><span data-lang-zh>阅读随笔</span><span data-lang-en>Read essay</span> <span aria-hidden="true">→</span></span>
       </div>
@@ -242,13 +247,13 @@
 </section>
 <section class="section">
   <div class="detail-pager">
-<a class="track-card related-card pager-card" href="./project.html?slug=real-quant-engine">
+<a class="track-card related-card pager-card" href="./project.html?slug=awesome-workflows">
   <p class="stack-label"><span class="pager-arrow" aria-hidden="true">←</span><span data-lang-zh>上一条</span><span data-lang-en>Previous</span></p>
-  <h3><span data-lang-zh>RealQuantEngine</span><span data-lang-en>RealQuantEngine</span></h3>
+  <h3><span data-lang-zh>AwesomeWorkflows</span><span data-lang-en>AwesomeWorkflows</span></h3>
 </a>
-<a class="track-card related-card pager-card" href="./project.html?slug=ultimate-coders">
+<a class="track-card related-card pager-card" href="./project.html?slug=dsh-hindsight-tuner">
   <p class="stack-label"><span data-lang-zh>下一条</span><span data-lang-en>Next</span><span class="pager-arrow" aria-hidden="true">→</span></p>
-  <h3><span data-lang-zh>UltimateAgents</span><span data-lang-en>UltimateAgents</span></h3>
+  <h3><span data-lang-zh>dsh-hindsight-tuner</span><span data-lang-en>dsh-hindsight-tuner</span></h3>
 </a>
   </div>
 </section>
@@ -280,9 +285,9 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data.js?v=72" defer fetchpriority="high"></script>
+    <script src="./data.js?v=73" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=151" defer fetchpriority="high"></script>
+    <script src="./app.js?v=152" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->

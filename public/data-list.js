@@ -97,22 +97,6 @@ window.siteData = {
       ]
     },
     {
-      "slug": "quant-strategy-prototypes",
-      "code": "D4",
-      "label": "Strategy Lab",
-      "title": "QuantStrategyPrototypes",
-      "summary": "受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。",
-      "summaryEn": "Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.",
-      "status": "Archive",
-      "stack": [
-        "Python",
-        "Backtest",
-        "arXiv Research",
-        "CI/CD",
-        "Strategy Prototyping"
-      ]
-    },
-    {
       "slug": "ultimate-coders",
       "code": "E5",
       "label": "Agent Runtime",
@@ -152,6 +136,40 @@ window.siteData = {
         "Claude Code",
         "GitHub Issues"
       ]
+    },
+    {
+      "slug": "model-gauntlet",
+      "code": "I9",
+      "label": "Model Eval",
+      "title": "ModelGauntlet",
+      "featured": false,
+      "summary": "本机模型统一评测场：242 个自动判分 case、37 个分类，统一运行器支持重复、缓存、续跑与 LLM 评审，并用 Wilson 区间和 McNemar 检验支撑选型与回归对比。",
+      "summaryEn": "A local model evaluation arena: 242 auto-graded cases across 37 categories, a unified runner with repeats, cache, resume, and LLM judging, plus Wilson intervals and McNemar tests for selection and regression comparisons.",
+      "status": "Active",
+      "stack": [
+        "Python",
+        "Ollama",
+        "YAML",
+        "LM Studio",
+        "Evaluation"
+      ]
+    },
+    {
+      "slug": "dsh-hindsight-tuner",
+      "code": "J10",
+      "label": "Agent Memory",
+      "title": "dsh-hindsight-tuner",
+      "featured": false,
+      "summary": "DeepSeek Harness 的 Hindsight 项目记忆插件：内置独立记忆引擎与 11 个原生 Agent 工具，按 token 预算治理注入，并提供可验证的诊断与调优。",
+      "summaryEn": "A Hindsight project-memory plugin for DeepSeek Harness: a standalone memory engine with 11 native agent tools, token-budgeted injection governance, and verifiable diagnostics and tuning.",
+      "status": "Active",
+      "stack": [
+        "DeepSeek Harness",
+        "Hindsight",
+        "JavaScript",
+        "Python",
+        "Plugin"
+      ]
     }
   ],
   "notes": [
@@ -172,7 +190,7 @@ window.siteData = {
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
-        "quant-strategy-prototypes"
+        "dsh-hindsight-tuner"
       ],
       "readMin": 1
     },
@@ -191,8 +209,7 @@ window.siteData = {
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
-        "real-quant-engine",
-        "quant-strategy-prototypes"
+        "real-quant-engine"
       ],
       "readMin": 1
     },
@@ -228,8 +245,7 @@ window.siteData = {
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
-        "real-quant-engine",
-        "quant-strategy-prototypes"
+        "real-quant-engine"
       ],
       "readMin": 1
     },
@@ -249,8 +265,7 @@ window.siteData = {
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
-        "real-quant-engine",
-        "quant-strategy-prototypes"
+        "real-quant-engine"
       ],
       "readMin": 1
     },
@@ -290,7 +305,8 @@ window.siteData = {
         "xhs-growth-agent",
         "quant-agent",
         "real-quant-engine",
-        "quant-strategy-prototypes"
+        "dsh-hindsight-tuner",
+        "model-gauntlet"
       ],
       "readMin": 1
     },
@@ -310,7 +326,7 @@ window.siteData = {
       "relatedProjects": [
         "quant-agent",
         "real-quant-engine",
-        "quant-strategy-prototypes"
+        "model-gauntlet"
       ],
       "readMin": 1
     },
@@ -407,7 +423,8 @@ window.siteData = {
       "relatedProjects": [
         "xhs-growth-agent",
         "quant-agent",
-        "ultimate-coders"
+        "ultimate-coders",
+        "dsh-hindsight-tuner"
       ],
       "readMin": 1
     }

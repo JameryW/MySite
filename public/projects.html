@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects — AI Agent, Kernel Runtime & Quant Systems | Jamery Wang</title>
-    <meta name="description" content="Jamery Wang 的项目：多平台多渠道增长 OS Personal Growth OS、通用智能体运行时 UltimateAgents、量化引擎与策略原型、工作流交付。每个项目含角色、技术栈与关键输出；部分条目提供公开演示。" />
+    <title>Projects — AI Agent, Memory, Model Eval & Quant | Jamery Wang</title>
+    <meta name="description" content="Jamery Wang 的 AI / Agent 项目：多平台多渠道增长 OS Personal Growth OS、Agent 记忆插件 dsh-hindsight-tuner、本机模型评测 ModelGauntlet、通用智能体运行时 UltimateAgents、量化 Agent 与执行引擎，以及复用型交付工作流。每个项目含角色、技术栈与关键输出；部分条目提供公开演示。" />
     <meta name="author" content="Jamery Wang" />
     <link rel="icon" type="image/svg+xml" href="./favicon-v2.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
-    <meta property="og:title" content="Projects — AI Agent, Kernel Runtime & Quant Systems | Jamery Wang" />
-    <meta property="og:description" content="Projects: growth agents, agent runtimes, quant engines, and reusable delivery workflows." />
+    <meta property="og:title" content="Projects — AI Agent, Memory, Model Eval & Quant | Jamery Wang" />
+    <meta property="og:description" content="AI and agent projects: a multi-platform growth OS, agent memory plugin, local model evaluation, agent runtimes, quant, and reusable delivery workflows." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://www.jameryw.dev/projects.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.jameryw.dev/projects.html" />
@@ -23,15 +23,15 @@
     <meta property="og:image" content="https://www.jameryw.dev/og/projects.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Projects — AI Agent, Kernel Runtime & Quant Systems | Jamery Wang" />
+    <meta property="og:image:alt" content="Projects — AI Agent, Memory, Model Eval & Quant | Jamery Wang" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@JameryWang" />
     <meta name="twitter:creator" content="@JameryWang" />
     <meta name="twitter:image" content="https://www.jameryw.dev/og/projects.jpg" />
-    <meta name="twitter:image:alt" content="Projects — AI Agent, Kernel Runtime & Quant Systems | Jamery Wang" />
-    <meta name="twitter:title" content="Projects — AI Agent, Kernel Runtime & Quant Systems | Jamery Wang" />
-    <meta name="twitter:description" content="Projects: growth agents, agent runtimes, quant engines, and reusable delivery workflows." />
+    <meta name="twitter:image:alt" content="Projects — AI Agent, Memory, Model Eval & Quant | Jamery Wang" />
+    <meta name="twitter:title" content="Projects — AI Agent, Memory, Model Eval & Quant | Jamery Wang" />
+    <meta name="twitter:description" content="AI and agent projects: a multi-platform growth OS, agent memory plugin, local model evaluation, agent runtimes, quant, and reusable delivery workflows." />
     <meta name="theme-color" content="#070b12" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yZaHdyosb50gv0P/kkM/t/eQ2NQTVs2sLCZenzcMU7s=' https://stats.jameryw.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.jameryw.dev;" />
     <script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f5f1e9")}}catch(e){}try{var Q=new URLSearchParams(location.search).get("lang");var L=(Q==="en"||Q==="zh")?Q:(localStorage.getItem("site-lang")||localStorage.getItem("notes-lang"));if(L==="en"||L==="zh"){document.documentElement.setAttribute("data-lang",L);document.documentElement.lang=L==="en"?"en":"zh-CN";if(Q==="en"||Q==="zh"){localStorage.setItem("site-lang",Q)}}}catch(e){}setTimeout(function(){var el=document.querySelector(".page-loader");if(el&&!el.classList.contains("loaded"))el.classList.add("is-slow")},480);setTimeout(function(){var el=document.querySelector(".page-loader");if(el)el.classList.add("loaded")},2400);</script>
@@ -41,9 +41,9 @@
     <meta name="apple-mobile-web-app-title" content="Jamery Wang">
     <link rel="preconnect" href="https://stats.jameryw.dev" />
     <link rel="dns-prefetch" href="https://github.com" />
-    <link rel="stylesheet" href="./styles.css?v=213" />
-    <link rel="preload" href="./data-list.js?v=29" as="script" />
-    <link rel="preload" href="./app.js?v=151" as="script" />
+    <link rel="stylesheet" href="./styles.css?v=214" />
+    <link rel="preload" href="./data-list.js?v=30" as="script" />
+    <link rel="preload" href="./app.js?v=152" as="script" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,11 +159,11 @@
           <p class="eyebrow" data-i18n="projects.eyebrow"><span data-lang-zh>Portfolio / Active Builds</span><span data-lang-en>Portfolio / Active Builds</span></p>
           <h1 class="page-title">
             <span class="page-title-main" data-i18n="nav.projects"><span data-lang-zh>项目</span><span data-lang-en>Projects</span></span>
-            <span data-i18n="projects.titleSub"><span data-lang-zh>Multi-Channel · Agent · Kernel · Quant</span><span data-lang-en>Multi-Channel · Agent · Kernel · Quant</span></span>
+            <span data-i18n="projects.titleSub"><span data-lang-zh>Multi-Channel · Agent · Memory · Eval</span><span data-lang-en>Multi-Channel · Agent · Memory · Eval</span></span>
           </h1>
-          <p class="page-lead" data-i18n="projects.lead"><span data-lang-zh>多平台多渠道增长 OS、智能体运行时、量化引擎，以及复用型交付工作流。</span><span data-lang-en>A multi-platform, multi-channel growth OS, agent runtimes, quant engines, and reusable delivery workflows.</span></p>
+          <p class="page-lead" data-i18n="projects.lead"><span data-lang-zh>多平台多渠道增长 OS、Agent 记忆与运行时、本机模型评测，以及量化与复用型交付工作流。</span><span data-lang-en>A multi-platform, multi-channel growth OS, agent memory and runtimes, local model evaluation, quant, and reusable delivery workflows.</span></p>
           <p class="listing-hero-meta">
-            <span><strong data-project-count>6</strong> <span data-i18n="projects.indexed"><span data-lang-zh>个项目</span><span data-lang-en>projects indexed</span></span></span>
+            <span><strong data-project-count>7</strong> <span data-i18n="projects.indexed"><span data-lang-zh>个项目</span><span data-lang-en>projects indexed</span></span></span>
           </p>
           <div class="page-actions">
             <a
@@ -228,21 +228,6 @@
                 <span class="card-inline-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <a class="repo-card project-entry-card" href="./project.html?slug=quant-strategy-prototypes">
-              <span class="project-entry-code" aria-hidden="true">D4</span>
-              <div class="project-entry-head">
-                <p class="stack-label">Strategy Lab</p>
-              </div>
-              <h3>Quant<wbr>Strategy<wbr>Prototypes</h3>
-              <p><span data-lang-zh>受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。</span><span data-lang-en>Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.</span></p>
-              <div class="project-entry-meta">
-                <span class="project-entry-status"><span class="card-status-dot archive" aria-hidden="true"></span>Archive</span>
-                <div class="card-tags"><span>Python</span><span>Backtest</span><span>arXiv Research</span></div>
-              </div>
-              <div class="card-actions">
-                <span class="card-inline-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
             <a class="repo-card project-entry-card" href="./project.html?slug=ultimate-coders">
               <span class="project-entry-code" aria-hidden="true">E5</span>
               <div class="project-entry-head">
@@ -269,6 +254,36 @@
               <div class="project-entry-meta">
                 <span class="project-entry-status"><span class="card-status-dot dev" aria-hidden="true"></span>Lab</span>
                 <div class="card-tags"><span>Agent Skills</span><span>Trellis</span><span>Codex</span></div>
+              </div>
+              <div class="card-actions">
+                <span class="card-inline-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="repo-card project-entry-card" href="./project.html?slug=model-gauntlet">
+              <span class="project-entry-code" aria-hidden="true">I9</span>
+              <div class="project-entry-head">
+                <p class="stack-label">Model Eval</p>
+              </div>
+              <h3>Model<wbr>Gauntlet</h3>
+              <p><span data-lang-zh>本机模型统一评测场：242 个自动判分 case、37 个分类，统一运行器支持重复、缓存、续跑与 LLM 评审，并用 Wilson 区间和 McNemar 检验支撑选型与回归对比。</span><span data-lang-en>A local model evaluation arena: 242 auto-graded cases across 37 categories, a unified runner with repeats, cache, resume, and LLM judging, plus Wilson intervals and McNemar tests for selection and regression comparisons.</span></p>
+              <div class="project-entry-meta">
+                <span class="project-entry-status"><span class="card-status-dot live" aria-hidden="true"></span>Active</span>
+                <div class="card-tags"><span>Python</span><span>Ollama</span><span>YAML</span></div>
+              </div>
+              <div class="card-actions">
+                <span class="card-inline-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="repo-card project-entry-card" href="./project.html?slug=dsh-hindsight-tuner">
+              <span class="project-entry-code" aria-hidden="true">J10</span>
+              <div class="project-entry-head">
+                <p class="stack-label">Agent Memory</p>
+              </div>
+              <h3>dsh-hindsight-tuner</h3>
+              <p><span data-lang-zh>DeepSeek Harness 的 Hindsight 项目记忆插件：内置独立记忆引擎与 11 个原生 Agent 工具，按 token 预算治理注入，并提供可验证的诊断与调优。</span><span data-lang-en>A Hindsight project-memory plugin for DeepSeek Harness: a standalone memory engine with 11 native agent tools, token-budgeted injection governance, and verifiable diagnostics and tuning.</span></p>
+              <div class="project-entry-meta">
+                <span class="project-entry-status"><span class="card-status-dot live" aria-hidden="true"></span>Active</span>
+                <div class="card-tags"><span>DeepSeek Harness</span><span>Hindsight</span><span>JavaScript</span></div>
               </div>
               <div class="card-actions">
                 <span class="card-inline-link"><span data-lang-zh>查看详情</span><span data-lang-en>Open detail</span> <span aria-hidden="true">→</span></span>
@@ -304,9 +319,9 @@
       <span data-i18n="cta.top"><span data-lang-zh>顶部</span><span data-lang-en>Top</span></span>
     </button>
 
-    <script src="./data-list.js?v=29" defer fetchpriority="high"></script>
+    <script src="./data-list.js?v=30" defer fetchpriority="high"></script>
     <script src="./umami-config.js" defer></script>
-    <script src="./app.js?v=151" defer fetchpriority="high"></script>
+    <script src="./app.js?v=152" defer fetchpriority="high"></script>
     <script src="./boot-guard.js?v=5" defer></script>
 
     <!-- Command Palette -->

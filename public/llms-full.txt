@@ -125,38 +125,6 @@ Outputs:
 - Futu broker adapter
 - Trading toolchain
 
-### QuantStrategyPrototypes (D4 / Strategy Lab)
-
-URL: https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
-Status: Archive · Timeframe: 2026 · Role: Research / Builder
-Published: 2026-05-31 · Updated: 2026-06-26
-Stack: Python, Backtest, arXiv Research, CI/CD, Strategy Prototyping
-
-Summary: 受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。
-Summary (EN): Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.
-
-Overview: 受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。
-
-Overview (EN): Ten arXiv-inspired quant strategy prototypes with a backtest engine, test suite, and CI pipeline.
-
-Highlights:
-- 10 个策略模块：Dual MA、Chan、VGRSI、Gap、Trend、MRP 等。
-- 回测引擎：含 metrics、portfolio 与 data_fetcher，支持港股和 A 股。
-- 测试与 CI：186 个用例、约 91% 覆盖率；GitHub Actions 跟踪套件通过率约 60%。
-- 批量报告：按策略分组配置，按日期归档，支持参数化批量回测。
-
-Highlights (EN):
-- 10 strategy modules: Dual MA, Chan, VGRSI, Gap, Trend, MRP, and more.
-- Backtest engine: metrics, portfolio, and data_fetcher for HK and A-share runs.
-- Tests & CI: 186 tests at ~91% coverage; GitHub Actions tracks a ~60% pass rate.
-- Batch reports: strategy-grouped configs and date-archived reports for parameterized runs.
-
-Outputs:
-- Strategy modules
-- Backtest engine
-- CI test suite
-- Batch backtest reports
-
 ### UltimateAgents (E5 / Agent Runtime)
 
 URL: https://www.jameryw.dev/project.html?slug=ultimate-coders
@@ -229,6 +197,76 @@ Outputs:
 - Trellis integration
 - Issue tracker fallback
 
+### ModelGauntlet (I9 / Model Eval)
+
+URL: https://www.jameryw.dev/project.html?slug=model-gauntlet
+Status: Active · Timeframe: 2026-09–now · Role: Architect / Builder
+Published: 2026-09-12 · Updated: 2026-12-20
+Stack: Python, Ollama, YAML, LM Studio, Evaluation
+
+Summary: 本机模型统一评测场：242 个自动判分 case、37 个分类，统一运行器支持重复、缓存、续跑与 LLM 评审，并用 Wilson 区间和 McNemar 检验支撑选型与回归对比。
+Summary (EN): A local model evaluation arena: 242 auto-graded cases across 37 categories, a unified runner with repeats, cache, resume, and LLM judging, plus Wilson intervals and McNemar tests for selection and regression comparisons.
+
+Overview: 针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。
+
+Overview (EN): A unified evaluation arena for local models: 242 auto-graded cases across 37 categories, with one runner for filtering, repeats, caching, resume, and LLM judging; self-contained reports and a cross-run compare page use Wilson 95% CI and McNemar tests to make selection and regression evidence reviewable.
+
+Highlights:
+- 评测规模：242 个自动判分 case、37 个分类、39 个 YAML 文件，覆盖 chat / math / reasoning / coding / agent / RAG 等场景与两组嵌入评测。
+- 统一运行器：一套 CLI 完成筛选、重复采样、缓存、断点续跑与 LLM 评审；每次运行写入 schema 2 的 results.json 与可追溯 run_meta。
+- 统计对比：单次运行生成自包含 HTML 报告，多次运行生成统一对比页，带 Wilson 95% CI 与 McNemar 检验，另可生成逐题稳定性报告。
+- 工作流与多模态：按 AwesomeWorkflows 契约做六维工作流评测，另有流式 TTFT 基准、TTS → faster-whisper 语音闭环与生成类人工 rubric。
+- 可复现治理：结果自洽性校验、运行索引、claims ledger 与 CI 门禁；Ubuntu + Windows 双平台跑 pytest / ruff / cases / results / 工作流工具。
+
+Highlights (EN):
+- Evaluation scale: 242 auto-graded cases across 37 categories in 39 YAML files — chat, math, reasoning, coding, agent, RAG, and two embedding suites.
+- One runner: a single CLI handles filtering, repeat sampling, caching, resume, and LLM judging; each run writes schema-2 results.json with traceable run_meta.
+- Statistical comparison: self-contained HTML reports for one run and a unified compare page across runs with Wilson 95% CI and McNemar tests, plus a per-case stability report for repeats.
+- Workflow & multimodal: six-dimension workflow evaluation from AwesomeWorkflows contracts, a streaming TTFT benchmark, a TTS → faster-whisper speech loop, and manual rubrics for generative models.
+- Reproducible governance: results consistency checks, run indexing, a claims ledger, and CI gates across Ubuntu and Windows for pytest, ruff, cases, results, and workflow tooling.
+
+Outputs:
+- 242 auto-graded cases
+- 37 evaluation categories
+- Schema-2 runner
+- Wilson CI + McNemar compare
+- Workflow & multimodal evals
+
+### dsh-hindsight-tuner (J10 / Agent Memory)
+
+URL: https://www.jameryw.dev/project.html?slug=dsh-hindsight-tuner
+Status: Active · Timeframe: 2026-11–now · Role: Architect / Builder
+Published: 2026-11-14 · Updated: 2026-12-28
+Stack: DeepSeek Harness, Hindsight, JavaScript, Python, Plugin
+
+Summary: DeepSeek Harness 的 Hindsight 项目记忆插件：内置独立记忆引擎与 11 个原生 Agent 工具，按 token 预算治理注入，并提供可验证的诊断与调优。
+Summary (EN): A Hindsight project-memory plugin for DeepSeek Harness: a standalone memory engine with 11 native agent tools, token-budgeted injection governance, and verifiable diagnostics and tuning.
+
+Overview: DeepSeek Harness 的 Hindsight 项目记忆引擎与治理层：单插件即可直连 Hindsight v1 HTTP API，在回合进入时注入 pages / recall / reflect 上下文；注入前以硬性 token 预算做结构化裁剪、注水分配与去重，并用可验证的诊断说明记忆为何出现或缺失。
+
+Overview (EN): A Hindsight project-memory engine and governance layer for DeepSeek Harness: one plugin drives the Hindsight v1 HTTP API directly and injects pages, recall, or reflect context on turn entry; before injection, a hard token budget enforces structure-aware trimming, water-filling, and duplicate skipping, while diagnostics explain why memory did or didn't appear.
+
+Highlights:
+- 预算治理：作为最外层 pre-step 监听器统一执行每回合注入上限；按段落、代码围栏与列表项结构化裁剪，用注水式分配把预算留给更相关的记忆，并跳过重复召回。
+- 独立记忆引擎：不依赖外部 bundle，单插件即可直连 Hindsight v1 HTTP API；通过 pages / recall / reflect 注入回合上下文，并注册 11 个原生 Agent 工具。
+- 可验证诊断：区分无 token、服务离线、bank 未初始化与其它 hook 抢预算；报告每回合注入 token、节省量与配置来源，status --json 与诊断工具共享同一份数据。
+- 证据门控的配置调优：首次会话补齐共享配置，已有值优先，写入前自动备份；/hindsight tune 与 revert 只改插件添加的键，Agent 侧写入默认关闭。
+- 可复现的证据链：A/B 评测、可选 utility / hierarchy 记忆视图、决策轨迹到结果回收与冻结 bank 指纹；配套测试和离线自检让记忆治理的效果可被检验。
+
+Highlights (EN):
+- Budget governance: as the outermost pre-step listener it enforces one shared per-turn injection ceiling; structure-aware trimming cuts at paragraphs, fences, and list items, water-filling keeps the budget on the most relevant memories, and duplicate recalls are skipped.
+- Standalone memory engine: one plugin drives the Hindsight v1 HTTP API directly with no external bundle; it injects pages, recall, or reflect context on turn entry and registers 11 native agent tools.
+- Verifiable diagnostics: distinguishes no token, server down, an unseeded bank, and another hook wrapping the budget; per-turn injected tokens, savings, and config provenance come from the same data as status --json.
+- Evidence-gated tuning: fills the shared profile on first session with existing values winning, backs up before writing, and lets /hindsight tune and revert touch only keys the plugin added; agent-side writes stay off by default.
+- Reproducible evidence: A/B evaluation, optional utility / hierarchy memory views, decision-trace to outcome capture, and frozen bank fingerprints, backed by tests and an offline harness check.
+
+Outputs:
+- Per-turn token budget
+- Standalone Hindsight engine
+- 11 native agent tools
+- Verifiable diagnostics
+- A/B evidence harness
+
 ## Essays
 
 ### N1 / Agents — 为什么 Agent 重要
@@ -263,7 +301,7 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
+- dsh-hindsight-tuner — https://www.jameryw.dev/project.html?slug=dsh-hindsight-tuner
 
 ### N2 / Build — 先做原型
 
@@ -297,7 +335,6 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
 
 ### N3 / Interface — 界面即信号
 
@@ -362,7 +399,6 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
 
 ### N5 / Philosophy — 公开构建
 
@@ -396,7 +432,6 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
 
 ### N6 / Org — 生产力与生产关系
 
@@ -462,7 +497,8 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
+- dsh-hindsight-tuner — https://www.jameryw.dev/project.html?slug=dsh-hindsight-tuner
+- ModelGauntlet — https://www.jameryw.dev/project.html?slug=model-gauntlet
 
 ### N8 / Alpha — 量变引起质变
 
@@ -495,7 +531,7 @@ Lens: Alpha isn't discovered in a single insight — it emerges from a compoundi
 Related projects:
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - RealQuantEngine — https://www.jameryw.dev/project.html?slug=real-quant-engine
-- QuantStrategyPrototypes — https://www.jameryw.dev/project.html?slug=quant-strategy-prototypes
+- ModelGauntlet — https://www.jameryw.dev/project.html?slug=model-gauntlet
 
 ### N9 / Judgment — 知识贬值，经验升值
 
@@ -662,3 +698,4 @@ Related projects:
 - Personal Growth OS — https://www.jameryw.dev/project.html?slug=xhs-growth-agent
 - QuantAgent — https://www.jameryw.dev/project.html?slug=quant-agent
 - UltimateAgents — https://www.jameryw.dev/project.html?slug=ultimate-coders
+- dsh-hindsight-tuner — https://www.jameryw.dev/project.html?slug=dsh-hindsight-tuner

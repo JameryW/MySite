@@ -146,41 +146,6 @@ window.siteData = {
       relatedNotes: ["why-agents-matter", "prototype-first"]
     },
     {
-      slug: "quant-strategy-prototypes",
-      date: "2026-05-31",
-      updated: "2026-06-26",
-      code: "D4",
-      label: "Strategy Lab",
-      title: "QuantStrategyPrototypes",
-      summary: "受 arXiv 量化研究启发的策略原型集合 — 含回测引擎、10 个策略模块与测试套件。已归档，策略面并入 RealQuantEngine。",
-      summaryEn: "Quant strategy prototypes inspired by arXiv research — backtest engine, 10 strategy modules, and a tracked test suite. Archived; strategy surface folded into RealQuantEngine.",
-      href: "https://github.com/JameryW/QuantStrategyPrototypes",
-      sourcePrivate: true,
-      status: "Archive",
-      stack: ["Python", "Backtest", "arXiv Research", "CI/CD", "Strategy Prototyping"],
-      timeframe: "2026",
-      role: "Research / Builder",
-      detailTitle: "Quantitative Strategy Prototypes from Paper Research",
-      overview:
-        "受 arXiv 研究启发的 10 个量化策略原型，配套回测引擎、测试套件与 CI 流程。",
-      overviewEn:
-        "Ten arXiv-inspired quant strategy prototypes with a backtest engine, test suite, and CI pipeline.",
-      highlights: [
-        "10 个策略模块：Dual MA、Chan、VGRSI、Gap、Trend、MRP 等。",
-        "回测引擎：含 metrics、portfolio 与 data_fetcher，支持港股和 A 股。",
-        "测试与 CI：186 个用例、约 91% 覆盖率；GitHub Actions 跟踪套件通过率约 60%。",
-        "批量报告：按策略分组配置，按日期归档，支持参数化批量回测。"
-      ],
-      highlightsEn: [
-        "10 strategy modules: Dual MA, Chan, VGRSI, Gap, Trend, MRP, and more.",
-        "Backtest engine: metrics, portfolio, and data_fetcher for HK and A-share runs.",
-        "Tests & CI: 186 tests at ~91% coverage; GitHub Actions tracks a ~60% pass rate.",
-        "Batch reports: strategy-grouped configs and date-archived reports for parameterized runs."
-      ],
-      outputs: ["Strategy modules", "Backtest engine", "CI test suite", "Batch backtest reports"],
-      relatedNotes: ["why-agents-matter", "prototype-first"]
-    },
-    {
       slug: "ultimate-coders",
       date: "2026-06-11",
       updated: "2026-12-27",
@@ -259,6 +224,81 @@ window.siteData = {
       ],
       outputs: ["Delivery chain", "Multi-platform skills", "Matt Pocock skill set", "Trellis integration", "Issue tracker fallback"],
       relatedNotes: ["skills-devoured-tools-fortified", "evolve-in-loop"]
+    },
+    {
+      slug: "model-gauntlet",
+      date: "2026-09-12",
+      updated: "2026-12-20",
+      code: "I9",
+      label: "Model Eval",
+      title: "ModelGauntlet",
+      featured: false,
+      summary: "本机模型统一评测场：242 个自动判分 case、37 个分类，统一运行器支持重复、缓存、续跑与 LLM 评审，并用 Wilson 区间和 McNemar 检验支撑选型与回归对比。",
+      summaryEn: "A local model evaluation arena: 242 auto-graded cases across 37 categories, a unified runner with repeats, cache, resume, and LLM judging, plus Wilson intervals and McNemar tests for selection and regression comparisons.",
+      href: "https://github.com/JameryW/ModelGauntlet",
+      sourcePrivate: true,
+      status: "Active",
+      stack: ["Python", "Ollama", "YAML", "LM Studio", "Evaluation"],
+      timeframe: "2026-09–now",
+      role: "Architect / Builder",
+      detailTitle: "A Local Model Arena with Reproducible Evidence",
+      overview:
+        "针对本机模型生态的统一评测场：242 个自动判分 case、37 个分类，统一运行器支持筛选、重复、缓存、续跑与 LLM 评审；单次报告与多次对比页用 Wilson 95% CI 和 McNemar 检验，把选型与回归变成可复核的证据。",
+      overviewEn:
+        "A unified evaluation arena for local models: 242 auto-graded cases across 37 categories, with one runner for filtering, repeats, caching, resume, and LLM judging; self-contained reports and a cross-run compare page use Wilson 95% CI and McNemar tests to make selection and regression evidence reviewable.",
+      highlights: [
+        "评测规模：242 个自动判分 case、37 个分类、39 个 YAML 文件，覆盖 chat / math / reasoning / coding / agent / RAG 等场景与两组嵌入评测。",
+        "统一运行器：一套 CLI 完成筛选、重复采样、缓存、断点续跑与 LLM 评审；每次运行写入 schema 2 的 results.json 与可追溯 run_meta。",
+        "统计对比：单次运行生成自包含 HTML 报告，多次运行生成统一对比页，带 Wilson 95% CI 与 McNemar 检验，另可生成逐题稳定性报告。",
+        "工作流与多模态：按 AwesomeWorkflows 契约做六维工作流评测，另有流式 TTFT 基准、TTS → faster-whisper 语音闭环与生成类人工 rubric。",
+        "可复现治理：结果自洽性校验、运行索引、claims ledger 与 CI 门禁；Ubuntu + Windows 双平台跑 pytest / ruff / cases / results / 工作流工具。"
+      ],
+      highlightsEn: [
+        "Evaluation scale: 242 auto-graded cases across 37 categories in 39 YAML files — chat, math, reasoning, coding, agent, RAG, and two embedding suites.",
+        "One runner: a single CLI handles filtering, repeat sampling, caching, resume, and LLM judging; each run writes schema-2 results.json with traceable run_meta.",
+        "Statistical comparison: self-contained HTML reports for one run and a unified compare page across runs with Wilson 95% CI and McNemar tests, plus a per-case stability report for repeats.",
+        "Workflow & multimodal: six-dimension workflow evaluation from AwesomeWorkflows contracts, a streaming TTFT benchmark, a TTS → faster-whisper speech loop, and manual rubrics for generative models.",
+        "Reproducible governance: results consistency checks, run indexing, a claims ledger, and CI gates across Ubuntu and Windows for pytest, ruff, cases, results, and workflow tooling."
+      ],
+      outputs: ["242 auto-graded cases", "37 evaluation categories", "Schema-2 runner", "Wilson CI + McNemar compare", "Workflow & multimodal evals"],
+      relatedNotes: ["quantity-to-quality", "evolve-in-loop"]
+    },
+    {
+      slug: "dsh-hindsight-tuner",
+      date: "2026-11-14",
+      updated: "2026-12-28",
+      code: "J10",
+      label: "Agent Memory",
+      title: "dsh-hindsight-tuner",
+      featured: false,
+      summary: "DeepSeek Harness 的 Hindsight 项目记忆插件：内置独立记忆引擎与 11 个原生 Agent 工具，按 token 预算治理注入，并提供可验证的诊断与调优。",
+      summaryEn: "A Hindsight project-memory plugin for DeepSeek Harness: a standalone memory engine with 11 native agent tools, token-budgeted injection governance, and verifiable diagnostics and tuning.",
+      href: "https://github.com/JameryW/dsh-hindsight-tuner",
+      status: "Active",
+      stack: ["DeepSeek Harness", "Hindsight", "JavaScript", "Python", "Plugin"],
+      timeframe: "2026-11–now",
+      role: "Architect / Builder",
+      detailTitle: "Token-Budgeted Memory Governance for DeepSeek Harness",
+      overview:
+        "DeepSeek Harness 的 Hindsight 项目记忆引擎与治理层：单插件即可直连 Hindsight v1 HTTP API，在回合进入时注入 pages / recall / reflect 上下文；注入前以硬性 token 预算做结构化裁剪、注水分配与去重，并用可验证的诊断说明记忆为何出现或缺失。",
+      overviewEn:
+        "A Hindsight project-memory engine and governance layer for DeepSeek Harness: one plugin drives the Hindsight v1 HTTP API directly and injects pages, recall, or reflect context on turn entry; before injection, a hard token budget enforces structure-aware trimming, water-filling, and duplicate skipping, while diagnostics explain why memory did or didn't appear.",
+      highlights: [
+        "预算治理：作为最外层 pre-step 监听器统一执行每回合注入上限；按段落、代码围栏与列表项结构化裁剪，用注水式分配把预算留给更相关的记忆，并跳过重复召回。",
+        "独立记忆引擎：不依赖外部 bundle，单插件即可直连 Hindsight v1 HTTP API；通过 pages / recall / reflect 注入回合上下文，并注册 11 个原生 Agent 工具。",
+        "可验证诊断：区分无 token、服务离线、bank 未初始化与其它 hook 抢预算；报告每回合注入 token、节省量与配置来源，status --json 与诊断工具共享同一份数据。",
+        "证据门控的配置调优：首次会话补齐共享配置，已有值优先，写入前自动备份；/hindsight tune 与 revert 只改插件添加的键，Agent 侧写入默认关闭。",
+        "可复现的证据链：A/B 评测、可选 utility / hierarchy 记忆视图、决策轨迹到结果回收与冻结 bank 指纹；配套测试和离线自检让记忆治理的效果可被检验。"
+      ],
+      highlightsEn: [
+        "Budget governance: as the outermost pre-step listener it enforces one shared per-turn injection ceiling; structure-aware trimming cuts at paragraphs, fences, and list items, water-filling keeps the budget on the most relevant memories, and duplicate recalls are skipped.",
+        "Standalone memory engine: one plugin drives the Hindsight v1 HTTP API directly with no external bundle; it injects pages, recall, or reflect context on turn entry and registers 11 native agent tools.",
+        "Verifiable diagnostics: distinguishes no token, server down, an unseeded bank, and another hook wrapping the budget; per-turn injected tokens, savings, and config provenance come from the same data as status --json.",
+        "Evidence-gated tuning: fills the shared profile on first session with existing values winning, backs up before writing, and lets /hindsight tune and revert touch only keys the plugin added; agent-side writes stay off by default.",
+        "Reproducible evidence: A/B evaluation, optional utility / hierarchy memory views, decision-trace to outcome capture, and frozen bank fingerprints, backed by tests and an offline harness check."
+      ],
+      outputs: ["Per-turn token budget", "Standalone Hindsight engine", "11 native agent tools", "Verifiable diagnostics", "A/B evidence harness"],
+      relatedNotes: ["context-is-all-you-need", "why-agents-matter", "evolve-in-loop"]
     }
   ],
   notes: [
@@ -297,7 +337,7 @@ window.siteData = {
         "A good agent framework should make failure visible and recoverable, instead of swallowing errors and pretending nothing happened.",
       ],
       outputs: ["Agent workflow lens", "Execution bias", "Tool-use perspective", "Failure recovery insight"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "dsh-hindsight-tuner"]
     },
     {
       slug: "prototype-first",
@@ -333,7 +373,7 @@ window.siteData = {
         "This site is itself the product of prototype-first thinking: ship first, then iterate from real usage.",
       ],
       outputs: ["Prototype bias", "Faster decisions", "Concrete iteration loop", "Site as prototype"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine"]
     },
     {
       slug: "interface-as-signal",
@@ -405,7 +445,7 @@ window.siteData = {
         "You still need to understand model limits, but the focus shifts from how to say it to what to do and how to do it.",
       ],
       outputs: ["Prompt evolution thesis", "System design lens", "Tool-first perspective", "What-to-do focus"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine"]
     },
     {
       slug: "build-in-public",
@@ -442,7 +482,7 @@ window.siteData = {
         "Publicness isn't the goal — verifiability is. If others can't directly see your trail of work, you're still relying on claims.",
       ],
       outputs: ["Build-in-public thesis", "Verifiable signal", "Process as evidence", "Verifiable trail"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine"]
     },
     {
       slug: "productivity-and-relations",
@@ -516,7 +556,7 @@ window.siteData = {
         "Refusing to close loops is refusing to evolve. A loop abandoned halfway might as well never have happened.",
       ],
       outputs: ["Loop evolution thesis", "Feedback-driven growth", "Compound improvement insight", "Refuse half-loops"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "real-quant-engine", "dsh-hindsight-tuner", "model-gauntlet"]
     },
     {
       slug: "quantity-to-quality",
@@ -553,7 +593,7 @@ window.siteData = {
         "The real moat isn't any single strategy but the capacity to keep producing strategies — the flywheel's own speed and stability.",
       ],
       outputs: ["Data-strategy flywheel thesis", "Alpha compounding insight", "Quality reinforcement loop", "Flywheel as moat"],
-      relatedProjects: ["quant-agent", "real-quant-engine", "quant-strategy-prototypes"]
+      relatedProjects: ["quant-agent", "real-quant-engine", "model-gauntlet"]
     },
     {
       slug: "knowledge-depreciates-experience-appreciates",
@@ -748,7 +788,7 @@ window.siteData = {
         "Conclusion: don't bet only on longer prompts or stronger models. Bet on the context pipeline — the part that compounds."
       ],
       outputs: ["Context-over-model thesis", "Context engineering lens", "Signal-over-volume insight", "Context pipeline as moat"],
-      relatedProjects: ["xhs-growth-agent", "quant-agent", "ultimate-coders"]
+      relatedProjects: ["xhs-growth-agent", "quant-agent", "ultimate-coders", "dsh-hindsight-tuner"]
     }
   ]
 };

@@ -2339,7 +2339,7 @@ remaining four fill a 2 + 3 grid without an orphan or a dead half-row. */
     display: none;
   }
 }
-/* ── Projects page: long repo-name titles (e.g. QuantStrategyPrototypes) ──
+/* ── Projects page: long repo-name titles (e.g. dsh-hindsight-tuner) ──
    Keep desktop 2-col / mobile 1-col,
 but let unbroken Latin tokens wrap and
    clamp the title to 2 lines so cards stay even. Grid children need
